@@ -13,6 +13,10 @@ export async function GET(_request: Request, { params }: Context) {
   });
   if (!file) return notFound();
   return new Response(file.data, {
-    headers: { "Content-Type": file.mediaType, "Cache-Control": "private, no-store" },
+    headers: {
+      "Content-Type": file.mediaType,
+      "Cache-Control": "private, no-store",
+      "X-Content-Type-Options": "nosniff",
+    },
   });
 }
