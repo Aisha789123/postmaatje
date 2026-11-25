@@ -4,6 +4,8 @@ import Link from "next/link";
 import { auth } from "@/auth";
 import { Header } from "@/components/header";
 import { I18nProvider } from "@/components/i18n";
+import { InstallButton } from "@/components/install-button";
+import { ServiceWorker } from "@/components/service-worker";
 import { providerName } from "@/lib/ai";
 import { getLanguageCode } from "@/lib/i18n";
 import { getLanguage } from "@/lib/languages";
@@ -57,7 +59,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             {children}
           </main>
           <footer className="border-t border-line bg-white">
-            <ul className="mx-auto flex max-w-3xl flex-wrap gap-x-6 gap-y-2 px-4 py-6">
+            <ul className="mx-auto flex max-w-3xl flex-wrap items-center gap-x-6 gap-y-3 px-4 py-6">
               <li>
                 <Link href="/privacy" className="link">
                   {t.nav.privacy}
@@ -68,9 +70,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                   {t.nav.about}
                 </Link>
               </li>
+              <li>
+                <InstallButton />
+              </li>
             </ul>
           </footer>
         </I18nProvider>
+        <ServiceWorker />
       </body>
     </html>
   );
