@@ -129,7 +129,9 @@ function LetterList({
               <span className="block text-xl font-bold">{letter.subject}</span>
               <span className="block">{letter.sender}</span>
               <span className="block text-muted">
-                {fill(t.letters.added, { date: formatDate(letter.createdAt.toISOString(), language) })}
+                {fill(t.letters.added, {
+                  date: formatDate(letter.createdAt.toISOString(), language),
+                })}
               </span>
             </Link>
           </li>

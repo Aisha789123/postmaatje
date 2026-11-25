@@ -49,7 +49,10 @@ export function LocalResult() {
     setTranslating(false);
     if (!response?.ok) return setError(errorText(t, null));
     const data = await response.json();
-    saveLocalLetter({ ...letter, explanations: { ...letter.explanations, [code]: data.explanation } });
+    saveLocalLetter({
+      ...letter,
+      explanations: { ...letter.explanations, [code]: data.explanation },
+    });
     setChosen(code);
   }
 
@@ -65,7 +68,9 @@ export function LocalResult() {
         language={language}
         doneSteps={letter.doneSteps}
         translating={translating}
-        onToggleStep={(index) => saveLocalLetter({ ...letter, doneSteps: toggle(letter.doneSteps, index) })}
+        onToggleStep={(index) =>
+          saveLocalLetter({ ...letter, doneSteps: toggle(letter.doneSteps, index) })
+        }
         onLanguage={changeLanguage}
       />
       <section className="notice space-y-3">

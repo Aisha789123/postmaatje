@@ -13,7 +13,10 @@ export async function sendPush(userId: string, notification: Notification) {
     subscriptions.map(async (subscription) => {
       try {
         await sendNotification(
-          { endpoint: subscription.endpoint, keys: { p256dh: subscription.p256dh, auth: subscription.auth } },
+          {
+            endpoint: subscription.endpoint,
+            keys: { p256dh: subscription.p256dh, auth: subscription.auth },
+          },
           JSON.stringify(notification),
           {
             vapidDetails: {

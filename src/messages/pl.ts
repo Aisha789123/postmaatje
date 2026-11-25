@@ -215,8 +215,7 @@ export const pl: Messages = {
     pushUnsupported:
       "Ta przeglądarka nie obsługuje powiadomień. Dodaj PostMaatje do ekranu głównego i spróbuj ponownie.",
     deleteTitle: "Usuń wszystko",
-    deleteText:
-      "Usuń konto razem ze wszystkimi listami, datami i plikami. Tego nie można cofnąć.",
+    deleteText: "Usuń konto razem ze wszystkimi listami, datami i plikami. Tego nie można cofnąć.",
     deleteButton: "Usuń wszystko",
     deleteConfirm: "Czy na pewno? Wszystkie twoje dane zostaną usunięte.",
   },

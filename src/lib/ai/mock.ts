@@ -88,7 +88,10 @@ function example(language: "nl" | "en"): Analysis {
       "Als je niet op tijd betaalt, krijg je een dwangbevel met extra kosten. Daarna kan er een deurwaarder komen.",
     help: [
       { id: "sender", reason: "Bel of schrijf als je denkt dat het bedrag niet klopt." },
-      { id: "debt_help", reason: "Vraag hulp als je meer rekeningen hebt die je niet kunt betalen." },
+      {
+        id: "debt_help",
+        reason: "Vraag hulp als je meer rekeningen hebt die je niet kunt betalen.",
+      },
     ],
     draft,
   };

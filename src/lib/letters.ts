@@ -74,7 +74,10 @@ async function explanationFor(letter: StoredLetter, language: LanguageCode): Pro
   return translated;
 }
 
-export async function letterView(letter: StoredLetter, language: LanguageCode): Promise<LetterView> {
+export async function letterView(
+  letter: StoredLetter,
+  language: LanguageCode,
+): Promise<LetterView> {
   return {
     id: letter.id,
     status: letter.status,

@@ -2,7 +2,16 @@
 export function LetterSketch() {
   return (
     <svg viewBox="0 0 220 200" className="h-auto w-full max-w-56" aria-hidden="true">
-      <rect x="20" y="10" width="150" height="180" rx="10" fill="white" stroke="#d8d1c2" strokeWidth="2" />
+      <rect
+        x="20"
+        y="10"
+        width="150"
+        height="180"
+        rx="10"
+        fill="white"
+        stroke="#d8d1c2"
+        strokeWidth="2"
+      />
       <rect x="38" y="30" width="60" height="9" rx="4" fill="#1d5c55" />
       <rect x="38" y="52" width="110" height="6" rx="3" fill="#d8d1c2" />
       <rect x="38" y="66" width="96" height="6" rx="3" fill="#d8d1c2" />

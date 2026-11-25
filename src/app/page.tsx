@@ -7,7 +7,10 @@ export default async function HomePage() {
 
   return (
     <div className="space-y-12">
-      <section className="flex flex-col gap-6 sm:flex-row sm:items-center" aria-labelledby="intro-title">
+      <section
+        className="flex flex-col gap-6 sm:flex-row sm:items-center"
+        aria-labelledby="intro-title"
+      >
         <div className="flex-1 space-y-5">
           <h1 id="intro-title" className="text-3xl leading-tight font-bold sm:text-4xl">
             {t.home.title}
@@ -26,9 +29,9 @@ export default async function HomePage() {
         <h2 id="steps-title" className="mb-5 text-2xl font-bold">
           {t.home.stepsTitle}
         </h2>
-        <ol className="space-y-4">
+        <ol className="grid gap-4 sm:grid-cols-3">
           {t.home.steps.map((step, index) => (
-            <li key={step.title} className="panel flex gap-4">
+            <li key={step.title} className="panel flex gap-4 sm:flex-col">
               <span
                 className="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary text-xl font-bold text-white"
                 aria-hidden="true"

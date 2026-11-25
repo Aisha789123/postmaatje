@@ -225,7 +225,7 @@ export const nl = {
     body: "{label}: {date}",
     mailSubject: "Herinnering van PostMaatje: {subject}",
     mailText:
-      "Hallo,\n\nDit is een herinnering voor je brief \"{subject}\".\n{label}: {date}\n\nBekijk de uitleg: {url}\n\nKijk altijd zelf in de brief of de datum klopt.",
+      'Hallo,\n\nDit is een herinnering voor je brief "{subject}".\n{label}: {date}\n\nBekijk de uitleg: {url}\n\nKijk altijd zelf in de brief of de datum klopt.',
     calendarText: "Herinnering van PostMaatje. Kijk in de brief of de datum klopt.",
   },
   install: {

@@ -7,7 +7,10 @@ export type CalendarEvent = {
 
 // All-day events with a reminder the day before, readable by Google, Apple and Outlook.
 export function buildIcs(events: CalendarEvent[], now = new Date()): string {
-  const stamp = now.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+  const stamp = now
+    .toISOString()
+    .replace(/[-:]/g, "")
+    .replace(/\.\d{3}/, "");
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",

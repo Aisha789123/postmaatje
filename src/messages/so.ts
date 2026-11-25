@@ -8,7 +8,8 @@ export const so: Messages = {
     disclaimer: "Tani waa sharaxaad, ma aha talo sharci.",
     skip: "U gudub nuxurka",
     error: "Wax baa khaldamay. Fadlan mar kale isku day.",
-    example: "Nooc tijaabo ah: waxaad aragtaa sharaxaad tusaale ah, ma aha sharaxaadda warqaddaada.",
+    example:
+      "Nooc tijaabo ah: waxaad aragtaa sharaxaad tusaale ah, ma aha sharaxaadda warqaddaada.",
     notFound: "Boggan ma jiro.",
     home: "U gudub bogga hore",
   },
@@ -81,7 +82,8 @@ export const so: Messages = {
     tooBig: "Faylkani aad buu u weyn yahay. Ugu badnaan waa {mb} MB.",
     wrongType: "Faylkan ma akhrin karno. Isticmaal sawir (JPG ama PNG) ama PDF.",
     empty: "Marka hore ku dar sawir, PDF ama qoraal.",
-    pdfWithoutText: "PDF-kan wuxuu ka kooban yahay sawirka warqadda oo keliya. Fadlan sawir ka qaad warqadda.",
+    pdfWithoutText:
+      "PDF-kan wuxuu ka kooban yahay sawirka warqadda oo keliya. Fadlan sawir ka qaad warqadda.",
     taken: "Horeba akoon ayaa leh ciwaankan iimaylka.",
     invalid: "Geli iimayl sax ah iyo furaha sirta ah oo ugu yaraan 8 xaraf ah.",
     wrong: "Iimaylka ama furaha sirta ah sax ma aha.",

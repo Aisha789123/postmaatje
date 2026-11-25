@@ -58,7 +58,11 @@ export function PushToggle() {
         {t.account.pushTitle}
       </h2>
       <p>{t.account.pushText}</p>
-      {text && <p role="status" className="font-bold">{text}</p>}
+      {text && (
+        <p role="status" className="font-bold">
+          {text}
+        </p>
+      )}
       {state === "off" && (
         <button type="button" onClick={enable} className="button">
           {t.account.pushOn}

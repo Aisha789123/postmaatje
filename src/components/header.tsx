@@ -21,8 +21,13 @@ export function Header({ loggedIn }: { loggedIn: boolean }) {
         <Link href="/" className="rounded-lg">
           <Logo />
         </Link>
-        <LanguagePicker />
-        <nav aria-label={t.nav.main} className="w-full">
+        <div className="sm:order-last">
+          <LanguagePicker />
+        </div>
+        <nav
+          aria-label={t.nav.main}
+          className="order-last w-full sm:order-none sm:w-auto sm:flex-1 sm:px-4"
+        >
           <ul className="flex flex-wrap gap-x-5 gap-y-1">
             {links.map((link) => (
               <li key={link.href}>

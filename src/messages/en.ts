@@ -8,7 +8,8 @@ export const en: Messages = {
     disclaimer: "This is an explanation, not legal advice.",
     skip: "Skip to content",
     error: "Something went wrong. Please try again.",
-    example: "Test version: you are seeing an example explanation, not the explanation of your letter.",
+    example:
+      "Test version: you are seeing an example explanation, not the explanation of your letter.",
     notFound: "This page does not exist.",
     home: "Go to the start page",
   },
@@ -81,7 +82,8 @@ export const en: Messages = {
     tooBig: "This file is too big. It can be at most {mb} MB.",
     wrongType: "We cannot read this file. Use a photo (JPG or PNG) or a PDF.",
     empty: "First add a photo, PDF or text.",
-    pdfWithoutText: "This PDF only contains a picture of the letter. Please take a photo of the letter instead.",
+    pdfWithoutText:
+      "This PDF only contains a picture of the letter. Please take a photo of the letter instead.",
     taken: "There is already an account with this email address.",
     invalid: "Enter a valid email address and a password of at least 8 characters.",
     wrong: "The email address or password is not correct.",
@@ -215,8 +217,7 @@ export const en: Messages = {
     pushUnsupported:
       "This browser cannot show notifications. Add PostMaatje to your home screen and try again.",
     deleteTitle: "Delete everything",
-    deleteText:
-      "Delete your account with all your letters, dates and files. You cannot undo this.",
+    deleteText: "Delete your account with all your letters, dates and files. You cannot undo this.",
     deleteButton: "Delete everything",
     deleteConfirm: "Are you sure? All your data will be deleted.",
   },

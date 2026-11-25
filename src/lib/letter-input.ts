@@ -30,6 +30,7 @@ async function toPage(file: File): Promise<LetterPage> {
   if (file.size > maxFileMb * 1024 * 1024) throw new InputError("tooBig");
   const data = Buffer.from(await file.arrayBuffer());
   if (file.type === "application/pdf") return { type: "pdf", data };
-  if (imageTypes.includes(file.type)) return { type: "image", mediaType: file.type as ImageType, data };
+  if (imageTypes.includes(file.type))
+    return { type: "image", mediaType: file.type as ImageType, data };
   throw new InputError("wrongType");
 }

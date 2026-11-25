@@ -36,7 +36,11 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       from: process.env.MAIL_FROM,
       async sendVerificationRequest({ identifier, url }) {
         const t = await getMessages();
-        await sendMail(identifier, t.auth.mailSubject, `${t.auth.mailText}\n\n${url}\n\n${t.auth.mailIgnore}`);
+        await sendMail(
+          identifier,
+          t.auth.mailSubject,
+          `${t.auth.mailText}\n\n${url}\n\n${t.auth.mailIgnore}`,
+        );
       },
     }),
   ],
