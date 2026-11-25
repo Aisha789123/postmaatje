@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { currentUserId } from "@/auth";
 import { AccountSettings, DeleteEverything } from "@/components/account-settings";
+import { PushToggle } from "@/components/push-toggle";
 import { db } from "@/lib/db";
 import { fill } from "@/lib/format";
 import { getMessages } from "@/lib/i18n";
@@ -29,6 +30,7 @@ export default async function AccountPage() {
         initial={{ keepFiles: user.keepFiles, emailReminders: user.emailReminders }}
         days={fileRetentionDays()}
       />
+      <PushToggle />
       <form action={logout}>
         <button type="submit" className="button-quiet">
           {t.auth.logout}
