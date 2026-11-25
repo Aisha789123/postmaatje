@@ -3,7 +3,8 @@ import { currentUserId } from "@/auth";
 import { errorResponse, notFound, unauthorized } from "@/lib/api";
 import { db } from "@/lib/db";
 import { requestLanguage } from "@/lib/i18n";
-import { findLetter, letterView, statuses } from "@/lib/letters";
+import { findLetter, letterView } from "@/lib/letters";
+import { statuses } from "@/lib/status";
 
 type Context = { params: Promise<{ id: string }> };
 

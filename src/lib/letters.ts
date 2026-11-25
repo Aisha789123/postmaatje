@@ -3,9 +3,7 @@ import { translateAnalysis, type LetterPage } from "./ai";
 import { deadlinesOf, parseAnalysis, type Analysis } from "./analysis";
 import { db } from "./db";
 import type { LanguageCode } from "./languages";
-
-export const statuses = ["NEW", "IN_PROGRESS", "DONE"] as const;
-export type Status = (typeof statuses)[number];
+import type { Status } from "./status";
 
 export type LetterView = {
   id: string;

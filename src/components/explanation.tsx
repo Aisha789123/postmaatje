@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { deadlinesOf, type Analysis, type Fact, type Urgency } from "@/lib/analysis";
+import { deadlinesOf, type Analysis, type Fact } from "@/lib/analysis";
 import { buildIcs } from "@/lib/calendar";
 import { downloadFile } from "@/lib/download";
 import { fill, formatDaysUntil } from "@/lib/format";
@@ -11,6 +11,7 @@ import { DraftLetter } from "./draft-letter";
 import { useI18n } from "./i18n";
 import { Icon } from "./icon";
 import { ReadAloud } from "./read-aloud";
+import { UrgencyLabel } from "./urgency-label";
 
 type Props = {
   explanation: Analysis;
@@ -19,12 +20,6 @@ type Props = {
   translating: boolean;
   onToggleStep: (index: number) => void;
   onLanguage: (language: LanguageCode) => void;
-};
-
-const urgencyStyles: Record<Urgency, string> = {
-  calm: "bg-calm-soft text-calm border-calm",
-  attention: "bg-attention-soft text-attention border-attention",
-  urgent: "bg-urgent-soft text-urgent border-urgent",
 };
 
 export function Explanation(props: Props) {
@@ -75,12 +70,7 @@ function Summary({ explanation, language, translating, onLanguage }: Props) {
 
   return (
     <section className="panel space-y-4" aria-labelledby="letter-title">
-      <p
-        className={`inline-flex items-center gap-2 rounded-full border-2 px-4 py-1 font-bold ${urgencyStyles[explanation.urgency]}`}
-      >
-        {t.result.urgency[explanation.urgency]}
-        <span className="font-normal">{t.result.urgencyText[explanation.urgency]}</span>
-      </p>
+      <UrgencyLabel urgency={explanation.urgency} t={t} explain />
       <h1 id="letter-title" className="text-3xl leading-tight font-bold">
         {explanation.subject}
       </h1>
