@@ -204,7 +204,6 @@ export const nl = {
     keepFilesText:
       "Normaal verwijderen we ze meteen nadat de brief is uitgelegd. Als je ze bewaart, verwijderen we ze na {days} dagen.",
     emailReminders: "Stuur mij ook een herinnering per e-mail",
-    save: "Opslaan",
     saved: "Opgeslagen",
     pushTitle: "Meldingen op dit apparaat",
     pushText: "Krijg een melding een paar dagen voordat iets moet.",
