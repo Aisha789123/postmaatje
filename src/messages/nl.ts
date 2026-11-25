@@ -70,15 +70,19 @@ export const nl = {
     language: "In welke taal wil je de uitleg?",
     submit: "Leg mijn brief uit",
     working: "We lezen je brief. Dit duurt meestal minder dan een minuut.",
+    saved: "Je bent ingelogd. De uitleg wordt bewaard bij Mijn brieven.",
+    notSaved:
+      "Je bent niet ingelogd. De uitleg blijft alleen op dit apparaat. Log in om je brieven en datums te bewaren.",
+  },
+  errors: {
     tooMany: "Je kunt maximaal {max} pagina's toevoegen.",
     tooBig: "Dit bestand is te groot. Het mag maximaal {mb} MB zijn.",
     wrongType: "Dit bestand kunnen we niet lezen. Gebruik een foto (JPG of PNG) of een PDF.",
     empty: "Voeg eerst een foto, PDF of tekst toe.",
     pdfWithoutText:
       "In deze PDF staat alleen een plaatje van de brief. Maak liever een foto van de brief.",
-    saved: "Je bent ingelogd. De uitleg wordt bewaard bij Mijn brieven.",
-    notSaved:
-      "Je bent niet ingelogd. De uitleg blijft alleen op dit apparaat. Log in om je brieven en datums te bewaren.",
+    taken: "Er is al een account met dit e-mailadres.",
+    invalid: "Vul een geldig e-mailadres en een wachtwoord van minimaal 8 tekens in.",
   },
   result: {
     unreadable: "We konden de brief niet goed lezen",
@@ -184,8 +188,6 @@ export const nl = {
     linkButton: "Stuur mij een link",
     linkSent: "Kijk in je e-mail. We hebben je een link gestuurd.",
     wrong: "Het e-mailadres of wachtwoord klopt niet.",
-    taken: "Er is al een account met dit e-mailadres.",
-    invalid: "Vul een geldig e-mailadres en een wachtwoord van minimaal 8 tekens in.",
     noAccount: "Nog geen account?",
     hasAccount: "Heb je al een account?",
     logout: "Uitloggen",

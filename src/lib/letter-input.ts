@@ -1,8 +1,7 @@
 import type { ImageType, LetterPage } from "./ai";
+import { maxFileMb, maxPages } from "./limits";
 import { isLanguageCode, type LanguageCode } from "./languages";
 
-export const maxPages = 10;
-export const maxFileMb = 10;
 const imageTypes: string[] = ["image/jpeg", "image/png", "image/webp"] satisfies ImageType[];
 
 export class InputError extends Error {
