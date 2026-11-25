@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f6f3ec;
+  --color-ink: #18252f;
+  --color-muted: #4b5963;
+  --color-line: #d8d1c2;
+  --color-primary: #1d5c55;
+  --color-primary-dark: #154640;
+  --color-primary-soft: #e2eeea;
+  --color-stamp: #d9892b;
+  --color-focus: #c2410c;
+  --color-calm: #2f6b3b;
+  --color-calm-soft: #e5f1e6;
+  --color-attention: #7a4a00;
+  --color-attention-soft: #fbeed2;
+  --color-urgent: #a11d1d;
+  --color-urgent-soft: #fbe3df;
+
+  --font-sans:
+    var(--font-atkinson), "Noto Sans", "Segoe UI", Roboto, "Noto Sans Arabic", "Noto Sans Ethiopic",
+    system-ui, sans-serif;
+}
+
+html {
+  font-size: 112.5%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  line-height: 1.6;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+@layer components {
+  .button {
+    @apply inline-flex min-h-14 items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 text-center text-lg font-bold text-white no-underline transition-colors hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .button-quiet {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border-2 border-primary bg-white px-4 py-2 text-center font-bold text-primary no-underline transition-colors hover:bg-primary-soft disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .panel {
+    @apply rounded-2xl border border-line bg-white p-5 sm:p-6;
+  }
+
+  .field {
+    @apply w-full rounded-xl border-2 border-muted bg-white px-4 py-3 text-lg text-ink;
+  }
+
+  .label {
+    @apply mb-2 block font-bold;
+  }
+
+  .link {
+    @apply font-bold text-primary underline underline-offset-4 hover:text-primary-dark;
+  }
+
+  .notice {
+    @apply rounded-xl bg-primary-soft px-4 py-3;
+  }
+
+  .alert {
+    @apply rounded-xl border-2 border-urgent bg-urgent-soft px-4 py-3 font-bold text-urgent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
