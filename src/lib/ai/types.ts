@@ -14,7 +14,7 @@ export interface AiProvider {
 }
 
 export class AiError extends Error {
-  constructor(readonly code: "failed" | "pdf_without_text") {
+  constructor(readonly code: "failed" | "pdfWithoutText") {
     super(`AI request failed: ${code}`);
   }
 }

@@ -47,6 +47,6 @@ async function pageText(page: LetterPage): Promise<string> {
   if (page.type === "text") return page.text;
   if (page.type === "image") return "";
   const { text } = await extractText(new Uint8Array(page.data), { mergePages: true });
-  if (!text.trim()) throw new AiError("pdf_without_text");
+  if (!text.trim()) throw new AiError("pdfWithoutText");
   return text;
 }

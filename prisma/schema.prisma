@@ -66,9 +66,9 @@ enum LetterStatus {
 }
 
 enum Urgency {
-  CALM
-  ATTENTION
-  URGENT
+  calm
+  attention
+  urgent
 }
 
 model Letter {
