@@ -1,0 +1,3 @@
+- Commits onder mijn eigen naam. Nooit Co-Authored-By of "Generated with Claude Code".
+- Code leesbaar voor mensen, geen herhaling, kleine functies.
+- Code in het Engels, teksten voor gebruikers in het Nederlands.
