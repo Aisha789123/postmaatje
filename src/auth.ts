@@ -17,6 +17,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   adapter: PrismaAdapter(db),
   session: { strategy: "jwt" },
   pages: { signIn: "/login", verifyRequest: "/login?sent=1" },
+  // Auth errors can include e-mail addresses; only the error name is logged.
+  logger: { error: (error) => console.error("Auth error:", error.name) },
   providers: [
     Credentials({
       credentials: { email: {}, password: {} },
