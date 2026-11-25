@@ -1,0 +1,137 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id             String    @id @default(cuid())
+  email          String    @unique
+  emailVerified  DateTime?
+  name           String?
+  image          String?
+  passwordHash   String?
+  keepFiles      Boolean   @default(false)
+  emailReminders Boolean   @default(false)
+  createdAt      DateTime  @default(now())
+
+  accounts      Account[]
+  sessions      Session[]
+  letters       Letter[]
+  subscriptions PushSubscription[]
+}
+
+// Account, Session and VerificationToken are required by the Auth.js Prisma adapter.
+model Account {
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([provider, providerAccountId])
+}
+
+model Session {
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String
+  expires    DateTime
+
+  @@id([identifier, token])
+}
+
+enum LetterStatus {
+  NEW
+  IN_PROGRESS
+  DONE
+}
+
+enum Urgency {
+  CALM
+  ATTENTION
+  URGENT
+}
+
+model Letter {
+  id        String       @id @default(cuid())
+  userId    String
+  sender    String
+  subject   String
+  urgency   Urgency
+  status    LetterStatus @default(NEW)
+  language  String
+  doneSteps Int[]        @default([])
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  explanations Explanation[]
+  deadlines    Deadline[]
+  files        LetterFile[]
+
+  @@index([userId])
+}
+
+model Explanation {
+  id        String   @id @default(cuid())
+  letterId  String
+  language  String
+  data      Json
+  createdAt DateTime @default(now())
+
+  letter Letter @relation(fields: [letterId], references: [id], onDelete: Cascade)
+
+  @@unique([letterId, language])
+}
+
+model Deadline {
+  id         String    @id @default(cuid())
+  letterId   String
+  date       DateTime  @db.Date
+  label      String
+  remindedAt DateTime?
+
+  letter Letter @relation(fields: [letterId], references: [id], onDelete: Cascade)
+
+  @@index([date])
+}
+
+model LetterFile {
+  id        String   @id @default(cuid())
+  letterId  String
+  mediaType String
+  data      Bytes
+  createdAt DateTime @default(now())
+
+  letter Letter @relation(fields: [letterId], references: [id], onDelete: Cascade)
+}
+
+model PushSubscription {
+  id        String   @id @default(cuid())
+  userId    String
+  endpoint  String   @unique
+  p256dh    String
+  auth      String
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
