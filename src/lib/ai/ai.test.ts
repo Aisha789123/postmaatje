@@ -45,7 +45,7 @@ describe("mock", () => {
 describe("ollama", () => {
   it("sends the letter text and parses the JSON reply", async () => {
     const expected = await mock.analyze([], "nl");
-    const fetch = vi.fn(async (_url: string, _init: RequestInit) =>
+    const fetch = vi.fn<typeof globalThis.fetch>(async () =>
       Response.json({ message: { content: JSON.stringify(expected) } }),
     );
     vi.stubGlobal("fetch", fetch);
@@ -53,7 +53,7 @@ describe("ollama", () => {
     const result = await ollama.analyze([{ type: "text", text: "Geachte heer Jansen" }], "tr");
 
     expect(result).toEqual(expected);
-    const body = JSON.parse(fetch.mock.calls[0][1].body as string);
+    const body = JSON.parse(fetch.mock.calls[0][1]!.body as string);
     expect(body.messages[1].content).toContain("Geachte heer Jansen");
     expect(body.messages[1].content).toContain("Turkish");
     expect(body.format.type).toBe("object");
