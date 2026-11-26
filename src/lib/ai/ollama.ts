@@ -1,6 +1,7 @@
 import { extractText } from "unpdf";
 import { z } from "zod";
 import { analysisSchema, parseAnalysis } from "@/lib/analysis";
+import { redactBsn } from "@/lib/bsn";
 import { AiError, today, type AiProvider, type LetterPage } from "./types";
 import { analyzeRequest, systemPrompt, translateRequest } from "./prompt";
 
@@ -48,5 +49,5 @@ async function pageText(page: LetterPage): Promise<string> {
   if (page.type === "image") return "";
   const { text } = await extractText(new Uint8Array(page.data), { mergePages: true });
   if (!text.trim()) throw new AiError("pdfWithoutText");
-  return text;
+  return redactBsn(text);
 }

@@ -1,4 +1,5 @@
 import type { Analysis } from "@/lib/analysis";
+import { redactBsnDeep } from "@/lib/bsn";
 import type { LanguageCode } from "@/lib/languages";
 import { claude } from "./claude";
 import { mock } from "./mock";
@@ -19,9 +20,10 @@ export function getProvider() {
 }
 
 // Provider errors can contain request details, so only the error name is logged.
-async function run<T>(request: () => Promise<T>): Promise<T> {
+// A BSN is removed from the answer, whatever the model returned: it is never stored or shown.
+async function run(request: () => Promise<Analysis>): Promise<Analysis> {
   try {
-    return await request();
+    return redactBsnDeep(await request());
   } catch (error) {
     if (error instanceof AiError) throw error;
     console.error("AI request failed:", error instanceof Error ? error.name : "unknown error");

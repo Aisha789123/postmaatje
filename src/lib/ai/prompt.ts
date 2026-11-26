@@ -17,7 +17,7 @@ What to return:
 - summary: 1 or 2 sentences: who sent it and what it is about.
 - urgency: "urgent" if there is a deadline within 14 days, a payment demand, a debt collector or bailiff, or a threat of losing income, benefits or housing. "attention" if the reader must act but there is more time. "calm" if the letter is only information.
 - steps: what the reader should do, as a checklist. Each step is one concrete action that starts with a verb. Put them in the order they should happen. Use an empty list if nothing needs to be done.
-- facts: every deadline, amount, payment reference (betalingskenmerk), IBAN, and reference number (kenmerk, dossiernummer, BSN excluded) in the letter.
+- facts: every deadline, amount, payment reference (betalingskenmerk), IBAN, and reference number (kenmerk, dossiernummer; never the BSN) in the letter.
   - kind: "deadline", "amount", "reference", "iban" or "other".
   - label: what it is, in a few words.
   - value: the value as written in the letter.
@@ -34,7 +34,11 @@ What to return:
   For each, give a short reason why it fits this letter. Pick 1 to 3.
 - draft: if a reply, a request for a payment plan, or an objection (bezwaar) makes sense, write a short draft letter in Dutch that the reader can adapt. Use placeholders in square brackets like [je naam] for details you do not know. Otherwise null.
 
-Never invent phone numbers, email addresses, websites, amounts, dates or names. Only use what is in the letter. This is an explanation, not legal advice.`;
+Never invent phone numbers, email addresses, websites, amounts, dates or names. Only use what is in the letter.
+
+Never write a BSN (burgerservicenummer, citizen service number) anywhere in your answer, not even in a quote. Write [BSN] instead. Do not list it as a fact.
+
+This is an explanation, not legal advice.`;
 
 export function analyzeRequest(language: LanguageCode, today: string): string {
   return `Today is ${today}. Explain the letter above. Write the output in ${outputLanguage(language)}.`;

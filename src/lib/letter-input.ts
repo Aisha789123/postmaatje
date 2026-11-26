@@ -1,4 +1,5 @@
 import type { ImageType, LetterPage } from "./ai";
+import { redactBsn } from "./bsn";
 import { maxFileMb, maxPages } from "./limits";
 import { isLanguageCode, type LanguageCode } from "./languages";
 
@@ -22,7 +23,7 @@ export async function readLetterForm(
   if (files.length > maxPages) throw new InputError("tooMany");
 
   const pages = await Promise.all((files as File[]).map(toPage));
-  if (text) pages.push({ type: "text", text: text.slice(0, 50_000) });
+  if (text) pages.push({ type: "text", text: redactBsn(text.slice(0, 50_000)) });
   return { pages, language };
 }
 
