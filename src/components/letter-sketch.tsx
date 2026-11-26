@@ -1,7 +1,7 @@
 // A letter with the parts PostMaatje points out: a date, an amount and steps to tick off.
 export function LetterSketch() {
   return (
-    <svg viewBox="0 0 220 200" className="h-auto w-full max-w-56" aria-hidden="true">
+    <svg viewBox="0 0 220 200" className="h-auto w-full" aria-hidden="true">
       <rect
         x="20"
         y="10"

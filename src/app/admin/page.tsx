@@ -14,7 +14,7 @@ export default async function AdminOverviewPage() {
         <Total label={text.accounts} value={data.accounts} />
         <Total label={text.letters} value={data.letters} />
       </div>
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
         <Bars
           title={text.perDay}
           rows={data.perDay.map((row) => ({ label: shortDate(row.period), count: row.count }))}
