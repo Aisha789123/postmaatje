@@ -1,3 +1,4 @@
+import type { Prisma } from "@/generated/prisma/client";
 import { db } from "./db";
 
 // Everything an admin can see goes through this file. Queries select fields explicitly and
@@ -19,19 +20,76 @@ export function isAdmin(
   return Boolean(user.emailVerified) && allowed.includes(user.email.toLowerCase());
 }
 
-export function listUsers() {
-  return db.user.findMany({
-    select: {
-      id: true,
-      email: true,
-      role: true,
-      createdAt: true,
-      lastActiveAt: true,
-      blockedAt: true,
-      _count: { select: { letters: true } },
-    },
-    orderBy: { createdAt: "desc" },
-  });
+export const userSorts = ["email", "createdAt", "lastActiveAt", "letters", "status"] as const;
+export type UserSort = (typeof userSorts)[number];
+export type UserQuery = {
+  q: string;
+  status: "all" | "active" | "blocked";
+  sort: UserSort;
+  dir: "asc" | "desc";
+  page: number;
+};
+
+export const usersPerPage = 25;
+
+type Params = Record<string, string | string[] | undefined>;
+
+// Reads the search, filter, sort and page from the address bar. Anything unknown falls back to
+// the default, so a hand-edited link can never break the page.
+export function parseUserQuery(params: Params | URLSearchParams): UserQuery {
+  const get = (key: string) => {
+    const value = params instanceof URLSearchParams ? params.get(key) : params[key];
+    return (Array.isArray(value) ? value[0] : value) ?? "";
+  };
+  const status = get("status");
+  const sort = get("sort");
+  return {
+    q: get("q").trim().slice(0, 200),
+    status: status === "active" || status === "blocked" ? status : "all",
+    sort: (userSorts as readonly string[]).includes(sort) ? (sort as UserSort) : "createdAt",
+    dir: get("dir") === "asc" ? "asc" : "desc",
+    page: Math.max(1, Math.floor(Number(get("page"))) || 1),
+  };
+}
+
+function userOrder({ sort, dir }: UserQuery): Prisma.UserOrderByWithRelationInput {
+  switch (sort) {
+    case "letters":
+      return { letters: { _count: dir } };
+    case "lastActiveAt":
+      return { lastActiveAt: { sort: dir, nulls: "last" } };
+    case "status":
+      return { blockedAt: { sort: dir, nulls: dir === "asc" ? "first" : "last" } };
+    default:
+      return { [sort]: dir };
+  }
+}
+
+export async function listUsers(query: UserQuery) {
+  const where: Prisma.UserWhereInput = {
+    ...(query.q && { email: { contains: query.q, mode: "insensitive" } }),
+    ...(query.status === "active" && { blockedAt: null }),
+    ...(query.status === "blocked" && { blockedAt: { not: null } }),
+  };
+  const [users, total] = await Promise.all([
+    db.user.findMany({
+      where,
+      select: {
+        id: true,
+        email: true,
+        role: true,
+        createdAt: true,
+        lastActiveAt: true,
+        blockedAt: true,
+        _count: { select: { letters: true } },
+      },
+      orderBy: [userOrder(query), { email: "asc" }],
+      skip: (query.page - 1) * usersPerPage,
+      take: usersPerPage,
+    }),
+    db.user.count({ where }),
+  ]);
+  return { users, total, pages: Math.max(1, Math.ceil(total / usersPerPage)) };
 }
 
 export function listMessages() {

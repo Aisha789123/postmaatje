@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { adminEmails, fillPeriods, isAdmin } from "./admin";
+import { adminEmails, fillPeriods, isAdmin, parseUserQuery } from "./admin";
 
 describe("adminEmails", () => {
   it("reads a comma separated list", () => {
@@ -47,5 +47,29 @@ describe("isAdmin", () => {
 
   it("ignores the case of the address", () => {
     expect(isAdmin({ email: "Beheer@Example.com", emailVerified: new Date() }, allowed)).toBe(true);
+  });
+});
+
+describe("parseUserQuery", () => {
+  it("uses defaults for an empty address", () => {
+    expect(parseUserQuery({})).toEqual({
+      q: "",
+      status: "all",
+      sort: "createdAt",
+      dir: "desc",
+      page: 1,
+    });
+  });
+
+  it("reads valid values", () => {
+    expect(
+      parseUserQuery(new URLSearchParams("q= piet &status=blocked&sort=letters&dir=asc&page=3")),
+    ).toEqual({ q: "piet", status: "blocked", sort: "letters", dir: "asc", page: 3 });
+  });
+
+  it("ignores values that are not allowed", () => {
+    expect(
+      parseUserQuery({ status: "deleted", sort: "passwordHash", dir: "sideways", page: "-2" }),
+    ).toEqual({ q: "", status: "all", sort: "createdAt", dir: "desc", page: 1 });
   });
 });

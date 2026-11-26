@@ -67,11 +67,10 @@ test("an admin can block and delete a user, and every action is logged", async (
 
   await page.goto("/admin/users");
   const row = page.getByRole("listitem").filter({ hasText: email });
-  await expect(row.getByText("Brieven", { exact: true })).toBeVisible();
-  await expect(row.locator("dd").nth(2)).toHaveText("1");
+  await expect(row).toContainText("1 brieven");
 
-  await row.getByRole("button", { name: "Blokkeer" }).click();
-  await page.getByRole("dialog").getByRole("button", { name: "Blokkeer" }).click();
+  await row.getByRole("button", { name: `Acties voor ${email}` }).click();
+  await page.getByRole("button", { name: "Blokkeren" }).click();
   await expect(row.getByText("Geblokkeerd")).toBeVisible();
 
   await page.goto("/admin/log");
@@ -86,9 +85,16 @@ test("an admin can block and delete a user, and every action is logged", async (
 
   await loginAsAdmin(page);
   await page.goto("/admin/users");
-  await row.getByRole("button", { name: "Verwijder" }).click();
-  await page.getByRole("dialog").getByRole("button", { name: "Verwijder" }).click();
-  await expect(page.getByText(email)).toBeHidden();
+  await row.getByRole("button", { name: `Acties voor ${email}` }).click();
+  await page.getByRole("button", { name: "Verwijderen" }).click();
+  const dialog = page.getByRole("dialog");
+  const confirm = dialog.getByRole("button", { name: "Verwijderen" });
+  await expect(confirm).toBeDisabled();
+  await dialog.getByLabel("Typ het e-mailadres om te bevestigen").fill("iemand@anders.nl");
+  await expect(confirm).toBeDisabled();
+  await dialog.getByLabel("Typ het e-mailadres om te bevestigen").fill(email);
+  await confirm.click();
+  await expect(row).toHaveCount(0);
   await page.goto("/admin/log");
   await expect(page.getByRole("cell", { name: "Gebruiker verwijderd" }).first()).toBeVisible();
 });
