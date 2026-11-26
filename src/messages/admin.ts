@@ -15,6 +15,10 @@ export const adminText = {
     languages: "Talen van de uitleg",
     categories: "Soort afzender",
     none: "Nog geen gegevens.",
+    newAccounts: "Nieuwe accounts deze week",
+    openMessages: "Open berichten",
+    summary: "Totaal {total}. Hoogste: {peak} op {period}.",
+    showTable: "Toon als tabel",
   },
   categories: {
     tax: "Belastingdienst",

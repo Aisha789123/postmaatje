@@ -104,17 +104,22 @@ const dayMs = 86_400_000;
 
 export async function stats(now = new Date()) {
   const today = startOfDay(now);
-  const [accounts, letters, perDay, perWeek, languages, categories] = await Promise.all([
-    db.user.count(),
-    db.letter.count(),
-    countPer("day", new Date(today.getTime() - 13 * dayMs)),
-    countPer("week", new Date(startOfWeek(today).getTime() - 7 * 7 * dayMs)),
-    db.letter.groupBy({ by: ["language"], _count: { _all: true } }),
-    db.letter.groupBy({ by: ["category"], _count: { _all: true } }),
-  ]);
+  const [accounts, letters, newAccounts, openMessages, perDay, perWeek, languages, categories] =
+    await Promise.all([
+      db.user.count(),
+      db.letter.count(),
+      db.user.count({ where: { createdAt: { gte: new Date(now.getTime() - 7 * dayMs) } } }),
+      db.contactMessage.count({ where: { handledAt: null } }),
+      countPer("day", new Date(today.getTime() - 13 * dayMs)),
+      countPer("week", new Date(startOfWeek(today).getTime() - 7 * 7 * dayMs)),
+      db.letter.groupBy({ by: ["language"], _count: { _all: true } }),
+      db.letter.groupBy({ by: ["category"], _count: { _all: true } }),
+    ]);
   return {
     accounts,
     letters,
+    newAccounts,
+    openMessages,
     perDay: fillPeriods(perDay, today, 14, 1),
     perWeek: fillPeriods(perWeek, startOfWeek(today), 8, 7),
     languages: totals(languages.map((row) => [row.language, row._count._all])),

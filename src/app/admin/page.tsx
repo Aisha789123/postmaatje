@@ -1,3 +1,4 @@
+import { BarChart } from "@/components/admin/bar-chart";
 import { Bars } from "@/components/admin/bars";
 import { Icon } from "@/components/icon";
 import { stats } from "@/lib/admin";
@@ -15,19 +16,23 @@ export default async function AdminOverviewPage() {
         <Icon name="info" size={20} />
         {adminText.privacy}
       </p>
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         <Total label={text.accounts} value={data.accounts} />
         <Total label={text.letters} value={data.letters} />
+        <Total label={text.newAccounts} value={data.newAccounts} />
+        <Total label={text.openMessages} value={data.openMessages} />
       </div>
       <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
-        <Bars
+        <BarChart
           title={text.perDay}
           rows={data.perDay.map((row) => ({ label: shortDate(row.period), count: row.count }))}
         />
-        <Bars
+        <BarChart
           title={text.perWeek}
           rows={data.perWeek.map((row) => ({ label: shortDate(row.period), count: row.count }))}
         />
+      </div>
+      <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
         <Bars
           title={text.languages}
           rows={data.languages.map((row) => ({
