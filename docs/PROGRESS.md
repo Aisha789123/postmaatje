@@ -196,3 +196,41 @@ admin-toegang). Plan:
 19. Admins zonder ingestelde TOTP worden naar de instelpagina gestuurd voordat ze `/admin` zien.
 20. Tests: codes genereren met dezelfde bibliotheek in de test, verkeerde code, verlopen code,
     herstelcode.
+
+## Ronde: inloglink, sessies, cursor
+
+1. **Inloglink** — klaar. De fout ("Jest worker encountered 2 child process exceptions") zat in
+   de draaiende ontwikkelserver: hij brak op Auth.js' tussenpagina `/api/auth/verify-request`,
+   terwijl dezelfde code met dezelfde `.env` op een vers gestarte server werkte. De link wordt nu
+   zonder die tussenpagina verstuurd en de bevestiging staat direct in het formulier. Mislukt
+   het versturen, dan verschijnt "Het versturen van de e-mail lukte niet. Probeer het later
+   opnieuw." en logt de server alleen dat het mislukte, zonder adres. `docker compose up -d`
+   start database, testdatabase en Mailpit. Getest: inloggen via de link uit Mailpit, en de
+   melding op een testserver zonder bereikbare mailserver.
+2. **Sessies** — klaar. Browser dicht = uitgelogd; 30 minuten zonder activiteit = uitgelogd,
+   ook op de server; na 28 minuten de melding "Je wordt zo uitgelogd" met "Ingelogd blijven".
+   Vinkje "Ingelogd blijven op dit apparaat" (standaard uit, met de uitleg "Alleen op je eigen
+   telefoon of computer.") houdt je 30 dagen ingelogd, nooit als admin. Uitloggen beëindigt nu
+   alleen de sessie op dit apparaat. Getest: browser dicht zonder en met vinkje, 30 minuten
+   inactief, de waarschuwing, en een admin met het vinkje aan.
+3. **Cursor** — klaar. Eén regel in `globals.css` geeft alles wat klikbaar is een handje en
+   uitgeschakelde knoppen "niet toegestaan". Een test loopt alle pagina's (uit- en ingelogd, ook
+   met taal- en accountmenu open) af en vond geen enkel klikbaar element zonder handje.
+4. **Tests** — 66 unit tests en 63 e2e-tests groen, lint, typecheck en build schoon.
+
+### Zo log je in als admin
+
+1. Start Docker Desktop en voer uit: `docker compose up -d`.
+2. Stop je draaiende `npm run dev` (Ctrl+C) en start hem opnieuw: `npm run dev`. Dit is nodig,
+   omdat je huidige server nog van vóór de wijzigingen van vandaag is.
+3. Controleer in `.env`: `ADMIN_EMAILS="aisha@gmail.com"` en
+   `SMTP_URL="smtp://127.0.0.1:1025"`.
+4. Ga naar http://localhost:3000/login, vul onder "Inloggen zonder wachtwoord" je adres
+   `aisha@gmail.com` in en klik "Stuur mij een link".
+5. Open http://localhost:8025 (Mailpit), open de mail "Inloggen bij PostMaatje" en klik op de
+   link.
+6. Je bent nu ingelogd met een bevestigd adres. Kies "Beheer" in de header of in het
+   accountmenu, of ga naar http://localhost:3000/admin.
+
+Let op: als admin word je na 30 minuten zonder activiteit en bij het sluiten van de browser
+uitgelogd. Log dan opnieuw in via de link (stap 4 en 5).
