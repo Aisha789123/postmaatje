@@ -102,6 +102,7 @@ export const pl: Messages = {
     email: "Podaj poprawny adres e-mail.",
     wrongPassword: "Obecne hasło jest nieprawidłowe.",
     password: "Hasło musi mieć co najmniej 8 znaków.",
+    mail: "Nie udało się wysłać e-maila. Spróbuj ponownie później.",
   },
   result: {
     unreadable: "Nie udało nam się dobrze odczytać listu",

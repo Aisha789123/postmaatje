@@ -100,6 +100,7 @@ export const ti: Messages = {
     email: "ቅኑዕ ኢመይል ኣእቱ።",
     wrongPassword: "ናይ ሕጂ ቃል ምሕላፍካ ቅኑዕ ኣይኮነን።",
     password: "ቃል ምሕላፍ ብውሑዱ 8 ፊደላት ክህልዎ ኣለዎ።",
+    mail: "ኢመይል ክለኣኽ ኣይከኣለን። በጃኻ ደሓር እንደገና ፈትን።",
   },
   result: {
     unreadable: "ነቲ ደብዳቤ ጽቡቕ ገይርና ከነንብቦ ኣይከኣልናን",

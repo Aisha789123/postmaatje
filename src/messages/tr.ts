@@ -103,6 +103,7 @@ export const tr: Messages = {
     email: "Geçerli bir e-posta adresi girin.",
     wrongPassword: "Mevcut şifreniz yanlış.",
     password: "Şifre en az 8 karakter olmalıdır.",
+    mail: "E-posta gönderilemedi. Lütfen daha sonra tekrar deneyin.",
   },
   result: {
     unreadable: "Mektubu iyi okuyamadık",

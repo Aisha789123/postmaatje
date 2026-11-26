@@ -104,6 +104,7 @@ export const en: Messages = {
     email: "Enter a valid email address.",
     wrongPassword: "Your current password is not correct.",
     password: "A password needs at least 8 characters.",
+    mail: "The email could not be sent. Please try again later.",
   },
   result: {
     unreadable: "We could not read the letter well",

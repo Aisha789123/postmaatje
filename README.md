@@ -12,14 +12,26 @@ Nodig: Node.js 20.9+ en Docker.
 
 ```bash
 cp .env.example .env        # vul AUTH_SECRET in: npx auth secret
-docker compose up -d        # PostgreSQL en Mailpit
+docker compose up -d        # database, testdatabase en Mailpit (mailserver)
 npm install
 npm run db:migrate
 npm run dev
 ```
 
-Open http://localhost:3000. Mail (inloglinks, herinneringen) komt binnen in Mailpit op
-http://localhost:8025.
+Open http://localhost:3000.
+
+### De inlogmail openen
+
+Lokaal gaat er geen echte mail de deur uit. Alle mail (inloglinks, herinneringen) komt binnen
+in Mailpit:
+
+1. Vraag op http://localhost:3000/login onder "Inloggen zonder wachtwoord" een link aan.
+2. Open http://localhost:8025 en klik op de bovenste mail "Inloggen bij PostMaatje".
+3. Klik op de link in de mail. Je bent ingelogd en je e-mailadres is bevestigd.
+
+Lukt het versturen niet? Controleer of Mailpit draait (`docker compose ps`) en of in `.env`
+`SMTP_URL="smtp://127.0.0.1:1025"` staat. Zie je een foutscherm in plaats van een melding,
+stop dan `npm run dev` en start hem opnieuw.
 
 Pushmeldingen: maak sleutels met `npx web-push generate-vapid-keys` en zet ze in `.env`.
 
@@ -37,7 +49,14 @@ hem in de ontwikkelmodus zelf op.
 
 ## Beheer
 
-Zet je e-mailadres in `ADMIN_EMAILS` (komma-lijst), log in en open http://localhost:3000/admin.
+Zo maak je jezelf admin:
+
+1. Zet je e-mailadres in `.env`: `ADMIN_EMAILS="jij@voorbeeld.nl"` (meerdere met komma's).
+2. Herstart `npm run dev`, zodat de nieuwe instelling wordt gelezen.
+3. Log in via de e-maillink (zie hierboven). Alleen zo wordt je adres bevestigd; met alleen een
+   wachtwoord krijg je geen admin-rechten.
+4. Open http://localhost:3000/admin, of kies "Beheer" in het menu.
+
 Daar zie je gebruikers, statistieken (alleen totalen), contactberichten en een logboek. De
 inhoud van brieven is daar nooit zichtbaar.
 

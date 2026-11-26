@@ -101,6 +101,7 @@ export const nl = {
     email: "Vul een geldig e-mailadres in.",
     wrongPassword: "Je huidige wachtwoord klopt niet.",
     password: "Een wachtwoord moet minimaal 8 tekens hebben.",
+    mail: "Het versturen van de e-mail lukte niet. Probeer het later opnieuw.",
   },
   result: {
     unreadable: "We konden de brief niet goed lezen",

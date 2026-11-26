@@ -58,11 +58,18 @@ function AuthForm({
 }) {
   const { t } = useI18n();
   const [state, formAction, pending] = useActionState(action, null);
+  if (state && "sent" in state) {
+    return (
+      <p role="status" className="notice text-lg">
+        {t.auth.linkSent}
+      </p>
+    );
+  }
   return (
     <form action={formAction} className="space-y-4">
       {next && <input type="hidden" name="next" value={next} />}
       {children}
-      {state?.error && (
+      {state && "error" in state && (
         <p role="alert" className="alert">
           {errorText(t, state.error)}
         </p>

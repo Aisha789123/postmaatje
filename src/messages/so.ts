@@ -104,6 +104,7 @@ export const so: Messages = {
     email: "Geli iimayl sax ah.",
     wrongPassword: "Furahaaga sirta ah ee hadda sax ma aha.",
     password: "Furaha sirta ah waa inuu lahaado ugu yaraan 8 xaraf.",
+    mail: "Iimaylka lama diri karin. Fadlan mar dambe isku day.",
   },
   result: {
     unreadable: "Si fiican uma akhrin karin warqadda",

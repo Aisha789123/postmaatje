@@ -248,3 +248,17 @@ Korte notities over keuzes die niet vanzelf spreken.
   bevestigt, verliest een wachtwoord dat eerder op dat adres was gezet. Anders kon iemand
   registreren met een admin-adres, wachten tot de echte eigenaar bevestigt, en dan met het
   eigen wachtwoord binnenkomen.
+
+## Inloglink-fout
+
+- **Wat er gebeurde**: na "Stuur mij een link" stuurde Auth.js de browser naar zijn eigen
+  tussenpagina `/api/auth/verify-request`. Op de draaiende ontwikkelserver gaf juist die stap
+  een 500 ("Jest worker encountered 2 child process exceptions"). Dezelfde code met dezelfde
+  `.env` werkte op een vers gestarte server; het was dus een server die na de database-
+  wijzigingen van die dag niet opnieuw was gestart. Herstarten van `npm run dev` lost dat op.
+- **Wat er nu anders is**: de server-actie stuurt de link met `redirect: false` en toont de
+  bevestiging direct in het formulier; de omweg via Auth.js' tussenpagina is weg. Auth.js vangt
+  een kapotte mailserver zelf af en geeft dan een adres met `?error=` terug; dat herkennen we en
+  tonen een nette melding. In het log staat alleen dat het mislukte, nooit het adres.
+- **Test**: Playwright start naast de gewone testserver een tweede testserver (poort 3101)
+  waarvan `SMTP_URL` naar een gesloten poort wijst. Zo wordt de echte fout getest.

@@ -5,7 +5,8 @@ import { z } from "zod";
 import { credentialsSchema, endSession, signIn } from "@/auth";
 import { createUser } from "@/lib/users";
 
-export type FormState = { error: "wrong" | "taken" | "invalid" | "email" } | null;
+export type FormState =
+  { error: "wrong" | "taken" | "invalid" | "email" | "mail" } | { sent: true } | null;
 
 const emailSchema = z.email();
 
@@ -29,11 +30,22 @@ export async function login(_state: FormState, form: FormData): Promise<FormStat
   return null;
 }
 
+// Shows the result in the form instead of redirecting. If the mail server cannot be reached,
+// the visitor gets a clear message; the log gets the error name only, never the address.
 export async function sendLink(_state: FormState, form: FormData): Promise<FormState> {
   const email = emailSchema.safeParse(form.get("email"));
   if (!email.success) return { error: "email" };
-  await signIn("nodemailer", { email: email.data.toLowerCase(), redirectTo: nextPath(form) });
-  return null;
+  // Auth.js catches a failing mail server itself and answers with an address that has ?error=.
+  const result: unknown = await signIn("nodemailer", {
+    email: email.data.toLowerCase(),
+    redirectTo: nextPath(form),
+    redirect: false,
+  }).catch((error: unknown) => error);
+  if (typeof result !== "string" || new URL(result, "http://local").searchParams.has("error")) {
+    console.error("Login mail failed:", result instanceof Error ? result.name : "mail not sent");
+    return { error: "mail" };
+  }
+  return { sent: true };
 }
 
 export async function register(_state: FormState, form: FormData): Promise<FormState> {
