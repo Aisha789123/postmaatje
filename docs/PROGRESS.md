@@ -135,16 +135,13 @@ footer; lokaal in `docs/screenshots/`, niet in git) en met metingen in de browse
    `ADMIN_EMAILS`. Pas dan ben je admin; met alleen een wachtwoord niet meer.
 2. Kijk de screenshots in `docs/screenshots/` door, en log op je eigen telefoon in en uit om de
    uitlogfout zelf na te lopen. Uitloggen beëindigt nu je sessies op al je apparaten.
-3. Zet je eigen e-mailadres in `ADMIN_EMAILS` in `.env`, bijvoorbeeld
-   `ADMIN_EMAILS="jouw@adres.nl"`, log in en open `/admin`. Haal `admin-e2e@example.com` weg
-   als je de tests niet lokaal draait; laat hem staan als je dat wel doet.
-4. `ANTHROPIC_API_KEY` invullen in `.env` en `AI_PROVIDER="claude"` zetten. Probeer een paar
+3. `ANTHROPIC_API_KEY` invullen in `.env` en `AI_PROVIDER="claude"` zetten. Probeer een paar
    echte brieven (foto, PDF, meerdere pagina's, een brief met BSN) en kijk of datums, citaten en
    de soort afzender kloppen.
-5. Op je eigen telefoon testen: `npm run build && npm start`, open via een tunnel met https
+4. Op je eigen telefoon testen: `npm run build && npm start`, open via een tunnel met https
    (camera, pushmeldingen en installeren werken alleen via https of localhost).
-6. Vertalingen en juridische teksten laten nakijken; organisatiegegevens invullen.
-7. Rate limiting toevoegen en een scheduler instellen voor `POST /api/jobs/daily` voordat de app
+5. Vertalingen en juridische teksten laten nakijken; organisatiegegevens invullen.
+6. Rate limiting toevoegen en een scheduler instellen voor `POST /api/jobs/daily` voordat de app
    online gaat.
 
 ## Admin-ronde
@@ -153,30 +150,30 @@ Gecontroleerd met screenshots van alle beheerpagina's op 1440 en 375 px (lokaal 
 `docs/screenshots/`, niet in git), inclusief het actiemenu en het verwijdervenster, en met
 e2e-tests.
 
-8. **Testdatabase** — gecontroleerd: ja. Tests draaien tegen `db-test` (poort 5433, in het
+7. **Testdatabase** — gecontroleerd: ja. Tests draaien tegen `db-test` (poort 5433, in het
    geheugen) via een eigen server op poort 3100; de ontwikkeldatabase bevat na de testrun nog
    steeds alleen jouw account. `npm run db:clean-test-data` haalde 106 testaccounts met hun
    brieven, 12 berichten en 26 logregels weg.
-9. **Beheer-navigatie** — gecontroleerd: ja. Admins zien "Beheer" in de header (desktop), in het
+8. **Beheer-navigatie** — gecontroleerd: ja. Admins zien "Beheer" in de header (desktop), in het
    accountmenu en als vierde knop in de mobiele balk; gewone gebruikers nergens. In /admin staat
    een donkere balk met de kop "Beheer", de tabs en "Terug naar de site"; op desktop staat ook
    een label "Beheer" naast het logo (op mobiel weggelaten, omdat de header anders te breed werd).
-10. **Admin pas na bevestiging** — gecontroleerd: ja. Registreren met een admin-adres geeft 404 op
-    /admin en de beheer-API; na inloggen via de e-maillink werkt /admin. Het wachtwoord dat vóór
-    de bevestiging was gezet, werkt daarna niet meer. Plan voor TOTP: zie hieronder.
-11. **Gebruikers** — gecontroleerd: ja. Tabel met e-mail, aangemeld, laatst actief, brieven en
+9. **Admin pas na bevestiging** — gecontroleerd: ja. Registreren met een admin-adres geeft 404 op
+   /admin en de beheer-API; na inloggen via de e-maillink werkt /admin. Het wachtwoord dat vóór
+   de bevestiging was gezet, werkt daarna niet meer. Plan voor TOTP: zie hieronder.
+10. **Gebruikers** — gecontroleerd: ja. Tabel met e-mail, aangemeld, laatst actief, brieven en
     status; zoeken, filter Alle/Actief/Geblokkeerd, sorteren op elke kolom (met `aria-sort`), 25
     per pagina. Menu "⋯" per rij met Blokkeren/Deblokkeren (neutraal) en Verwijderen (rood); de
     verwijderknop werkt pas als het e-mailadres exact is ingetypt. Op mobiel een compacte lijst.
-12. **Overzicht** — gecontroleerd: ja. Vier kaarten (accounts, brieven, nieuwe accounts deze week,
+11. **Overzicht** — gecontroleerd: ja. Vier kaarten (accounts, brieven, nieuwe accounts deze week,
     open berichten), twee SVG-staafdiagrammen met een samenvatting voor schermlezers, een tooltip
     per staaf en "Toon als tabel". De privacymelding staat alleen hier, als één regel.
-13. **Berichten** — gecontroleerd: ja. Filter Open/Afgehandeld/Alles, "Beantwoorden" opent een
+12. **Berichten** — gecontroleerd: ja. Filter Open/Afgehandeld/Alles, "Beantwoorden" opent een
     mail met onderwerp "Je bericht aan PostMaatje", afhandelen en weer openzetten werkt.
-14. **Logboek** — gecontroleerd: ja. Toont het e-mailadres van de gebruiker of de afzender van het
+13. **Logboek** — gecontroleerd: ja. Toont het e-mailadres van de gebruiker of de afzender van het
     bericht; na verwijderen `b•••@example.com`. 50 per pagina, nieuwste eerst.
-15. **Geen proefversie-balk in /admin** — gecontroleerd: ja; buiten /admin staat hij er nog wel.
-16. **Tests en lint** — gecontroleerd: ja. 64 unit tests, 54 e2e-tests, lint, typecheck en build
+14. **Geen proefversie-balk in /admin** — gecontroleerd: ja; buiten /admin staat hij er nog wel.
+15. **Tests en lint** — gecontroleerd: ja. 64 unit tests, 54 e2e-tests, lint, typecheck en build
     schoon. De e2e-tests draaien nu na elkaar (verschillende tests loggen in als dezelfde admin)
     en warmen de testserver eerst op.
 
@@ -189,13 +186,13 @@ SQL en draait daarna `prisma migrate deploy`.
 Nog niet gebouwd, wel voorbereid in de opzet van `requireAdmin` (één plek voor alle
 admin-toegang). Plan:
 
-17. Velden op `User`: `totpSecret` (versleuteld met een sleutel uit `.env`) en
+16. Velden op `User`: `totpSecret` (versleuteld met een sleutel uit `.env`) en
     `totpConfirmedAt`.
-18. Pagina `/account/two-step`: QR-code tonen (otpauth-URL), de eerste code laten invoeren om
+17. Pagina `/account/two-step`: QR-code tonen (otpauth-URL), de eerste code laten invoeren om
     te bevestigen, en eenmalige herstelcodes geven (gehasht opgeslagen).
-19. Na inloggen vraagt `/admin` om een code als die nog niet in deze sessie is gegeven; de
+18. Na inloggen vraagt `/admin` om een code als die nog niet in deze sessie is gegeven; de
     sessie krijgt dan `totpAt`. `requireAdmin` eist daarna ook een recente `totpAt` (bijv.
     12 uur).
-20. Admins zonder ingestelde TOTP worden naar de instelpagina gestuurd voordat ze `/admin` zien.
-21. Tests: codes genereren met dezelfde bibliotheek in de test, verkeerde code, verlopen code,
+19. Admins zonder ingestelde TOTP worden naar de instelpagina gestuurd voordat ze `/admin` zien.
+20. Tests: codes genereren met dezelfde bibliotheek in de test, verkeerde code, verlopen code,
     herstelcode.
