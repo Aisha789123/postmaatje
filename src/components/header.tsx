@@ -26,7 +26,10 @@ export function Header({ email, admin }: { email: string | null; admin: boolean 
             <Logo />
           </Link>
           {inAdmin && (
-            <span lang="nl" className="rounded-md bg-ink px-2 py-0.5 text-sm font-bold text-white">
+            <span
+              lang="nl"
+              className="hidden rounded-md bg-ink px-2 py-0.5 text-sm font-bold text-white sm:inline-block"
+            >
               {adminText.title}
             </span>
           )}

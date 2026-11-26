@@ -71,7 +71,11 @@ export default async function AdminUsersPage({
                 <tr key={user.id} className="border-b border-line last:border-0">
                   <td className="px-4 py-3 font-bold break-all">
                     {user.email}
-                    {user.role === "ADMIN" && <Badge>{text.admin}</Badge>}
+                    {user.role === "ADMIN" && (
+                      <span className="ms-2">
+                        <Badge>{text.admin}</Badge>
+                      </span>
+                    )}
                   </td>
                   <td className="px-4 py-3 whitespace-nowrap">{date(user.createdAt)}</td>
                   <td className="px-4 py-3 whitespace-nowrap">{lastActive(user)}</td>
@@ -183,7 +187,7 @@ function Status({ user }: { user: User }) {
 function Badge({ children, warn }: { children: React.ReactNode; warn?: boolean }) {
   return (
     <span
-      className={`ms-2 inline-block rounded-full px-2 py-0.5 text-sm font-bold ${warn ? "ms-0 bg-urgent-soft text-urgent" : "bg-primary-soft text-primary"}`}
+      className={`inline-block rounded-full px-2 py-0.5 text-sm font-bold ${warn ? "bg-urgent-soft text-urgent" : "bg-primary-soft text-primary"}`}
     >
       {children}
     </span>
