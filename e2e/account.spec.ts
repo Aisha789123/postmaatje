@@ -38,6 +38,7 @@ test("changes e-mail and password, and downloads all data", async ({ page }) => 
 
   await page.getByRole("button", { name: /Accountmenu/ }).click();
   await page.getByRole("banner").getByRole("button", { name: "Uitloggen" }).click();
+  await expect(page).toHaveURL("/");
   await page.goto("/login");
   await page.locator("#login-email").fill(`new-${email}`);
   await page.locator("#login-password").fill("nieuwgeheim99");

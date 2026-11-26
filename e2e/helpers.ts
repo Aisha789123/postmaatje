@@ -19,6 +19,8 @@ export async function login(page: Page, email: string) {
 // Logs in through the e-mail link, which also confirms the address. The mail is read from
 // Mailpit (docker-compose) and removed afterwards.
 export async function loginWithLink(page: Page, email: string) {
+  // Mails from earlier runs hold links that no longer work after the test database was reset.
+  await page.request.delete(`${mailpit}/search?query=${encodeURIComponent(`to:"${email}"`)}`);
   await page.goto("/login");
   await page.locator("#link-email").fill(email);
   await page.getByRole("button", { name: "Stuur mij een link" }).click();

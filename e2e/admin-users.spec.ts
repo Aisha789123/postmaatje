@@ -31,7 +31,10 @@ test("searches, filters, sorts and pages through users", async ({ page }) => {
   await expect(table.locator("tbody tr").first()).toContainText(`lijst-${run}-25@example.com`);
 
   const first = `lijst-${run}-25@example.com`;
-  await page.getByRole("button", { name: `Acties voor ${first}` }).click();
+  await page
+    .getByRole("button", { name: `Acties voor ${first}` })
+    .filter({ visible: true })
+    .click();
   await page.getByRole("button", { name: "Blokkeren" }).click();
   await expect(table.locator("tbody tr").first()).toContainText("Geblokkeerd");
 

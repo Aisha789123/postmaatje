@@ -13,7 +13,7 @@ test("admins see Beheer in the mobile bar and the account menu", async ({ page }
 test("inside the admin area it is clear where you are, with a way back", async ({ page }) => {
   await loginAsAdmin(page);
   await page.goto("/admin");
-  await expect(page.getByRole("banner").locator("span", { hasText: /^Beheer$/ })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Beheer" })).toBeVisible();
   await expect(page.getByText("Proefversie")).toBeHidden();
   await page.getByRole("link", { name: "Terug naar de site" }).click();
   await expect(page).toHaveURL("/");
@@ -38,5 +38,6 @@ test.describe("on a computer", () => {
     await nav.getByRole("link", { name: "Beheer" }).click();
     await expect(page).toHaveURL("/admin");
     await expect(nav.getByRole("link", { name: "Beheer" })).toHaveAttribute("aria-current", "page");
+    await expect(page.getByRole("banner").locator("span", { hasText: /^Beheer$/ })).toBeVisible();
   });
 });

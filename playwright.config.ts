@@ -7,6 +7,8 @@ export default defineConfig({
   testDir: "e2e",
   timeout: 60_000,
   fullyParallel: false,
+  // One at a time: several tests log in as the same admin through e-mail links.
+  workers: 1,
   globalSetup: "./e2e/global-setup.ts",
   use: {
     ...devices["Pixel 5"],
