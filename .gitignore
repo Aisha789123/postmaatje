@@ -25,3 +25,6 @@ AGENTS.md
 .windsurf/
 skills-lock.json
 /src/generated/
+
+# Screenshots are made locally for checks, not kept in git.
+/docs/screenshots/
