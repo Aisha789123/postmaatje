@@ -45,6 +45,42 @@
 | 6   | Visuele controle op 1440 en 375 px, in- en uitgelogd; screenshots in docs         | klaar  |
 | 7   | Alle tests groen, lint schoon, docs bijgewerkt                                    | klaar  |
 
+## Layout-ronde
+
+Gecontroleerd met screenshots op 1440 en 375 px (home, upload, Mijn brieven, brief, account,
+footer; lokaal in `docs/screenshots/`, niet in git) en met metingen in de browser.
+
+1. **Layoutsysteem (wide / content / narrow, sectie-ruimte)** — gecontroleerd: ja. Header-
+   container 1280 px breed, Mijn brieven 960 px, upload en account 720 px. Elke sectie op de
+   homepage heeft 80 px ruimte boven en onder op 1440 px en 48 px op 375 px. "Voor brieven van
+   bijvoorbeeld" volgt het voorbeeld met precies één sectie-afstand; geen secties tegen elkaar.
+2. **Navigatie** — gecontroleerd: ja. Na 1500 px scrollen staat de header nog op y = 0. De
+   actieve pagina heeft een gevulde groene achtergrond ("Brief uitleggen" op /upload). Op 375 px
+   staat onderaan een balk met Uitleggen, Mijn brieven en Account/Inloggen, met icoon en tekst;
+   de actieve knop is lichtgroen. De pagina heeft 72 px extra ruimte onderaan, zodat de laatste
+   footerlink boven de balk eindigt. Op 1440 px is de balk er niet.
+3. **Homepage** — gecontroleerd: ja. Op 1440 px staan tekst (x = 116) en illustratie (x = 788)
+   naast elkaar, op 375 px onder elkaar. De drie stappen staan naast elkaar op dezelfde hoogte;
+   de nummers zijn ronde cirkels van precies 48 × 48 px met het cijfer in het midden. De banden
+   "Zo werkt het" (wit), "Je brief blijft van jou" (lichtgroen) en "Vragen" (wit) zijn 1440 px
+   breed, de inhoud staat in de container. "Voor brieven van bijvoorbeeld" is een eigen blok
+   onder het voorbeeld; "Bekijk zelf hoe het werkt" staat onder de voorbeeldkaart.
+4. **Footer** — gecontroleerd: ja. Vier kolommen naast elkaar op dezelfde hoogte (PostMaatje,
+   Hulp, Over, Juridisch), elk 268 px breed met gelijke tussenruimte. Onderste regel: "© 2026
+   PostMaatje" links, "Dit is uitleg, geen juridisch advies." rechts. Op 375 px onder elkaar.
+5. **Uploadpagina** — gecontroleerd: ja. Kolom 720 px. Tussen de taalkeuze en de knop staat
+   niets meer: er is geen enkel leeg blok in het formulier en geen `.notice`. De statusmelding
+   verschijnt pas onder de knop tijdens het uitleggen.
+6. **Mijn brieven** — gecontroleerd: ja. Container 960 px. De datum is het grootst (27 px tegen
+   18 px voor de rest). "over 12 dagen" is een eigen label; op 1440 px staat "Betalen voor" er
+   13 px naast, op 375 px eronder. Tussen "Binnenkort" en "Nog te doen" zit precies 48 px.
+7. **Dev-indicator** — gecontroleerd: ja. Geen zichtbare knop van Next.js in beeld en geen
+   actieve service worker in de ontwikkelmodus. Oorzaak, zie DECISIONS: de service worker van
+   de PWA serveerde in de ontwikkelmodus oude scripts en CSS uit zijn cache.
+8. **Screenshots uit git** — gecontroleerd: ja. `docs/screenshots/` staat in `.gitignore`;
+   `git ls-files docs/screenshots` is leeg.
+9. **Tests en lint** — gecontroleerd: ja. Zie hieronder.
+
 ## Wat werkt
 
 - Brief invoeren met camera, foto, PDF of geplakte tekst; meerdere pagina's, volgorde aanpassen.
@@ -67,11 +103,10 @@
 - Uitloggen beëindigt de sessie op de server; een oude cookie, de terugknop en de API geven
   daarna niets meer prijs. Beschermde pagina's sturen door naar inloggen, en na inloggen terug.
 - Installeerbaar als PWA.
-- Tests: 56 unit tests (Vitest) en 35 end-to-end tests (Playwright): 13 met axe-core op
-  WCAG 2.1 AA, 3 voor uitloggen en sessies, 1 die controleert dat er geen dev-badge in beeld
-  staat. Geen horizontale scroll op 375 px. Lint, typecheck en `next build` zijn schoon.
-- Screenshots van alle pagina's (1440 en 375 px, in- en uitgelogd, plus de menu's) staan in
-  `docs/screenshots/`.
+- Tests: 56 unit tests (Vitest) en 45 end-to-end tests (Playwright): 13 met axe-core op
+  WCAG 2.1 AA, 3 voor uitloggen en sessies, 4 voor navigatie, 3 die de layoutmaten meten, 2
+  voor de uploadpagina, 1 voor de dev-badge en 1 voor de service worker. Geen horizontale scroll op 375 px. Lint, typecheck en `next build` zijn schoon.
+- Screenshots maak je lokaal; ze staan in `docs/screenshots/` en niet in git.
 
 ## Wat nog niet af is
 

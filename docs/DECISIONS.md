@@ -205,3 +205,28 @@ Korte notities over keuzes die niet vanzelf spreken.
   modules serveren na wijzigingen, ook na een herstart. Uitgezet met
   `experimental.turbopackFileSystemCacheForDev: false`. De productiebuild gebruikt de cache niet.
 - **Screenshots** in `docs/screenshots/` als JPEG (kwaliteit 70) om de repo licht te houden.
+
+## Layout-ronde
+
+- **Waarom je oude opmaak en de "N" bleef zien**: de service worker van de PWA bewaarde alles
+  onder `/_next/static/` en serveerde het daarna uit zijn cache. In productie hebben die
+  bestanden een hash in hun naam; in de ontwikkelmodus niet. Je browser bleef dus oude scripts
+  (met de Next-indicator) en oude CSS (zonder de nieuwe klassen, met de oude groene balk) tonen,
+  ook na een herstart van de server. De service worker draait nu alleen in productie; in de
+  ontwikkelmodus ruimt de app een bestaande worker en zijn cache op. De cacheversie in `sw.js`
+  is verhoogd, zodat ook geïnstalleerde versies vers beginnen. Pushmeldingen werken daardoor
+  alleen in productie (`npm run build && npm start`).
+- **Drie containers**: `.wide` (1280 px), `.content` (960 px) en `.narrow` (720 px), elk met
+  eigen zijmarge. `main` zelf heeft geen breedte meer, zodat banden vanzelf over de volle
+  schermbreedte lopen; de oude `.band`-truc is weg. Lange brieven (twee kolommen) gebruiken
+  `.wide`, lijsten `.content`, formulieren en tekst `.narrow`.
+- **Pixels in plaats van rem voor maten uit de opdracht**: de basisletter is 18 px (beter
+  leesbaar), dus 1 rem = 18 px en Tailwind-afstanden zijn 12,5% groter dan hun naam doet
+  vermoeden. Containerbreedtes, sectie-ruimte (48/80 px), de 48 px tussen blokken in Mijn
+  brieven en de 48 px-cirkels staan daarom in pixels. `e2e/layout.spec.ts` meet ze na.
+- **Navigatie op mobiel** onderaan in plaats van een hamburgermenu: drie grote knoppen binnen
+  bereik van de duim. De header blijft bovenaan staan (sticky) met logo, taal en account.
+- **Mijn brieven**: "Binnenkort" en "Nog te doen" staan onder elkaar in plaats van naast elkaar,
+  zodat beide lijsten in de 960 px-container twee kaarten per rij kunnen tonen.
+- **Dev-server mist soms een wijziging** in `globals.css` (de file-watcher op Windows). Na
+  opslaan nogmaals opslaan of de server herstarten helpt; de productiebuild heeft er geen last van.
