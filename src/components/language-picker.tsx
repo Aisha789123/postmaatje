@@ -22,7 +22,7 @@ export function LanguagePicker() {
   return (
     <Menu
       label={`${t.nav.language}: ${getLanguage(language).name}`}
-      buttonClass="flex min-h-12 items-center gap-1.5 rounded-lg border-2 border-line bg-white px-3 font-bold uppercase"
+      buttonClass="flex h-11 items-center gap-1.5 rounded-lg border-2 border-line bg-white px-2.5 font-bold uppercase hover:border-primary sm:px-3"
       button={
         <>
           <svg

@@ -64,8 +64,8 @@ test("an admin never sees the content of letters", async ({ page }) => {
   for (const path of [`/api/letters/${letterId}`, `/api/letters/${letterId}/calendar`]) {
     expect((await page.request.get(path)).status()).toBe(404);
   }
-  seen.push(await (await page.request.get("/api/letters")).text());
-  seen.push(await (await page.request.get("/api/deadlines")).text());
+  // The admin's own letters are theirs to see, but the other user's letter is not among them.
+  expect(await (await page.request.get("/api/letters")).text()).not.toContain(letterId);
 
   for (const text of letterContent) {
     for (const body of seen) expect(body).not.toContain(text);

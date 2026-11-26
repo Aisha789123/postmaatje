@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Atkinson_Hyperlegible_Next } from "next/font/google";
+import { Atkinson_Hyperlegible } from "next/font/google";
 import { currentUser } from "@/auth";
 import { requireAdmin } from "@/lib/admin-access";
 import { Footer } from "@/components/footer";
@@ -14,10 +14,10 @@ import { getLanguage, languages } from "@/lib/languages";
 import { messages, type Messages } from "@/messages";
 import "./globals.css";
 
-const atkinson = Atkinson_Hyperlegible_Next({
+const atkinson = Atkinson_Hyperlegible({
+  weight: ["400", "700"],
   subsets: ["latin", "latin-ext"],
   variable: "--font-atkinson",
-  adjustFontFallback: false,
 });
 
 export async function generateMetadata(): Promise<Metadata> {

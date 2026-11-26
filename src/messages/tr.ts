@@ -23,7 +23,6 @@ export const tr: Messages = {
     language: "Dil",
     main: "Ana menü",
     register: "Hesap oluştur",
-    settings: "Ayarlar",
     accountMenu: "Hesap menüsü",
     organizations: "Kurumlar için",
     faq: "Sık sorulan sorular",
@@ -214,7 +213,7 @@ export const tr: Messages = {
     mailIgnore: "Bunu siz istemediyseniz bu e-postayı yok sayabilirsiniz.",
   },
   account: {
-    title: "Ayarlar",
+    title: "Hesabım",
     loggedIn: "{email} olarak giriş yaptınız.",
     settings: "Tercihler",
     keepFiles: "Mektuplarımın fotoğraflarını ve dosyalarını sakla",

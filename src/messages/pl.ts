@@ -23,7 +23,6 @@ export const pl: Messages = {
     language: "Język",
     main: "Menu główne",
     register: "Załóż konto",
-    settings: "Ustawienia",
     accountMenu: "Menu konta",
     organizations: "Dla organizacji",
     faq: "Najczęstsze pytania",
@@ -213,7 +212,7 @@ export const pl: Messages = {
     mailIgnore: "Jeśli o to nie prosiłeś, możesz zignorować tę wiadomość.",
   },
   account: {
-    title: "Ustawienia",
+    title: "Moje konto",
     loggedIn: "Jesteś zalogowany jako {email}.",
     settings: "Preferencje",
     keepFiles: "Zachowuj zdjęcia i pliki moich listów",

@@ -24,7 +24,6 @@ export const en: Messages = {
     language: "Language",
     main: "Main menu",
     register: "Create account",
-    settings: "Settings",
     accountMenu: "Account menu",
     organizations: "For organisations",
     faq: "Frequently asked questions",
@@ -215,7 +214,7 @@ export const en: Messages = {
     mailIgnore: "Did you not ask for this? Then you can ignore this email.",
   },
   account: {
-    title: "Settings",
+    title: "My account",
     loggedIn: "You are logged in as {email}.",
     settings: "Preferences",
     keepFiles: "Keep the photos and files of my letters",

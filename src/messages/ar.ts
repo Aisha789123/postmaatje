@@ -23,7 +23,6 @@ export const ar: Messages = {
     language: "اللغة",
     main: "القائمة الرئيسية",
     register: "إنشاء حساب",
-    settings: "الإعدادات",
     accountMenu: "قائمة الحساب",
     organizations: "للمؤسسات",
     faq: "الأسئلة الشائعة",
@@ -212,7 +211,7 @@ export const ar: Messages = {
     mailIgnore: "إذا لم تطلب هذا، يمكنك تجاهل هذه الرسالة.",
   },
   account: {
-    title: "الإعدادات",
+    title: "حسابي",
     loggedIn: "أنت مسجل الدخول باسم {email}.",
     settings: "التفضيلات",
     keepFiles: "احتفظ بصور وملفات رسائلي",

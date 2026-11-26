@@ -12,7 +12,7 @@ export function AccountMenu({ email, admin }: { email: string; admin: boolean })
   return (
     <Menu
       label={t.nav.accountMenu}
-      buttonClass="flex size-12 items-center justify-center rounded-full bg-primary text-xl font-bold text-white uppercase"
+      buttonClass="flex size-10 items-center justify-center rounded-full bg-primary text-lg font-bold text-white uppercase hover:bg-primary-dark"
       button={<span aria-hidden="true">{email[0]}</span>}
     >
       <p className="truncate px-3 pt-1 pb-2 text-base text-muted">{email}</p>
@@ -20,7 +20,7 @@ export function AccountMenu({ email, admin }: { email: string; admin: boolean })
         {t.nav.letters}
       </Link>
       <Link href="/account" className={menuItemClass}>
-        {t.nav.settings}
+        {t.nav.account}
       </Link>
       {admin && (
         <Link href="/admin" className={menuItemClass}>

@@ -24,7 +24,6 @@ export const so: Messages = {
     language: "Luqadda",
     main: "Liiska ugu weyn",
     register: "Samee akoon",
-    settings: "Dejinta",
     accountMenu: "Liiska akoonka",
     organizations: "Hay'adaha",
     faq: "Su'aalaha badanaa la is weydiiyo",
@@ -215,7 +214,7 @@ export const so: Messages = {
     mailIgnore: "Haddii aadan tan codsan, iska indho tir iimaylkan.",
   },
   account: {
-    title: "Dejinta",
+    title: "Akoonkayga",
     loggedIn: "Waxaad ku gashay {email}.",
     settings: "Doorashooyinka",
     keepFiles: "Kaydi sawirrada iyo faylasha warqadahayga",

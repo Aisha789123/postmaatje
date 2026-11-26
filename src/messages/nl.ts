@@ -21,7 +21,6 @@ export const nl = {
     language: "Taal",
     main: "Hoofdmenu",
     register: "Account maken",
-    settings: "Instellingen",
     accountMenu: "Accountmenu",
     organizations: "Voor organisaties",
     faq: "Veelgestelde vragen",
@@ -213,7 +212,7 @@ export const nl = {
     mailIgnore: "Heb je dit niet gevraagd? Dan kun je deze e-mail negeren.",
   },
   account: {
-    title: "Instellingen",
+    title: "Mijn account",
     loggedIn: "Je bent ingelogd als {email}.",
     settings: "Voorkeuren",
     keepFiles: "Bewaar de foto's en bestanden van mijn brieven",

@@ -23,7 +23,6 @@ export const ti: Messages = {
     language: "ቋንቋ",
     main: "ቀንዲ ዝርዝር",
     register: "ሕሳብ ክፈት",
-    settings: "ኣቀማምጣ",
     accountMenu: "ዝርዝር ሕሳብ",
     organizations: "ንትካላት",
     faq: "ብተደጋጋሚ ዝሕተቱ ሕቶታት",
@@ -209,7 +208,7 @@ export const ti: Messages = {
     mailIgnore: "ነዚ እንተ ዘይሓቲትካ፡ ነዚ ኢመይል ሸለል ክትብሎ ትኽእል።",
   },
   account: {
-    title: "ኣቀማምጣ",
+    title: "ሕሳበይ",
     loggedIn: "ብ{email} ኣቲኻ ኣለኻ።",
     settings: "ምርጫታት",
     keepFiles: "ስእልታትን ፋይላትን ደብዳቤታተይ ዕቀብ",

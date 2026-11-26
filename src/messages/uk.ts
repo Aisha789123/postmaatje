@@ -23,7 +23,6 @@ export const uk: Messages = {
     language: "Мова",
     main: "Головне меню",
     register: "Створити акаунт",
-    settings: "Налаштування",
     accountMenu: "Меню акаунта",
     organizations: "Для організацій",
     faq: "Поширені запитання",
@@ -213,7 +212,7 @@ export const uk: Messages = {
     mailIgnore: "Якщо ви цього не просили, просто проігноруйте цей лист.",
   },
   account: {
-    title: "Налаштування",
+    title: "Мій акаунт",
     loggedIn: "Ви увійшли як {email}.",
     settings: "Уподобання",
     keepFiles: "Зберігати фото і файли моїх листів",
