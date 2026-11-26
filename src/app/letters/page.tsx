@@ -49,7 +49,7 @@ export default async function LettersPage() {
   }
 
   return (
-    <div className="content section space-y-10">
+    <div className="content section space-y-[48px]">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h1 className="text-3xl font-bold">{t.letters.title}</h1>
         <Link href="/upload" className="button">
@@ -57,43 +57,39 @@ export default async function LettersPage() {
         </Link>
       </div>
 
-      <div className="grid gap-10 lg:grid-cols-[1fr_2fr]">
-        <section aria-labelledby="soon-title">
-          <h2 id="soon-title" className="mb-3 text-2xl font-bold">
-            {t.letters.soonTitle}
-          </h2>
-          {deadlines.length === 0 ? (
-            <p className="text-lg">{t.letters.noDeadlines}</p>
-          ) : (
-            <ul className="space-y-3">
-              {deadlines.map((deadline) => {
-                const date = deadline.date.toISOString();
-                return (
-                  <li key={deadline.id}>
-                    <CardLink href={`/letters/${deadline.letter.id}`}>
-                      <span className="flex flex-col gap-1 sm:flex-row sm:gap-4">
-                        <span className="shrink-0 font-bold text-primary sm:w-28">
-                          {formatDaysUntil(date, language)}
-                        </span>
-                        <span className="min-w-0 break-words">
-                          <span className="block text-lg font-bold">{deadline.label}</span>
-                          <span className="block">{formatDate(date, language)}</span>
-                          <span className="block text-muted">{deadline.letter.subject}</span>
-                        </span>
+      <section aria-labelledby="soon-title">
+        <h2 id="soon-title" className="mb-4 text-2xl font-bold">
+          {t.letters.soonTitle}
+        </h2>
+        {deadlines.length === 0 ? (
+          <p className="text-lg">{t.letters.noDeadlines}</p>
+        ) : (
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {deadlines.map((deadline) => {
+              const date = deadline.date.toISOString();
+              return (
+                <li key={deadline.id}>
+                  <CardLink href={`/letters/${deadline.letter.id}`}>
+                    <span className="block text-2xl leading-tight font-bold">
+                      {formatDate(date, language)}
+                    </span>
+                    <span className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
+                      <span className="rounded-full bg-primary-soft px-3 py-0.5 text-base font-bold text-primary">
+                        {formatDaysUntil(date, language)}
                       </span>
-                    </CardLink>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
-        </section>
+                      <span className="font-bold">{deadline.label}</span>
+                    </span>
+                    <span className="mt-1 block text-muted">{deadline.letter.subject}</span>
+                  </CardLink>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </section>
 
-        <div className="space-y-10">
-          <LetterList title={t.letters.open} letters={open} language={language} t={t} />
-          <LetterList title={t.letters.done} letters={done} language={language} t={t} />
-        </div>
-      </div>
+      <LetterList title={t.letters.open} letters={open} language={language} t={t} />
+      <LetterList title={t.letters.done} letters={done} language={language} t={t} />
     </div>
   );
 }
@@ -114,8 +110,8 @@ function LetterList({
   if (letters.length === 0) return null;
   return (
     <section aria-label={title}>
-      <h2 className="mb-3 text-2xl font-bold">{title}</h2>
-      <ul className="grid gap-3 xl:grid-cols-2">
+      <h2 className="mb-4 text-2xl font-bold">{title}</h2>
+      <ul className="grid gap-3 sm:grid-cols-2">
         {letters.map((letter) => (
           <li key={letter.id}>
             <CardLink href={`/letters/${letter.id}`}>
