@@ -171,3 +171,37 @@ Korte notities over keuzes die niet vanzelf spreken.
 - Het beheerdeel is alleen in het Nederlands (`src/messages/admin.ts`); het is voor het team.
 - Voor de tests staat `admin-e2e@example.com` in de lokale `.env` en in de Playwright-config.
   Zet in productie alleen echte adressen in `ADMIN_EMAILS`.
+
+## Verbeterronde 3
+
+- **Oorzaak van de uitlogfout**: het accountmenu sloot zichzelf bij elke klik op een knop. Daardoor
+  verdween het uitlogformulier uit de pagina voordat het werd verstuurd, en gebeurde er niets.
+  Uitloggen is nu een gewone knop die de server-actie aanroept en daarna de pagina helemaal
+  opnieuw laadt (`location.replace("/")`), zodat er niets van de vorige gebruiker in het geheugen
+  of de router-cache blijft.
+- **Sessie echt beëindigen**: Auth.js gebruikt hier JWT-sessies (nodig voor inloggen met
+  wachtwoord), dus er is geen sessierij in de database om te verwijderen. In plaats daarvan
+  krijgt de gebruiker bij uitloggen `sessionsFrom = nu`; elk token dat daarvoor is uitgegeven
+  wordt geweigerd. Een gekopieerde oude cookie werkt dus niet meer. Uitloggen beëindigt hiermee
+  de sessies op alle apparaten van die gebruiker.
+- **Beschermde pagina's** (Mijn brieven, brief, Mijn account, beheer) zijn `force-dynamic`,
+  controleren de sessie bij elke aanvraag en sturen zonder sessie door naar
+  `/login?next=...`; na inloggen kom je terug op die pagina (alleen paden op deze site). Deze
+  pagina's en alle API-routes sturen `Cache-Control: private, no-store`, zodat de terugknop na
+  uitloggen niets toont. Beheer-API's geven 401 zonder sessie en 404 voor niet-admins.
+- **Header**: één container van max. 1280 px voor header, inhoud en footer. Op mobiel een
+  hamburgermenu; het menu hoort bij de pagina waarop het geopend is en sluit dus vanzelf na
+  navigeren. Het accountmenu heeft "Mijn account" in plaats van "Instellingen", en de pagina
+  heet ook zo.
+- **Layout**: formulieren, uitleg en tekstpagina's staan in een leeskolom (max. 768 px, tekst
+  max. 70 tekens). Banden over de volle breedte gebruiken een `.band`-klasse die de achtergrond
+  tot de schermrand laat lopen terwijl de inhoud uitgelijnd blijft. Een brief heeft op brede
+  schermen twee kolommen: de uitleg links, datums en bedragen rechts (blijven in beeld). Op
+  mobiel blijft de volgorde: samenvatting, stappen, datums.
+- **Lettertype** is nu Atkinson Hyperlegible (in plaats van de Next-variant). Voor de
+  Next-variant heeft Next.js geen fallback-metrics; dat gaf bij elke compilatie een waarschuwing,
+  die in de dev-modus als "1 Issue" in beeld kwam.
+- **Dev-cache uit**: de bestandscache van Turbopack voor `next dev` bleef op Windows oude CSS en
+  modules serveren na wijzigingen, ook na een herstart. Uitgezet met
+  `experimental.turbopackFileSystemCacheForDev: false`. De productiebuild gebruikt de cache niet.
+- **Screenshots** in `docs/screenshots/` als JPEG (kwaliteit 70) om de repo licht te houden.

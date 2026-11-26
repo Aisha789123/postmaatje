@@ -33,6 +33,18 @@
 | 12  | Beheer op /admin: gebruikers, statistieken, berichten, logboek               | klaar  |
 | 13  | Gecontroleerd op 375 px en desktop, tests groen, lint schoon                 | klaar  |
 
+## Verbeterronde 3 (fouten)
+
+| #   | Onderdeel                                                                         | Status |
+| --- | --------------------------------------------------------------------------------- | ------ |
+| 1   | Uitloggen beëindigt de sessie echt; beschermde pagina's sturen door, geen caching | klaar  |
+| 2   | Header over de volle breedte, accountmenu, hamburgermenu op mobiel                | klaar  |
+| 3   | Lege groene balk op de uploadpagina weg                                           | klaar  |
+| 4   | Eén containerbreedte, leeskolom, banden over de volle breedte, nieuwe footer      | klaar  |
+| 5   | Dev-indicator en "Issue"-badge echt weg (met test)                                | klaar  |
+| 6   | Visuele controle op 1440 en 375 px, in- en uitgelogd; screenshots in docs         | klaar  |
+| 7   | Alle tests groen, lint schoon, docs bijgewerkt                                    | klaar  |
+
 ## Wat werkt
 
 - Brief invoeren met camera, foto, PDF of geplakte tekst; meerdere pagina's, volgorde aanpassen.
@@ -52,9 +64,14 @@
 - Beheer: gebruikers (met aantal brieven, laatst actief), blokkeren en verwijderen met
   bevestiging, statistieken als totalen, berichten afhandelen, logboek van beheeracties.
   Admins kunnen nooit de inhoud van brieven zien; daar is een test voor.
+- Uitloggen beëindigt de sessie op de server; een oude cookie, de terugknop en de API geven
+  daarna niets meer prijs. Beschermde pagina's sturen door naar inloggen, en na inloggen terug.
 - Installeerbaar als PWA.
-- Tests: 56 unit tests (Vitest) en 31 end-to-end tests (Playwright), waarvan 13 met axe-core op
-  WCAG 2.1 AA. Geen horizontale scroll op 375 px. Lint, typecheck en `next build` zijn schoon.
+- Tests: 56 unit tests (Vitest) en 35 end-to-end tests (Playwright): 13 met axe-core op
+  WCAG 2.1 AA, 3 voor uitloggen en sessies, 1 die controleert dat er geen dev-badge in beeld
+  staat. Geen horizontale scroll op 375 px. Lint, typecheck en `next build` zijn schoon.
+- Screenshots van alle pagina's (1440 en 375 px, in- en uitgelogd, plus de menu's) staan in
+  `docs/screenshots/`.
 
 ## Wat nog niet af is
 
@@ -79,14 +96,16 @@
 
 ## Morgen te doen
 
-1. Zet je eigen e-mailadres in `ADMIN_EMAILS` in `.env`, bijvoorbeeld
+1. Kijk de screenshots in `docs/screenshots/` door, en log op je eigen telefoon in en uit om de
+   uitlogfout zelf na te lopen. Uitloggen beëindigt nu je sessies op al je apparaten.
+2. Zet je eigen e-mailadres in `ADMIN_EMAILS` in `.env`, bijvoorbeeld
    `ADMIN_EMAILS="jouw@adres.nl"`, log in en open `/admin`. Haal `admin-e2e@example.com` weg
    als je de tests niet lokaal draait; laat hem staan als je dat wel doet.
-2. `ANTHROPIC_API_KEY` invullen in `.env` en `AI_PROVIDER="claude"` zetten. Probeer een paar
+3. `ANTHROPIC_API_KEY` invullen in `.env` en `AI_PROVIDER="claude"` zetten. Probeer een paar
    echte brieven (foto, PDF, meerdere pagina's, een brief met BSN) en kijk of datums, citaten en
    de soort afzender kloppen.
-3. Op je eigen telefoon testen: `npm run build && npm start`, open via een tunnel met https
+4. Op je eigen telefoon testen: `npm run build && npm start`, open via een tunnel met https
    (camera, pushmeldingen en installeren werken alleen via https of localhost).
-4. Vertalingen en juridische teksten laten nakijken; organisatiegegevens invullen.
-5. Rate limiting toevoegen en een scheduler instellen voor `POST /api/jobs/daily` voordat de app
+5. Vertalingen en juridische teksten laten nakijken; organisatiegegevens invullen.
+6. Rate limiting toevoegen en een scheduler instellen voor `POST /api/jobs/daily` voordat de app
    online gaat.
