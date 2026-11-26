@@ -22,6 +22,9 @@ export const en: Messages = {
     account: "My account",
     language: "Language",
     main: "Main menu",
+    register: "Create account",
+    settings: "Settings",
+    accountMenu: "Account menu",
   },
   home: {
     title: "Don't understand a letter? We explain it.",
@@ -73,7 +76,6 @@ export const en: Messages = {
     language: "In which language do you want the explanation?",
     submit: "Explain my letter",
     working: "We are reading your letter. This usually takes less than a minute.",
-    saved: "You are logged in. The explanation is saved in My letters.",
     notSaved:
       "You are not logged in. The explanation stays only on this device. Log in to save your letters and dates.",
   },
@@ -200,7 +202,7 @@ export const en: Messages = {
     mailIgnore: "Did you not ask for this? Then you can ignore this email.",
   },
   account: {
-    title: "My account",
+    title: "Settings",
     loggedIn: "You are logged in as {email}.",
     settings: "Settings",
     keepFiles: "Keep the photos and files of my letters",

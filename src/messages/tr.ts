@@ -21,6 +21,9 @@ export const tr: Messages = {
     account: "Hesabım",
     language: "Dil",
     main: "Ana menü",
+    register: "Hesap oluştur",
+    settings: "Ayarlar",
+    accountMenu: "Hesap menüsü",
   },
   home: {
     title: "Bir mektubu anlamadınız mı? Biz açıklıyoruz.",
@@ -72,7 +75,6 @@ export const tr: Messages = {
     language: "Açıklamayı hangi dilde istiyorsunuz?",
     submit: "Mektubumu açıkla",
     working: "Mektubunuzu okuyoruz. Bu genellikle bir dakikadan az sürer.",
-    saved: "Giriş yaptınız. Açıklama Mektuplarım bölümüne kaydedilir.",
     notSaved:
       "Giriş yapmadınız. Açıklama sadece bu cihazda kalır. Mektuplarınızı ve tarihlerinizi kaydetmek için giriş yapın.",
   },
@@ -199,7 +201,7 @@ export const tr: Messages = {
     mailIgnore: "Bunu siz istemediyseniz bu e-postayı yok sayabilirsiniz.",
   },
   account: {
-    title: "Hesabım",
+    title: "Ayarlar",
     loggedIn: "{email} olarak giriş yaptınız.",
     settings: "Ayarlar",
     keepFiles: "Mektuplarımın fotoğraflarını ve dosyalarını sakla",

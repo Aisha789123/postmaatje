@@ -2,33 +2,27 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { AccountMenu } from "./account-menu";
 import { useI18n } from "./i18n";
 import { LanguagePicker } from "./language-picker";
 import { Logo } from "./logo";
 
-export function Header({ loggedIn }: { loggedIn: boolean }) {
+export function Header({ email }: { email: string | null }) {
   const { t } = useI18n();
   const pathname = usePathname();
   const links = [
     { href: "/upload", label: t.nav.upload },
     { href: "/letters", label: t.nav.letters },
-    loggedIn ? { href: "/account", label: t.nav.account } : { href: "/login", label: t.nav.login },
   ];
 
   return (
     <header className="border-b border-line bg-white">
-      <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-        <Link href="/" className="rounded-lg">
+      <div className="mx-auto flex max-w-3xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3">
+        <Link href="/" className="me-auto rounded-lg">
           <Logo />
         </Link>
-        <div className="sm:order-last">
-          <LanguagePicker />
-        </div>
-        <nav
-          aria-label={t.nav.main}
-          className="order-last w-full sm:order-none sm:w-auto sm:flex-1 sm:px-4"
-        >
-          <ul className="flex flex-wrap gap-x-5 gap-y-1">
+        <nav aria-label={t.nav.main} className="order-last w-full sm:order-none sm:w-auto">
+          <ul className="flex flex-wrap items-center gap-x-5">
             {links.map((link) => (
               <li key={link.href}>
                 <Link
@@ -40,8 +34,28 @@ export function Header({ loggedIn }: { loggedIn: boolean }) {
                 </Link>
               </li>
             ))}
+            {!email && (
+              <li className="ms-auto sm:hidden">
+                <Link href="/register" className="link">
+                  {t.nav.register}
+                </Link>
+              </li>
+            )}
           </ul>
         </nav>
+        <LanguagePicker />
+        {email ? (
+          <AccountMenu email={email} />
+        ) : (
+          <div className="flex items-center gap-2">
+            <Link href="/login" className="button-quiet min-h-12 px-3">
+              {t.nav.login}
+            </Link>
+            <Link href="/register" className="button hidden min-h-12 px-4 text-base sm:inline-flex">
+              {t.nav.register}
+            </Link>
+          </div>
+        )}
       </div>
     </header>
   );

@@ -2,6 +2,11 @@ import { expect, test, type Page } from "@playwright/test";
 
 const letterText = "Geachte heer Jansen, u heeft de aanslag nog niet betaald.";
 
+async function switchLanguage(page: Page, from: RegExp, to: string) {
+  await page.getByRole("button", { name: from }).click();
+  await page.getByRole("button", { name: to }).click();
+}
+
 async function explainText(page: Page) {
   await page.goto("/upload");
   await page.getByText("Of plak de tekst van de brief").click();
@@ -64,7 +69,7 @@ test("asks for input before explaining", async ({ page }) => {
 
 test("switches the interface to Arabic, right to left", async ({ page }) => {
   await page.goto("/");
-  await page.getByLabel("Taal").selectOption("ar");
+  await switchLanguage(page, /^Taal/, "العربية");
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("لا تفهم رسالة؟ نحن نشرحها لك.");
 });
@@ -94,4 +99,22 @@ test("keeps letters, deadlines and status with an account", async ({ page }) => 
   await expect(page).toHaveURL("/");
   await page.goto("/letters");
   await expect(page.getByText("Log in om je brieven te zien.")).toBeVisible();
+});
+
+test("explains in the chosen language, also after switching the interface", async ({ page }) => {
+  await page.goto("/upload");
+  await switchLanguage(page, /^Taal/, "English");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Explain a letter");
+  await switchLanguage(page, /^Language/, "Nederlands");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Brief uitleggen");
+  await expect(page.getByLabel("In welke taal wil je de uitleg?")).toHaveValue("nl");
+
+  await page.getByText("Of plak de tekst van de brief").click();
+  await page.getByLabel("Tekst van de brief").fill(letterText);
+  await page.getByLabel("In welke taal wil je de uitleg?").selectOption("tr");
+  await page.getByRole("button", { name: "Leg mijn brief uit" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Hatırlatma: 2025 gelir vergisi ödenmedi",
+  );
+  await expect(page.getByText("Hâlâ 312,00 € ödemeniz gerekiyor.")).toBeVisible();
 });

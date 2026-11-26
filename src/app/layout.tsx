@@ -46,7 +46,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           {t.common.skip}
         </a>
         <I18nProvider language={language} t={t}>
-          <Header loggedIn={Boolean(session)} />
+          <Header email={session?.user?.email ?? null} />
           <p className="border-b border-line bg-primary-soft px-4 py-2 text-center text-base font-bold">
             {t.common.disclaimer}
           </p>

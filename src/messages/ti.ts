@@ -21,6 +21,9 @@ export const ti: Messages = {
     account: "ሕሳበይ",
     language: "ቋንቋ",
     main: "ቀንዲ ዝርዝር",
+    register: "ሕሳብ ክፈት",
+    settings: "ኣቀማምጣ",
+    accountMenu: "ዝርዝር ሕሳብ",
   },
   home: {
     title: "ደብዳቤ ኣይተረደኣካን? ንሕና ነብርሃልካ።",
@@ -71,7 +74,6 @@ export const ti: Messages = {
     language: "ብኣየናይ ቋንቋ ክትረኽቦ ትደሊ?",
     submit: "ደብዳቤይ ኣብርህ",
     working: "ደብዳቤኻ ነንብብ ኣለና። መብዛሕትኡ ግዜ ካብ ሓንቲ ደቒቕ ዝወሓደ ይወስድ።",
-    saved: "ኣቲኻ ኣለኻ። እቲ መብርሂ ኣብ ደብዳቤታተይ ይዕቀብ።",
     notSaved: "ኣይኣቶኻን። እቲ መብርሂ ኣብዚ መሳርሒ ጥራይ ይጸንሕ። ደብዳቤታትካን ዕለታትካን ንምዕቃብ እቶ።",
   },
   errors: {
@@ -195,7 +197,7 @@ export const ti: Messages = {
     mailIgnore: "ነዚ እንተ ዘይሓቲትካ፡ ነዚ ኢመይል ሸለል ክትብሎ ትኽእል።",
   },
   account: {
-    title: "ሕሳበይ",
+    title: "ኣቀማምጣ",
     loggedIn: "ብ{email} ኣቲኻ ኣለኻ።",
     settings: "ኣቀማምጣ",
     keepFiles: "ስእልታትን ፋይላትን ደብዳቤታተይ ዕቀብ",

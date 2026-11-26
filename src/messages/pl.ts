@@ -21,6 +21,9 @@ export const pl: Messages = {
     account: "Moje konto",
     language: "Język",
     main: "Menu główne",
+    register: "Załóż konto",
+    settings: "Ustawienia",
+    accountMenu: "Menu konta",
   },
   home: {
     title: "Nie rozumiesz listu? Wyjaśnimy go.",
@@ -72,7 +75,6 @@ export const pl: Messages = {
     language: "W jakim języku chcesz wyjaśnienie?",
     submit: "Wyjaśnij mój list",
     working: "Czytamy twój list. Zwykle trwa to mniej niż minutę.",
-    saved: "Jesteś zalogowany. Wyjaśnienie zostanie zapisane w Moich listach.",
     notSaved:
       "Nie jesteś zalogowany. Wyjaśnienie zostaje tylko na tym urządzeniu. Zaloguj się, aby zapisać listy i daty.",
   },
@@ -198,7 +200,7 @@ export const pl: Messages = {
     mailIgnore: "Jeśli o to nie prosiłeś, możesz zignorować tę wiadomość.",
   },
   account: {
-    title: "Moje konto",
+    title: "Ustawienia",
     loggedIn: "Jesteś zalogowany jako {email}.",
     settings: "Ustawienia",
     keepFiles: "Zachowuj zdjęcia i pliki moich listów",

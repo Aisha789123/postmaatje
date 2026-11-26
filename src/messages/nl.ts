@@ -19,6 +19,9 @@ export const nl = {
     account: "Mijn account",
     language: "Taal",
     main: "Hoofdmenu",
+    register: "Account maken",
+    settings: "Instellingen",
+    accountMenu: "Accountmenu",
   },
   home: {
     title: "Snap je een brief niet? Wij leggen het uit.",
@@ -70,7 +73,6 @@ export const nl = {
     language: "In welke taal wil je de uitleg?",
     submit: "Leg mijn brief uit",
     working: "We lezen je brief. Dit duurt meestal minder dan een minuut.",
-    saved: "Je bent ingelogd. De uitleg wordt bewaard bij Mijn brieven.",
     notSaved:
       "Je bent niet ingelogd. De uitleg blijft alleen op dit apparaat. Log in om je brieven en datums te bewaren.",
   },
@@ -197,7 +199,7 @@ export const nl = {
     mailIgnore: "Heb je dit niet gevraagd? Dan kun je deze e-mail negeren.",
   },
   account: {
-    title: "Mijn account",
+    title: "Instellingen",
     loggedIn: "Je bent ingelogd als {email}.",
     settings: "Instellingen",
     keepFiles: "Bewaar de foto's en bestanden van mijn brieven",

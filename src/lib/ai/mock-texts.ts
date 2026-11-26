@@ -148,8 +148,7 @@ export const mockTexts: Record<LanguageCode, MockTexts> = {
       reference: "ቁጽሪ ክፍሊት",
       iban: "ቁጽሪ ሕሳብ (IBAN)",
     },
-    ifIgnored:
-      "ብግዜኡ እንተ ዘይከፊልካ፡ ተወሳኺ ወጻኢ ዘለዎ ትእዛዝ ክፍሊት ክመጸካ እዩ። ድሕሪኡ deurwaarder ክመጽእ ይኽእል።",
+    ifIgnored: "ብግዜኡ እንተ ዘይከፊልካ፡ ተወሳኺ ወጻኢ ዘለዎ ትእዛዝ ክፍሊት ክመጸካ እዩ። ድሕሪኡ deurwaarder ክመጽእ ይኽእል።",
     reasons: {
       sender: "እቲ መጠን ጌጋ እዩ ኢልካ እንተ ሓሰብካ ደውል ወይ ጸሓፍ።",
       debt_help: "ክትከፍሎም ዘይትኽእል ካልኦት ሕሳባት እንተ ኣለዉኻ ሓገዝ ሕተት።",

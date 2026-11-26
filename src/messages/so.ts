@@ -22,6 +22,9 @@ export const so: Messages = {
     account: "Akoonkayga",
     language: "Luqadda",
     main: "Liiska ugu weyn",
+    register: "Samee akoon",
+    settings: "Dejinta",
+    accountMenu: "Liiska akoonka",
   },
   home: {
     title: "Warqad ma fahmin? Annaga ayaa kuu sharaxaya.",
@@ -73,7 +76,6 @@ export const so: Messages = {
     language: "Luqaddee ayaad sharaxaadda ku rabtaa?",
     submit: "Sharax warqaddayda",
     working: "Waxaan akhrinaynaa warqaddaada. Inta badan waxay qaadataa wax ka yar hal daqiiqo.",
-    saved: "Waad gashay. Sharaxaadda waxaa lagu kaydinayaa Warqadahayga.",
     notSaved:
       "Ma aadan galin. Sharaxaaddu waxay ku jiraysaa qalabkan oo keliya. Gal si aad u kaydiso warqadahaaga iyo taariikhaha.",
   },
@@ -200,7 +202,7 @@ export const so: Messages = {
     mailIgnore: "Haddii aadan tan codsan, iska indho tir iimaylkan.",
   },
   account: {
-    title: "Akoonkayga",
+    title: "Dejinta",
     loggedIn: "Waxaad ku gashay {email}.",
     settings: "Dejinta",
     keepFiles: "Kaydi sawirrada iyo faylasha warqadahayga",
