@@ -8,7 +8,7 @@ export function apiError(code: string, status: number) {
 
 export function errorResponse(error: unknown) {
   if (error instanceof InputError) return apiError(error.code, 400);
-  if (error instanceof ZodError) return apiError("invalid", 400);
+  if (error instanceof ZodError || error instanceof SyntaxError) return apiError("invalid", 400);
   if (error instanceof AiError) return apiError(error.code, 502);
   throw error;
 }
