@@ -168,7 +168,6 @@ export function UploadForm({ loggedIn }: { loggedIn: boolean }) {
         </select>
       </div>
 
-      {!loggedIn && <p className="notice">{t.upload.notSaved}</p>}
 
       {error && (
         <p role="alert" className="alert">

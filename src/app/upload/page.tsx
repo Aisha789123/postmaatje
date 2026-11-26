@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { auth } from "@/auth";
+import { currentUserId } from "@/auth";
 import { UploadForm } from "@/components/upload-form";
 import { getMessages } from "@/lib/i18n";
 
@@ -9,13 +9,16 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function UploadPage() {
   const t = await getMessages();
-  const session = await auth();
+  const loggedIn = Boolean(await currentUserId());
 
   return (
     <>
-      <h1 className="mb-3 text-3xl font-bold">{t.upload.title}</h1>
-      <p className="mb-8 text-lg">{t.upload.lead}</p>
-      <UploadForm loggedIn={Boolean(session)} />
+      <div className="mb-8 space-y-3">
+        <h1 className="text-3xl font-bold">{t.upload.title}</h1>
+        <p className="text-lg">{t.upload.lead}</p>
+        {!loggedIn && <p className="text-muted">{t.upload.notSaved}</p>}
+      </div>
+      <UploadForm loggedIn={loggedIn} />
     </>
   );
 }
