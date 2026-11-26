@@ -231,7 +231,10 @@ export const nl = {
     calendarText: "Herinnering van PostMaatje. Kijk in de brief of de datum klopt.",
   },
   install: {
-    button: "Zet op beginscherm",
+    button: "Installeren",
+    text: "Zet PostMaatje op je beginscherm. Dan heb je het altijd bij de hand.",
+    ios: "Tik onderin op het deel-icoon en kies 'Zet op beginscherm'.",
+    close: "Sluiten",
   },
   privacy: {
     title: "Privacy",

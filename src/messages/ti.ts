@@ -225,7 +225,10 @@ export const ti: Messages = {
     calendarText: "መዘኻኸሪ ካብ PostMaatje። እቲ ዕለት ቅኑዕ ምዃኑ ኣብቲ ደብዳቤ ኣረጋግጽ።",
   },
   install: {
-    button: "ናብ መበገሲ ስክሪን ወስኽ",
+    button: "ኣቐምጥ",
+    text: "PostMaatje ኩሉ ግዜ ኣብ ኢድካ ምእንቲ ክህሉ ናብ መበገሲ ስክሪን ወስኾ።",
+    ios: "ኣብ ታሕቲ ዘሎ ምልክት ምክፋል ጠውቕ እሞ 'Add to Home Screen' ምረጽ።",
+    close: "ዕጸው",
   },
   privacy: {
     title: "ብሕታዊነት",

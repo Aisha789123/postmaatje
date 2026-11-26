@@ -232,7 +232,10 @@ export const tr: Messages = {
     calendarText: "PostMaatje'den hatırlatma. Tarihin doğru olduğunu mektuptan kontrol edin.",
   },
   install: {
-    button: "Ana ekrana ekle",
+    button: "Yükle",
+    text: "PostMaatje'yi ana ekranınıza ekleyin, hep elinizin altında olsun.",
+    ios: "Alttaki paylaş simgesine dokunun ve 'Ana Ekrana Ekle'yi seçin.",
+    close: "Kapat",
   },
   privacy: {
     title: "Gizlilik",

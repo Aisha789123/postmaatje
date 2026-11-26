@@ -1,6 +1,5 @@
 import Link from "next/link";
 import type { Messages } from "@/messages";
-import { InstallButton } from "./install-button";
 
 export function Footer({ t }: { t: Messages }) {
   const links = [
@@ -19,9 +18,6 @@ export function Footer({ t }: { t: Messages }) {
               </Link>
             </li>
           ))}
-          <li>
-            <InstallButton />
-          </li>
         </ul>
         <p className="text-base text-muted">{t.common.disclaimer}</p>
       </div>

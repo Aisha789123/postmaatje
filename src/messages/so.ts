@@ -233,7 +233,10 @@ export const so: Messages = {
     calendarText: "Xusuusin ka timid PostMaatje. Warqadda ka hubi in taariikhdu sax tahay.",
   },
   install: {
-    button: "Ku dar shaashadda hore",
+    button: "Ku rakib",
+    text: "PostMaatje ku dar shaashadda hore, si uu had iyo jeer kuu dhow yahay.",
+    ios: "Taabo calaamadda wadaagista ee hoose oo dooro 'Add to Home Screen'.",
+    close: "Xir",
   },
   privacy: {
     title: "Arrimaha gaarka ah",

@@ -4,6 +4,7 @@ import { auth } from "@/auth";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { I18nProvider } from "@/components/i18n";
+import { InstallPrompt } from "@/components/install-prompt";
 import { ServiceWorker } from "@/components/service-worker";
 import { providerName } from "@/lib/ai";
 import { getLanguageCode } from "@/lib/i18n";
@@ -55,6 +56,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             {children}
           </main>
           <Footer t={t} />
+          <InstallPrompt />
         </I18nProvider>
         <ServiceWorker />
       </body>

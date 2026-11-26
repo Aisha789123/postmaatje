@@ -230,7 +230,10 @@ export const pl: Messages = {
     calendarText: "Przypomnienie od PostMaatje. Sprawdź w liście, czy data się zgadza.",
   },
   install: {
-    button: "Dodaj do ekranu głównego",
+    button: "Zainstaluj",
+    text: "Dodaj PostMaatje do ekranu głównego, żeby mieć go zawsze pod ręką.",
+    ios: "Stuknij ikonę udostępniania na dole i wybierz „Do ekranu początkowego”.",
+    close: "Zamknij",
   },
   privacy: {
     title: "Prywatność",

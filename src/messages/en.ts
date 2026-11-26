@@ -232,7 +232,10 @@ export const en: Messages = {
     calendarText: "Reminder from PostMaatje. Check in the letter that the date is correct.",
   },
   install: {
-    button: "Add to home screen",
+    button: "Install",
+    text: "Add PostMaatje to your home screen, so it is always at hand.",
+    ios: "Tap the share icon at the bottom and choose 'Add to Home Screen'.",
+    close: "Close",
   },
   privacy: {
     title: "Privacy",
