@@ -5,7 +5,7 @@ er ook op kan bouwen.
 
 - Request en response zijn JSON, behalve waar `multipart/form-data` staat.
 - Fouten: `{ "error": "<code>" }` met een passende HTTP-status. Codes: `empty`, `tooMany`,
-  `tooBig`, `wrongType`, `invalid`, `pdfWithoutText`, `failed`, `taken`, `unauthorized`,
+  `tooBig`, `wrongType`, `invalid`, `pdfWithoutText`, `failed`, `taken`, `wrongPassword`, `self`, `unauthorized`,
   `notFound`.
 - Inloggen gaat via Auth.js (`/api/auth/*`). De sessie zit in een cookie. Routes met
   **(account)** geven `401` zonder sessie.
@@ -19,6 +19,7 @@ Het `explanation`-object (zie `src/lib/analysis.ts`):
 {
   "readable": true,
   "sender": "Belastingdienst",
+  "category": "tax | benefits | municipality | uwv | debt | care | insurance | housing | other",
   "subject": "Herinnering: inkomstenbelasting 2025 niet betaald",
   "summary": "De Belastingdienst zegt dat je ...",
   "urgency": "calm | attention | urgent",
@@ -134,6 +135,42 @@ Body: een `PushSubscription` uit de browser (`{ endpoint, keys: { p256dh, auth }
 ### `DELETE /api/push` (account)
 
 Body: `{ "endpoint": "..." }`. `204`.
+
+### `PATCH /api/account/email` (account)
+
+Body: `{ "email": "...", "password": "..." }`. Het huidige wachtwoord is nodig als het account
+er een heeft. `204`, `400` met `wrongPassword` of `409` met `taken`.
+
+### `PATCH /api/account/password` (account)
+
+Body: `{ "current"?: "...", "password": "..." }` (minimaal 8 tekens). `204` of `400` met
+`wrongPassword`.
+
+### `GET /api/account/export` (account)
+
+Alle opgeslagen gegevens als JSON-download (AVG, recht op inzage): account, instellingen,
+brieven met uitleg per taal, deadlines, bewaarde bestanden (base64) en meldingsabonnementen.
+
+## Contact
+
+### `POST /api/messages`
+
+Body: `{ "kind": "CONTACT" | "ORGANIZATION", "name": "...", "email": "...", "organization"?: "...", "message": "..." }`.
+`204`. Het veld `website` moet leeg blijven (spamfilter).
+
+## Beheer (alleen admins)
+
+Zonder admin-rol geven deze routes `404`. Ze geven nooit inhoud van brieven terug.
+
+| Route                           | Wat                                                                            |
+| ------------------------------- | ------------------------------------------------------------------------------ |
+| `GET /api/admin/stats`          | Aantal accounts en brieven, brieven per dag en week, talen, soort afzender     |
+| `GET /api/admin/users`          | Gebruikers: e-mail, rol, aangemeld, laatst actief, geblokkeerd, aantal brieven |
+| `PATCH /api/admin/users/:id`    | Body `{ "blocked": true }`. Niet op jezelf (`self`).                           |
+| `DELETE /api/admin/users/:id`   | Account met alles verwijderen. Niet op jezelf.                                 |
+| `GET /api/admin/messages`       | Berichten van het contactformulier                                             |
+| `PATCH /api/admin/messages/:id` | Body `{ "handled": true }`                                                     |
+| `GET /api/admin/log`            | Laatste 200 beheeracties                                                       |
 
 ## Taken
 

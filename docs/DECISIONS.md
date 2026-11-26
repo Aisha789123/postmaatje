@@ -128,3 +128,46 @@ Korte notities over keuzes die niet vanzelf spreken.
   schonen; daarom verbiedt de prompt het BSN terug te geven, en wordt elke uitleg van elke
   provider na afloop nog een keer geschoond. Alleen geschoonde uitleg wordt opgeslagen of
   getoond. Originele bestanden die iemand zelf laat bewaren, kunnen het BSN nog wel bevatten.
+- **Taalaanbod**: de website start altijd in het Nederlands. Bij het eerste bezoek kijkt de
+  browser naar `navigator.languages`; staat daar een andere ondersteunde taal vóór Nederlands,
+  dan verschijnt een kleine balk in die taal met Ja/Nee. Beide antwoorden zetten de taal-cookie,
+  dus de vraag komt niet terug. Talen staan in het menu altijd in hun eigen naam en schrift,
+  zonder vlaggen (een vlag is een land, geen taal).
+- **Menuknoppen** tonen zichtbaar "NL" of een initiaal; de volledige naam staat als verborgen
+  tekst in de knop zelf in plaats van in `aria-label`, zodat de zichtbare tekst in de
+  toegankelijke naam zit (WCAG 2.5.3). De toegankelijkheidstests draaien nu ook op WCAG 2.1.
+- **Nieuwe pagina's** (organisaties, veelgestelde vragen, contact, voorwaarden,
+  toegankelijkheid) zijn volledig vertaald. Teksten met juridische lading (voorwaarden,
+  toegankelijkheid) zijn neutraal gehouden en noemen geen organisatie of KvK-gegevens; die
+  moeten nog worden ingevuld.
+- **Contactformulier** slaat berichten op in `ContactMessage`. Tegen spam een verborgen veld
+  (honeypot) in plaats van een captcha, omdat captcha's slecht werken voor mensen die moeite
+  hebben met lezen. Het formulier vraagt expliciet geen brieven of BSN te sturen.
+- **Voorbeeld op de homepage** gebruikt de voorbeeldbrief van de mock in de taal van de
+  bezoeker. Het is een statische weergave, geen echte uitleg.
+
+## Beheer
+
+- **Rol** `ADMIN` op de gebruiker. Wie in `ADMIN_EMAILS` staat, krijgt die rol bij het eerste
+  bezoek na inloggen. Uit de lijst halen ontneemt de rol niet; dat moet in de database.
+- `/admin` en `/api/admin/*` controleren de rol op de server en geven anders `404`, zodat
+  niemand kan zien dat er een beheerdeel is.
+- **Geen briefinhoud**: alle beheerqueries staan in `src/lib/admin.ts` en kiezen velden
+  expliciet (`select`). Statistieken zijn alleen tellingen per dag, week, taal en soort
+  afzender. Onderwerp, afzender, uitleg, bedragen, datums en bestanden worden nooit opgehaald.
+  De Playwright-test `e2e/admin.spec.ts` maakt een brief aan en controleert dat geen enkele
+  beheerpagina of beheer-API iets uit die brief bevat, en dat een admin de brief ook via de
+  gewone API niet kan openen.
+- **Soort afzender** (`category`) is een nieuw veld in de uitleg, gekozen door de AI uit een
+  vaste lijst. Het wordt ook op de brief opgeslagen voor de statistiek. Oudere uitleg zonder dit
+  veld krijgt "overig".
+- **Blokkeren** zet `blockedAt`. Een geblokkeerd account kan niet inloggen (wachtwoord of
+  e-maillink) en een bestaande sessie werkt niet meer, omdat elke aanvraag de gebruiker opnieuw
+  ophaalt. Een admin kan zichzelf niet blokkeren of verwijderen.
+- **Laatst actief** wordt hooguit één keer per uur bijgewerkt, om niet bij elke klik naar de
+  database te schrijven.
+- **Logboek** (`AdminLog`) bewaart e-mail van de admin, actie, id van het doel en tijdstip.
+  Geen e-mailadres van de gebruiker en niets uit brieven.
+- Het beheerdeel is alleen in het Nederlands (`src/messages/admin.ts`); het is voor het team.
+- Voor de tests staat `admin-e2e@example.com` in de lokale `.env` en in de Playwright-config.
+  Zet in productie alleen echte adressen in `ADMIN_EMAILS`.

@@ -31,6 +31,12 @@ Kies met `AI_PROVIDER` in `.env`:
 - `claude`: Anthropic API. Zet `ANTHROPIC_API_KEY` (en eventueel `CLAUDE_MODEL`).
 - `ollama`: lokaal model. `ollama pull qwen2.5vl:7b` en zet `OLLAMA_MODEL`.
 
+## Beheer
+
+Zet je e-mailadres in `ADMIN_EMAILS` (komma-lijst), log in en open http://localhost:3000/admin.
+Daar zie je gebruikers, statistieken (alleen totalen), contactberichten en een logboek. De
+inhoud van brieven is daar nooit zichtbaar.
+
 ## Herinneringen
 
 Roep één keer per dag de taak aan die herinneringen verstuurt en oude bestanden opruimt:
