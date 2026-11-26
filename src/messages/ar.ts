@@ -29,6 +29,8 @@ export const ar: Messages = {
     contact: "اتصل بنا",
     terms: "الشروط",
     accessibility: "إمكانية الوصول",
+    explainShort: "اشرح",
+    accountShort: "الحساب",
   },
   home: {
     title: "لا تفهم رسالة؟ نحن نشرحها لك.",

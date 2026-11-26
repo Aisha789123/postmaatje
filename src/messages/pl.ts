@@ -29,6 +29,8 @@ export const pl: Messages = {
     contact: "Kontakt",
     terms: "Warunki",
     accessibility: "Dostępność",
+    explainShort: "Wyjaśnij",
+    accountShort: "Konto",
   },
   home: {
     title: "Nie rozumiesz listu? Wyjaśnimy go.",

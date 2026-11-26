@@ -29,6 +29,8 @@ export const tr: Messages = {
     contact: "İletişim",
     terms: "Koşullar",
     accessibility: "Erişilebilirlik",
+    explainShort: "Açıkla",
+    accountShort: "Hesap",
   },
   home: {
     title: "Bir mektubu anlamadınız mı? Biz açıklıyoruz.",

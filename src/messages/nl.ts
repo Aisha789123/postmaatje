@@ -27,6 +27,8 @@ export const nl = {
     contact: "Contact",
     terms: "Voorwaarden",
     accessibility: "Toegankelijkheid",
+    explainShort: "Uitleggen",
+    accountShort: "Account",
   },
   home: {
     title: "Snap je een brief niet? Wij leggen het uit.",

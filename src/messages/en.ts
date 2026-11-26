@@ -30,6 +30,8 @@ export const en: Messages = {
     contact: "Contact",
     terms: "Terms",
     accessibility: "Accessibility",
+    explainShort: "Explain",
+    accountShort: "Account",
   },
   home: {
     title: "Don't understand a letter? We explain it.",

@@ -7,6 +7,7 @@ import { Header } from "@/components/header";
 import { I18nProvider } from "@/components/i18n";
 import { InstallPrompt } from "@/components/install-prompt";
 import { LanguageOffer } from "@/components/language-offer";
+import { MobileNav } from "@/components/mobile-nav";
 import { ServiceWorker } from "@/components/service-worker";
 import { providerName } from "@/lib/ai";
 import { getLanguageCode, hasChosenLanguage } from "@/lib/i18n";
@@ -41,7 +42,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 
   return (
     <html lang={language} dir={getLanguage(language).dir} className={atkinson.variable}>
-      <body className="flex min-h-dvh flex-col font-sans">
+      <body className="flex min-h-dvh flex-col pb-[calc(4rem+env(safe-area-inset-bottom))] font-sans md:pb-0">
         <a
           href="#content"
           className="sr-only focus:not-sr-only focus:absolute focus:z-10 focus:m-2 focus:rounded-lg focus:bg-white focus:p-3"
@@ -61,6 +62,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           </main>
           <Footer t={t} />
           <InstallPrompt />
+          <MobileNav loggedIn={Boolean(user)} />
         </I18nProvider>
         <ServiceWorker />
       </body>

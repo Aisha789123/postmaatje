@@ -30,6 +30,8 @@ export const so: Messages = {
     contact: "La xiriir",
     terms: "Shuruudaha",
     accessibility: "Helitaanka",
+    explainShort: "Sharax",
+    accountShort: "Akoon",
   },
   home: {
     title: "Warqad ma fahmin? Annaga ayaa kuu sharaxaya.",

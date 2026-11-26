@@ -29,6 +29,8 @@ export const uk: Messages = {
     contact: "Контакти",
     terms: "Умови",
     accessibility: "Доступність",
+    explainShort: "Пояснити",
+    accountShort: "Акаунт",
   },
   home: {
     title: "Не розумієте лист? Ми пояснимо.",

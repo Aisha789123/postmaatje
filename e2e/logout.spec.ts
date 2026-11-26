@@ -34,8 +34,9 @@ test("logging out ends the session everywhere", async ({ page }) => {
   await page.getByRole("banner").getByRole("button", { name: "Uitloggen" }).click();
   await expect(page).toHaveURL("/");
   await expect(page.getByRole("button", { name: /Accountmenu/ })).toBeHidden();
-  await page.getByRole("button", { name: "Hoofdmenu" }).click();
-  await expect(page.getByRole("banner").getByRole("link", { name: "Inloggen" })).toBeVisible();
+  await expect(
+    page.getByRole("navigation", { name: "Hoofdmenu" }).getByRole("link", { name: "Inloggen" }),
+  ).toBeVisible();
 
   // Back goes to the letter, which now asks to log in instead of showing it.
   await page.goBack();

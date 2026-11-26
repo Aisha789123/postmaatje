@@ -39,7 +39,7 @@ export function InstallPrompt() {
     <div
       role="dialog"
       aria-label={t.install.button}
-      className="fixed inset-x-3 bottom-3 z-30 flex items-start gap-3 rounded-2xl border border-line bg-white p-4 shadow-lg"
+      className="fixed inset-x-3 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-40 flex items-start gap-3 rounded-2xl border border-line bg-white p-4 shadow-lg"
     >
       <div className="flex-1 space-y-3">
         <p>{installEvent ? t.install.text : t.install.ios}</p>

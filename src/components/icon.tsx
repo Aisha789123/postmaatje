@@ -12,6 +12,8 @@ const paths = {
   check: "m5 12 5 5 9-10",
   arrow: "M5 12h14m-6-6 6 6-6 6",
   info: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0-11v6m0-9v.01",
+  inbox: "M3 13h5l2 3h4l2-3h5M3 13l2.5-8h13L21 13v6H3v-6Z",
+  user: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 9a7 7 0 0 1 14 0",
 } as const;
 
 export function Icon({ name, size = 24 }: { name: keyof typeof paths; size?: number }) {

@@ -29,6 +29,8 @@ export const ti: Messages = {
     contact: "ርክብ",
     terms: "ውዕላት",
     accessibility: "ተበጻሕነት",
+    explainShort: "ኣብርህ",
+    accountShort: "ሕሳብ",
   },
   home: {
     title: "ደብዳቤ ኣይተረደኣካን? ንሕና ነብርሃልካ።",
