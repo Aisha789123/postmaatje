@@ -162,3 +162,19 @@ footer; lokaal in `docs/screenshots/`, niet in git) en met metingen in de browse
 De testdatabase wordt niet met `prisma migrate reset` geleegd: Prisma weigert dat commando als
 een AI-assistent het start. `e2e/global-setup.ts` leegt daarom alleen de `_test`-database met
 SQL en draait daarna `prisma migrate deploy`.
+
+### Volgende stap: twee-staps-verificatie (TOTP) voor admins
+
+Nog niet gebouwd, wel voorbereid in de opzet van `requireAdmin` (één plek voor alle
+admin-toegang). Plan:
+
+1. Velden op `User`: `totpSecret` (versleuteld met een sleutel uit `.env`) en
+   `totpConfirmedAt`.
+2. Pagina `/account/two-step`: QR-code tonen (otpauth-URL), de eerste code laten invoeren om
+   te bevestigen, en eenmalige herstelcodes geven (gehasht opgeslagen).
+3. Na inloggen vraagt `/admin` om een code als die nog niet in deze sessie is gegeven; de
+   sessie krijgt dan `totpAt`. `requireAdmin` eist daarna ook een recente `totpAt` (bijv.
+   12 uur).
+4. Admins zonder ingestelde TOTP worden naar de instelpagina gestuurd voordat ze `/admin` zien.
+5. Tests: codes genereren met dezelfde bibliotheek in de test, verkeerde code, verlopen code,
+   herstelcode.

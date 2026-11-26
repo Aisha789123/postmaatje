@@ -230,3 +230,21 @@ Korte notities over keuzes die niet vanzelf spreken.
   zodat beide lijsten in de 960 px-container twee kaarten per rij kunnen tonen.
 - **Dev-server mist soms een wijziging** in `globals.css` (de file-watcher op Windows). Na
   opslaan nogmaals opslaan of de server herstarten helpt; de productiebuild heeft er geen last van.
+
+## Admin-ronde
+
+- **Aparte testdatabase**: `db-test` in docker-compose (poort 5433, tmpfs) met `.env.test`. De
+  e2e-tests starten een eigen `next dev` op poort 3100 met `NEXT_DIST_DIR=.next-test`, zodat
+  hij naast de gewone ontwikkelserver kan draaien en nooit de ontwikkeldatabase raakt.
+  `e2e/test-env.ts` weigert elke database waarvan de naam niet op `_test` eindigt.
+- **Leegmaken zonder `prisma migrate reset`**: Prisma weigert dat commando als een
+  AI-assistent het start. `e2e/global-setup.ts` leegt daarom het schema van de testdatabase met
+  SQL en draait `prisma migrate deploy`. Dat doet hetzelfde en is sneller.
+- **Admin pas na bevestiging**: rechten gelden alleen als het adres in `ADMIN_EMAILS` staat én
+  bevestigd is (`emailVerified`, gezet bij inloggen via de e-maillink). Dit wordt bij elke
+  aanvraag gecontroleerd; uit de lijst halen ontneemt de rechten direct. De kolom `role` volgt
+  alleen, voor de weergave.
+- **Wachtwoord van vóór de bevestiging vervalt**: wie een adres als eerste via de e-maillink
+  bevestigt, verliest een wachtwoord dat eerder op dat adres was gezet. Anders kon iemand
+  registreren met een admin-adres, wachten tot de echte eigenaar bevestigt, en dan met het
+  eigen wachtwoord binnenkomen.

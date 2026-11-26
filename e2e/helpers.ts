@@ -2,6 +2,7 @@ import { expect, type Page } from "@playwright/test";
 
 export const password = "geheim1234";
 export const adminEmail = "admin-e2e@example.com";
+const mailpit = "http://localhost:8025/api/v1";
 
 export async function register(page: Page, email: string) {
   await page.request.post("/api/register", { data: { email, password } });
@@ -15,7 +16,32 @@ export async function login(page: Page, email: string) {
   await expect(page).toHaveURL(/\/letters$/);
 }
 
+// Logs in through the e-mail link, which also confirms the address. The mail is read from
+// Mailpit (docker-compose) and removed afterwards.
+export async function loginWithLink(page: Page, email: string) {
+  await page.goto("/login");
+  await page.locator("#link-email").fill(email);
+  await page.getByRole("button", { name: "Stuur mij een link" }).click();
+  await expect(page.getByText("Kijk in je e-mail")).toBeVisible({ timeout: 30_000 });
+
+  let id: string | undefined;
+  await expect
+    .poll(async () => {
+      const search = await page.request.get(
+        `${mailpit}/search?query=${encodeURIComponent(`to:"${email}"`)}`,
+      );
+      id = (await search.json()).messages?.[0]?.ID;
+      return id;
+    })
+    .toBeTruthy();
+  const message = await (await page.request.get(`${mailpit}/message/${id}`)).json();
+  await page.request.delete(`${mailpit}/messages`, { data: { IDs: [id] } });
+
+  const link = (message.Text as string).match(/http\S+callback\/nodemailer\S+/)![0];
+  await page.goto(link);
+  await expect(page).toHaveURL(/\/letters$/);
+}
+
 export async function loginAsAdmin(page: Page) {
-  await register(page, adminEmail);
-  await login(page, adminEmail);
+  await loginWithLink(page, adminEmail);
 }

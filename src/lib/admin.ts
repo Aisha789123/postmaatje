@@ -10,6 +10,15 @@ export function adminEmails(value = process.env.ADMIN_EMAILS ?? ""): string[] {
     .filter(Boolean);
 }
 
+// Admin rights need both: the address is listed in ADMIN_EMAILS and its owner proved it is
+// theirs by logging in through an e-mail link. Registering with a listed address is not enough.
+export function isAdmin(
+  user: { email: string; emailVerified: Date | null },
+  allowed = adminEmails(),
+): boolean {
+  return Boolean(user.emailVerified) && allowed.includes(user.email.toLowerCase());
+}
+
 export function listUsers() {
   return db.user.findMany({
     select: {

@@ -1,7 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-
-const adminEmail = "admin-e2e@example.com";
-const password = "geheim1234";
+import { login, loginAsAdmin, loginWithLink, password, register } from "./helpers";
 
 // Text that only exists inside the explained letter. None of it may ever reach an admin.
 const letterContent = [
@@ -14,14 +12,6 @@ const letterContent = [
   "dwangbevel",
   "Betalen voor",
 ];
-
-async function login(page: Page, email: string) {
-  await page.goto("/login");
-  await page.locator("#login-email").fill(email);
-  await page.locator("#login-password").fill(password);
-  await page.getByRole("main").getByRole("button", { name: "Inloggen" }).click();
-  await expect(page).toHaveURL(/\/letters$/);
-}
 
 async function createUserWithLetter(page: Page) {
   const email = `burger-${Date.now()}@example.com`;
@@ -47,8 +37,7 @@ test("hides /admin from people who are not admin", async ({ page }) => {
 
 test("an admin never sees the content of letters", async ({ page }) => {
   const { letterId } = await createUserWithLetter(page);
-  await page.request.post("/api/register", { data: { email: adminEmail, password } });
-  await login(page, adminEmail);
+  await loginAsAdmin(page);
 
   const seen: string[] = [];
   for (const path of ["/admin", "/admin/users", "/admin/messages", "/admin/log"]) {
@@ -74,8 +63,7 @@ test("an admin never sees the content of letters", async ({ page }) => {
 
 test("an admin can block and delete a user, and every action is logged", async ({ page }) => {
   const { email } = await createUserWithLetter(page);
-  await page.request.post("/api/register", { data: { email: adminEmail, password } });
-  await login(page, adminEmail);
+  await loginAsAdmin(page);
 
   await page.goto("/admin/users");
   const row = page.getByRole("listitem").filter({ hasText: email });
@@ -96,11 +84,38 @@ test("an admin can block and delete a user, and every action is logged", async (
   await page.getByRole("main").getByRole("button", { name: "Inloggen" }).click();
   await expect(page.getByRole("alert").filter({ hasText: "klopt niet" })).toBeVisible();
 
-  await login(page, adminEmail);
+  await loginAsAdmin(page);
   await page.goto("/admin/users");
   await row.getByRole("button", { name: "Verwijder" }).click();
   await page.getByRole("dialog").getByRole("button", { name: "Verwijder" }).click();
   await expect(page.getByText(email)).toBeHidden();
   await page.goto("/admin/log");
   await expect(page.getByRole("cell", { name: "Gebruiker verwijderd" }).first()).toBeVisible();
+});
+
+test("a listed address only becomes admin after it is confirmed", async ({ page }) => {
+  const email = "admin-later-e2e@example.com";
+  await register(page, email);
+  await login(page, email);
+  expect((await page.goto("/admin"))?.status()).toBe(404);
+  expect((await page.request.get("/api/admin/stats")).status()).toBe(404);
+
+  await page.context().clearCookies();
+  await loginWithLink(page, email);
+  expect((await page.goto("/admin"))?.status()).toBe(200);
+
+  // The password was set before the address was confirmed, so it no longer works.
+  await page.context().clearCookies();
+  await page.goto("/login");
+  await page.locator("#login-email").fill(email);
+  await page.locator("#login-password").fill(password);
+  await page.getByRole("main").getByRole("button", { name: "Inloggen" }).click();
+  await expect(page.getByRole("alert").filter({ hasText: "klopt niet" })).toBeVisible();
+});
+
+test("an admin address used without confirming gets no rights", async ({ page }) => {
+  const email = "admin-unconfirmed-e2e@example.com";
+  await register(page, email);
+  await login(page, email);
+  expect((await page.goto("/admin"))?.status()).toBe(404);
 });

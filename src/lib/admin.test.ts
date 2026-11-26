@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { adminEmails, fillPeriods } from "./admin";
+import { adminEmails, fillPeriods, isAdmin } from "./admin";
 
 describe("adminEmails", () => {
   it("reads a comma separated list", () => {
@@ -25,5 +25,27 @@ describe("fillPeriods", () => {
       { period: "2026-11-25", count: 0 },
       { period: "2026-11-26", count: 5 },
     ]);
+  });
+});
+
+describe("isAdmin", () => {
+  const allowed = ["beheer@example.com"];
+
+  it("needs a listed and confirmed address", () => {
+    expect(isAdmin({ email: "beheer@example.com", emailVerified: new Date() }, allowed)).toBe(true);
+  });
+
+  it("refuses a listed address that is not confirmed", () => {
+    expect(isAdmin({ email: "beheer@example.com", emailVerified: null }, allowed)).toBe(false);
+  });
+
+  it("refuses a confirmed address that is not listed", () => {
+    expect(isAdmin({ email: "iemand@example.com", emailVerified: new Date() }, allowed)).toBe(
+      false,
+    );
+  });
+
+  it("ignores the case of the address", () => {
+    expect(isAdmin({ email: "Beheer@Example.com", emailVerified: new Date() }, allowed)).toBe(true);
   });
 });

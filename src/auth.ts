@@ -50,13 +50,20 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   ],
   callbacks: {
     // Blocked accounts cannot log in, neither with a password nor with an e-mail link.
-    async signIn({ user }) {
+    // The first time someone confirms an address through an e-mail link, a password that was
+    // set before the address was confirmed is removed: it may have been chosen by someone else.
+    async signIn({ user, account, email }) {
       if (!user.email) return true;
       const found = await db.user.findUnique({
         where: { email: user.email },
-        select: { blockedAt: true },
+        select: { id: true, blockedAt: true, emailVerified: true, passwordHash: true },
       });
-      return !found?.blockedAt;
+      if (found?.blockedAt) return false;
+      const confirming = account?.provider === "nodemailer" && !email?.verificationRequest;
+      if (found && confirming && !found.emailVerified && found.passwordHash) {
+        await db.user.update({ where: { id: found.id }, data: { passwordHash: null } });
+      }
+      return true;
     },
     session({ session, token }) {
       if (token.sub) session.user.id = token.sub;
@@ -82,6 +89,7 @@ export const currentUser = cache(async () => {
       id: true,
       email: true,
       role: true,
+      emailVerified: true,
       blockedAt: true,
       lastActiveAt: true,
       sessionsFrom: true,
