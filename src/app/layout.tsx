@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Atkinson_Hyperlegible } from "next/font/google";
 import { currentUser } from "@/auth";
 import { requireAdmin } from "@/lib/admin-access";
+import { ExampleBanner } from "@/components/example-banner";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { I18nProvider } from "@/components/i18n";
@@ -52,11 +53,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <I18nProvider language={language} t={t}>
           <Header email={user?.email ?? null} admin={Boolean(admin)} />
           {!(await hasChosenLanguage()) && <LanguageOffer offers={languageOffers()} />}
-          {providerName() === "mock" && (
-            <p className="bg-attention-soft py-2 text-center text-base text-attention">
-              <span className="wide block">{t.common.example}</span>
-            </p>
-          )}
+          {providerName() === "mock" && <ExampleBanner />}
           <main id="content" className="flex-1">
             {children}
           </main>
