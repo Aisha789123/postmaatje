@@ -7,7 +7,7 @@ import { useI18n } from "./i18n";
 import { LanguagePicker } from "./language-picker";
 import { Logo } from "./logo";
 
-export function Header({ email }: { email: string | null }) {
+export function Header({ email, admin }: { email: string | null; admin: boolean }) {
   const { t } = useI18n();
   const pathname = usePathname();
   const links = [
@@ -45,7 +45,7 @@ export function Header({ email }: { email: string | null }) {
         </nav>
         <LanguagePicker />
         {email ? (
-          <AccountMenu email={email} />
+          <AccountMenu email={email} admin={admin} />
         ) : (
           <div className="flex items-center gap-2">
             <Link href="/login" className="button-quiet min-h-12 px-3">

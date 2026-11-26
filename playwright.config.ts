@@ -14,6 +14,6 @@ export default defineConfig({
     url: "http://localhost:3000",
     reuseExistingServer: true,
     timeout: 120_000,
-    env: { AI_PROVIDER: "mock" },
+    env: { AI_PROVIDER: "mock", ADMIN_EMAILS: "admin-e2e@example.com" },
   },
 });

@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { logout } from "@/app/login/actions";
+import { adminText } from "@/messages/admin";
 import { useI18n } from "./i18n";
 import { Menu, menuItemClass } from "./menu";
 
-export function AccountMenu({ email }: { email: string }) {
+export function AccountMenu({ email, admin }: { email: string; admin: boolean }) {
   const { t } = useI18n();
 
   return (
@@ -21,6 +22,11 @@ export function AccountMenu({ email }: { email: string }) {
       <Link href="/account" className={menuItemClass}>
         {t.nav.settings}
       </Link>
+      {admin && (
+        <Link href="/admin" className={menuItemClass}>
+          {adminText.title}
+        </Link>
+      )}
       <form action={logout}>
         <button type="submit" className={menuItemClass}>
           {t.auth.logout}
