@@ -1,0 +1,18 @@
+import type { Metadata } from "next";
+import { Sections } from "@/components/sections";
+import { getMessages } from "@/lib/i18n";
+
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: (await getMessages()).accessibility.title };
+}
+
+export default async function AccessibilityPage() {
+  const t = await getMessages();
+  return (
+    <div className="space-y-6">
+      <h1 className="text-3xl font-bold">{t.accessibility.title}</h1>
+      <p className="text-xl">{t.accessibility.lead}</p>
+      <Sections sections={t.accessibility.sections} />
+    </div>
+  );
+}

@@ -135,3 +135,19 @@ model PushSubscription {
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
+
+enum MessageKind {
+  CONTACT
+  ORGANIZATION
+}
+
+model ContactMessage {
+  id           String      @id @default(cuid())
+  kind         MessageKind
+  name         String
+  email        String
+  organization String?
+  message      String
+  createdAt    DateTime    @default(now())
+  handledAt    DateTime?
+}

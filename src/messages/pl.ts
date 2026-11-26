@@ -25,6 +25,11 @@ export const pl: Messages = {
     register: "Załóż konto",
     settings: "Ustawienia",
     accountMenu: "Menu konta",
+    organizations: "Dla organizacji",
+    faq: "Najczęstsze pytania",
+    contact: "Kontakt",
+    terms: "Warunki",
+    accessibility: "Dostępność",
   },
   home: {
     title: "Nie rozumiesz listu? Wyjaśnimy go.",
@@ -60,6 +65,11 @@ export const pl: Messages = {
     privacyText:
       "Nie przechowujemy zdjęcia ani pliku twojego listu, chyba że sam tak wybierzesz. Wszystko możesz usunąć jednym przyciskiem.",
     privacyLink: "Więcej o prywatności",
+    exampleTitle: "Tak wygląda wyjaśnienie",
+    exampleText: "Przykład: przypomnienie z Belastingdienst (urzędu skarbowego).",
+    exampleMore: "Wypróbuj sam",
+    faqTitle: "Pytania",
+    faqMore: "Wszystkie pytania i odpowiedzi",
   },
   upload: {
     title: "Wyjaśnij list",
@@ -299,5 +309,129 @@ export const pl: Messages = {
     question: "Czy chcesz zobaczyć tę stronę po polsku?",
     yes: "Tak",
     no: "Nie",
+  },
+  form: {
+    name: "Twoje imię",
+    email: "Twój adres e-mail",
+    organization: "Nazwa twojej organizacji",
+    message: "Twoja wiadomość",
+    send: "Wyślij",
+    sent: "Dziękujemy. Otrzymaliśmy twoją wiadomość i odpowiemy jak najszybciej.",
+    note: "Nie wysyłaj przez ten formularz listów ani danych osobowych, takich jak numer BSN.",
+    website: "Zostaw to pole puste",
+  },
+  organizations: {
+    title: "Dla organizacji",
+    lead: "Dla gmin, poradni zadłużeniowych, bibliotek, zespołów dzielnicowych i organizacji wolontariuszy, które pomagają ludziom z pocztą.",
+    benefitsTitle: "Co to daje",
+    benefits: [
+      "Mieszkańcy lepiej rozumieją swoje listy i wiedzą, co zrobić, nawet bez umówionej wizyty.",
+      "Pracownicy i wolontariusze poświęcają mniej czasu na czytanie i tłumaczenie listów.",
+      "Rzadziej przegapia się terminy, więc jest mniej upomnień i dodatkowych kosztów.",
+      "Wyjaśnienia w ośmiu językach, z czytaniem na głos, dla nowo przybyłych i osób, którym czytanie sprawia trudność.",
+    ],
+    howTitle: "Jak to działa",
+    how: [
+      "Ktoś robi zdjęcie listu, na swoim telefonie albo razem z wami przy okienku.",
+      "PostMaatje wyjaśnia list prostym językiem i porządkuje kroki oraz terminy.",
+      "Osoby, które potrzebują więcej pomocy, są kierowane we właściwe miejsce, na przykład na wasz dyżur.",
+    ],
+    privacyText:
+      "Bez konta listy nie są przechowywane, a organizacje nigdy nie mogą zobaczyć treści listów mieszkańców.",
+    formTitle: "Skontaktuj się",
+    formText:
+      "Chcesz używać PostMaatje w swojej organizacji albo podzielić się pomysłami? Zostaw wiadomość.",
+  },
+  faq: {
+    title: "Najczęstsze pytania",
+    items: [
+      {
+        q: "Ile kosztuje PostMaatje?",
+        a: "PostMaatje jest bezpłatny.",
+      },
+      {
+        q: "Czy to jest porada prawna?",
+        a: "Nie. PostMaatje wyjaśnia, co jest w liście. Masz wątpliwości albo chodzi o dużo pieniędzy? Poproś o pomoc, na przykład w Het Juridisch Loket.",
+      },
+      {
+        q: "Czy wyjaśnienie może być błędne?",
+        a: "Tak. Wyjaśnienie tworzy AI, a AI może się mylić. Dlatego przy każdej dacie i kwocie widzisz zdanie z listu. Zawsze sprawdź to sam.",
+      },
+      {
+        q: "Co dzieje się z moim listem?",
+        a: "List trafia do usługi AI, która go wyjaśnia. Potem usuwamy zdjęcie lub plik. Bez konta nic nie przechowujemy. Więcej przeczytasz na stronie o prywatności.",
+      },
+      {
+        q: "Czy potrzebuję konta?",
+        a: "Nie. Bez konta możesz od razu poprosić o wyjaśnienie listu. Z kontem zachowujesz listy i dostajesz przypomnienie przed terminem.",
+      },
+      {
+        q: "W jakich językach jest wyjaśnienie?",
+        a: "Po niderlandzku, angielsku, arabsku, turecku, somalijsku, w języku tigrinia, po polsku i ukraińsku. Język możesz też zmienić później.",
+      },
+      {
+        q: "Co PostMaatje robi z moim numerem BSN?",
+        a: "Usuwamy twój numer BSN z tekstu, zanim trafi do AI, oraz z wyjaśnienia. Twój numer BSN nigdy nie jest zapisywany ani pokazywany.",
+      },
+      {
+        q: "Czy PostMaatje może odpowiedzieć na list za mnie?",
+        a: "Czasem dostajesz przykład odpowiedzi lub sprzeciwu. Sam go zmieniasz i sam wysyłasz. PostMaatje nigdy niczego nie wysyła w twoim imieniu.",
+      },
+    ],
+  },
+  contact: {
+    title: "Kontakt",
+    lead: "Masz pytanie, znalazłeś błąd albo masz pomysł? Daj nam znać. Przez ten formularz nie możemy pomóc z twoim własnym listem; w tym celu zobacz pomoc podaną przy wyjaśnieniu.",
+  },
+  terms: {
+    title: "Warunki",
+    sections: [
+      {
+        title: "Czym jest PostMaatje",
+        text: "PostMaatje to bezpłatne narzędzie, które wyjaśnia listy prostym językiem. To wyjaśnienie, a nie porada prawna, finansowa ani medyczna.",
+      },
+      {
+        title: "Sprawdź sam",
+        text: "Wyjaśnienie tworzy AI i może ono zawierać błędy. To ty odpowiadasz za to, co robisz ze swoim listem. Zawsze sprawdzaj daty, kwoty i numery kont w samym liście.",
+      },
+      {
+        title: "Nie w nagłych sprawach",
+        text: "Nie używaj PostMaatje, gdy coś naprawdę nie może czekać. Skontaktuj się wtedy bezpośrednio z nadawcą listu lub z organizacją pomocową.",
+      },
+      {
+        title: "Twoje konto",
+        text: "Odpowiadasz za swoje hasło. Używaj PostMaatje tylko do własnych listów albo za zgodą osoby, do której list jest skierowany. W razie nadużyć możemy zablokować konto.",
+      },
+      {
+        title: "Zmiany",
+        text: "Możemy zmieniać PostMaatje i te warunki. Ważne zmiany zobaczysz na tej stronie.",
+      },
+      {
+        title: "Prywatność",
+        text: "Jak postępujemy z twoimi danymi, przeczytasz na stronie o prywatności.",
+      },
+    ],
+  },
+  accessibility: {
+    title: "Dostępność",
+    lead: "PostMaatje ma być dostępny dla wszystkich, także gdy czytanie jest trudne, słabo widzisz albo masz stary telefon.",
+    sections: [
+      {
+        title: "Co robimy",
+        text: "Stosujemy się do wytycznych WCAG 2.1 na poziomie AA. Duże przyciski, wyraźne litery, dobry kontrast, a wszystko działa z klawiaturą i czytnikiem ekranu. Każda zmiana jest automatycznie testowana pod kątem dostępności.",
+      },
+      {
+        title: "Prosty język",
+        text: "Piszemy na poziomie językowym B1 lub niższym. Wyjaśnienia listów są dostępne w ośmiu językach i mogą być czytane na głos.",
+      },
+      {
+        title: "Co jeszcze nie działa dobrze",
+        text: "Czytanie na głos używa głosów twojego telefonu lub komputera. Dla somalijskiego i tigrinia często nie ma głosu. Wyjaśnienie tworzy AI i nie zawsze jest tak proste, jak byśmy chcieli.",
+      },
+      {
+        title: "Znalazłeś problem?",
+        text: "Coś ci nie działa? Daj nam znać przez stronę kontaktową. Postaramy się to jak najszybciej naprawić.",
+      },
+    ],
   },
 };

@@ -23,6 +23,11 @@ export const nl = {
     register: "Account maken",
     settings: "Instellingen",
     accountMenu: "Accountmenu",
+    organizations: "Voor organisaties",
+    faq: "Veelgestelde vragen",
+    contact: "Contact",
+    terms: "Voorwaarden",
+    accessibility: "Toegankelijkheid",
   },
   home: {
     title: "Snap je een brief niet? Wij leggen het uit.",
@@ -58,6 +63,11 @@ export const nl = {
     privacyText:
       "We bewaren de foto of het bestand van je brief niet, tenzij je dat zelf kiest. Je kunt alles met één knop verwijderen.",
     privacyLink: "Lees meer over privacy",
+    exampleTitle: "Zo ziet een uitleg eruit",
+    exampleText: "Een voorbeeld: een herinnering van de Belastingdienst.",
+    exampleMore: "Bekijk zelf hoe het werkt",
+    faqTitle: "Vragen",
+    faqMore: "Alle vragen en antwoorden",
   },
   upload: {
     title: "Brief uitleggen",
@@ -301,6 +311,130 @@ export const nl = {
     question: "Wil je deze website in het Nederlands?",
     yes: "Ja",
     no: "Nee",
+  },
+  form: {
+    name: "Je naam",
+    email: "Je e-mailadres",
+    organization: "Naam van je organisatie",
+    message: "Je bericht",
+    send: "Verstuur",
+    sent: "Dank je wel. We hebben je bericht ontvangen en reageren zo snel mogelijk.",
+    note: "Stuur geen brieven of persoonlijke gegevens zoals je BSN via dit formulier.",
+    website: "Laat dit veld leeg",
+  },
+  organizations: {
+    title: "Voor organisaties",
+    lead: "Voor gemeenten, schuldhulp, bibliotheken, wijkteams en vrijwilligersorganisaties die mensen helpen met post.",
+    benefitsTitle: "Wat het oplevert",
+    benefits: [
+      "Inwoners begrijpen hun brief beter en weten wat ze moeten doen, ook zonder afspraak.",
+      "Medewerkers en vrijwilligers zijn minder tijd kwijt aan het voorlezen en uitleggen van brieven.",
+      "Datums worden minder vaak gemist, dus minder aanmaningen en extra kosten.",
+      "Uitleg in acht talen, met voorlezen, voor nieuwkomers en mensen die moeite hebben met lezen.",
+    ],
+    howTitle: "Hoe het werkt",
+    how: [
+      "Iemand maakt een foto van de brief, op de eigen telefoon of samen met jullie aan de balie.",
+      "PostMaatje legt de brief uit in eenvoudige taal en zet de stappen en datums op een rij.",
+      "Wie meer hulp nodig heeft, wordt verwezen naar de juiste plek, bijvoorbeeld jullie spreekuur.",
+    ],
+    privacyText:
+      "Brieven worden niet bewaard zonder account, en ook organisaties kunnen nooit de inhoud van brieven van inwoners inzien.",
+    formTitle: "Neem contact op",
+    formText:
+      "Wil je PostMaatje gebruiken in je organisatie of meedenken? Laat een bericht achter.",
+  },
+  faq: {
+    title: "Veelgestelde vragen",
+    items: [
+      {
+        q: "Wat kost PostMaatje?",
+        a: "PostMaatje is gratis te gebruiken.",
+      },
+      {
+        q: "Is dit juridisch advies?",
+        a: "Nee. PostMaatje legt uit wat er in de brief staat. Twijfel je of gaat het om veel geld? Vraag dan hulp, bijvoorbeeld bij Het Juridisch Loket.",
+      },
+      {
+        q: "Kan de uitleg fout zijn?",
+        a: "Ja. De uitleg wordt gemaakt door AI, en AI kan zich vergissen. Daarom zie je bij elke datum en elk bedrag de zin uit de brief. Kijk altijd zelf of het klopt.",
+      },
+      {
+        q: "Wat gebeurt er met mijn brief?",
+        a: "De brief gaat naar een AI-dienst die hem uitlegt. Daarna gooien we de foto of het bestand weg. Zonder account bewaren we niets. Lees meer op de privacypagina.",
+      },
+      {
+        q: "Heb ik een account nodig?",
+        a: "Nee. Zonder account kun je meteen een brief laten uitleggen. Met een account bewaar je je brieven en krijg je een herinnering voordat iets moet.",
+      },
+      {
+        q: "In welke talen kan de uitleg?",
+        a: "In het Nederlands, Engels, Arabisch, Turks, Somalisch, Tigrinya, Pools en Oekraïens. Je kunt de taal ook later nog wisselen.",
+      },
+      {
+        q: "Wat doet PostMaatje met mijn BSN?",
+        a: "We halen je BSN uit de tekst voordat die naar de AI gaat, en uit de uitleg. Je BSN wordt nooit opgeslagen of getoond.",
+      },
+      {
+        q: "Kan PostMaatje de brief voor mij beantwoorden?",
+        a: "Soms krijg je een voorbeeld van een antwoord of bezwaar. Dat pas je zelf aan en verstuur je zelf. PostMaatje verstuurt nooit iets namens jou.",
+      },
+    ],
+  },
+  contact: {
+    title: "Contact",
+    lead: "Heb je een vraag, een fout gevonden of een idee? Laat het ons weten. Hulp bij je eigen brief kunnen we via dit formulier niet geven; kijk daarvoor bij de hulp die bij de uitleg staat.",
+  },
+  terms: {
+    title: "Voorwaarden",
+    sections: [
+      {
+        title: "Wat PostMaatje is",
+        text: "PostMaatje is een gratis hulpmiddel dat brieven uitlegt in eenvoudige taal. Het is uitleg, geen juridisch, financieel of medisch advies.",
+      },
+      {
+        title: "Zelf controleren",
+        text: "De uitleg wordt gemaakt door AI en kan fouten bevatten. Jij blijft verantwoordelijk voor wat je doet met je brief. Controleer datums, bedragen en rekeningnummers altijd in de brief zelf.",
+      },
+      {
+        title: "Geen spoed",
+        text: "Gebruik PostMaatje niet als het echt niet kan wachten. Neem dan direct contact op met de afzender van de brief of met een hulporganisatie.",
+      },
+      {
+        title: "Je account",
+        text: "Je bent zelf verantwoordelijk voor je wachtwoord. Gebruik PostMaatje alleen voor je eigen brieven, of met toestemming van degene van wie de brief is. Bij misbruik kunnen we een account blokkeren.",
+      },
+      {
+        title: "Wijzigingen",
+        text: "We kunnen PostMaatje en deze voorwaarden aanpassen. Belangrijke wijzigingen zie je op deze pagina.",
+      },
+      {
+        title: "Privacy",
+        text: "Hoe we met je gegevens omgaan, lees je op de privacypagina.",
+      },
+    ],
+  },
+  accessibility: {
+    title: "Toegankelijkheid",
+    lead: "PostMaatje moet bruikbaar zijn voor iedereen, ook als lezen moeilijk is, je slecht ziet of een oude telefoon hebt.",
+    sections: [
+      {
+        title: "Wat we doen",
+        text: "We houden ons aan de richtlijnen WCAG 2.1 niveau AA. Grote knoppen, duidelijke letters, goed contrast en alles werkt met het toetsenbord en met een schermlezer. Elke wijziging wordt automatisch getest op toegankelijkheid.",
+      },
+      {
+        title: "Eenvoudige taal",
+        text: "We schrijven op taalniveau B1 of lager. De uitleg van brieven kan in acht talen en kan worden voorgelezen.",
+      },
+      {
+        title: "Wat nog niet goed gaat",
+        text: "Voorlezen gebruikt de stemmen van je telefoon of computer. Voor Somalisch en Tigrinya is er vaak geen stem. De uitleg is gemaakt door AI en is niet altijd zo eenvoudig als we willen.",
+      },
+      {
+        title: "Iets gevonden?",
+        text: "Loop je ergens tegenaan? Laat het ons weten via de contactpagina. We proberen het zo snel mogelijk op te lossen.",
+      },
+    ],
   },
 };
 

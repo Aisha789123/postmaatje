@@ -25,6 +25,11 @@ export const tr: Messages = {
     register: "Hesap oluştur",
     settings: "Ayarlar",
     accountMenu: "Hesap menüsü",
+    organizations: "Kurumlar için",
+    faq: "Sık sorulan sorular",
+    contact: "İletişim",
+    terms: "Koşullar",
+    accessibility: "Erişilebilirlik",
   },
   home: {
     title: "Bir mektubu anlamadınız mı? Biz açıklıyoruz.",
@@ -60,6 +65,11 @@ export const tr: Messages = {
     privacyText:
       "Siz istemedikçe mektubunuzun fotoğrafını veya dosyasını saklamayız. Her şeyi tek bir düğmeyle silebilirsiniz.",
     privacyLink: "Gizlilik hakkında daha fazla bilgi",
+    exampleTitle: "Bir açıklama böyle görünür",
+    exampleText: "Bir örnek: Belastingdienst'ten (vergi dairesi) bir hatırlatma.",
+    exampleMore: "Kendiniz deneyin",
+    faqTitle: "Sorular",
+    faqMore: "Tüm sorular ve cevaplar",
   },
   upload: {
     title: "Mektup açıkla",
@@ -302,5 +312,129 @@ export const tr: Messages = {
     question: "Bu web sitesini Türkçe görmek ister misiniz?",
     yes: "Evet",
     no: "Hayır",
+  },
+  form: {
+    name: "Adınız",
+    email: "E-posta adresiniz",
+    organization: "Kurumunuzun adı",
+    message: "Mesajınız",
+    send: "Gönder",
+    sent: "Teşekkürler. Mesajınızı aldık ve en kısa sürede cevap vereceğiz.",
+    note: "Bu formla mektup veya BSN gibi kişisel bilgiler göndermeyin.",
+    website: "Bu alanı boş bırakın",
+  },
+  organizations: {
+    title: "Kurumlar için",
+    lead: "İnsanlara posta konusunda yardım eden belediyeler, borç danışmanlığı, kütüphaneler, mahalle ekipleri ve gönüllü kuruluşlar için.",
+    benefitsTitle: "Ne kazandırır",
+    benefits: [
+      "Sakinler mektuplarını daha iyi anlar ve randevu olmadan da ne yapacaklarını bilir.",
+      "Çalışanlar ve gönüllüler mektupları okumaya ve açıklamaya daha az zaman harcar.",
+      "Tarihler daha az kaçırılır, böylece daha az ihtar ve ek masraf olur.",
+      "Yeni gelenler ve okumakta zorlananlar için sesli okumalı, sekiz dilde açıklama.",
+    ],
+    howTitle: "Nasıl çalışır",
+    how: [
+      "Kişi mektubun fotoğrafını kendi telefonuyla ya da gişede sizinle birlikte çeker.",
+      "PostMaatje mektubu basit bir dille açıklar, adımları ve tarihleri sıralar.",
+      "Daha fazla yardıma ihtiyacı olanlar doğru yere, örneğin sizin danışma saatlerinize yönlendirilir.",
+    ],
+    privacyText:
+      "Hesap olmadan mektuplar saklanmaz ve kurumlar da sakinlerin mektuplarının içeriğini asla göremez.",
+    formTitle: "İletişime geçin",
+    formText:
+      "PostMaatje'yi kurumunuzda kullanmak veya fikir paylaşmak ister misiniz? Bir mesaj bırakın.",
+  },
+  faq: {
+    title: "Sık sorulan sorular",
+    items: [
+      {
+        q: "PostMaatje ne kadar?",
+        a: "PostMaatje ücretsizdir.",
+      },
+      {
+        q: "Bu hukuki tavsiye mi?",
+        a: "Hayır. PostMaatje mektupta ne yazdığını açıklar. Emin değilseniz veya büyük bir para söz konusuysa yardım isteyin, örneğin Het Juridisch Loket'ten.",
+      },
+      {
+        q: "Açıklama yanlış olabilir mi?",
+        a: "Evet. Açıklamayı yapay zekâ yapar ve yapay zekâ hata yapabilir. Bu yüzden her tarih ve tutarın yanında mektuptaki cümleyi görürsünüz. Her zaman kendiniz kontrol edin.",
+      },
+      {
+        q: "Mektubuma ne oluyor?",
+        a: "Mektup, onu açıklayan bir yapay zekâ hizmetine gider. Sonra fotoğrafı veya dosyayı sileriz. Hesap olmadan hiçbir şey saklamayız. Gizlilik sayfasında daha fazlasını okuyun.",
+      },
+      {
+        q: "Hesaba ihtiyacım var mı?",
+        a: "Hayır. Hesap olmadan hemen bir mektup açıklatabilirsiniz. Hesapla mektuplarınızı saklar ve son tarihten önce hatırlatma alırsınız.",
+      },
+      {
+        q: "Açıklama hangi dillerde var?",
+        a: "Felemenkçe, İngilizce, Arapça, Türkçe, Somalice, Tigrinya dili, Lehçe ve Ukraynaca. Dili sonradan da değiştirebilirsiniz.",
+      },
+      {
+        q: "PostMaatje BSN numaramla ne yapıyor?",
+        a: "BSN numaranızı yapay zekâya gitmeden önce metinden ve açıklamadan sileriz. BSN numaranız asla saklanmaz veya gösterilmez.",
+      },
+      {
+        q: "PostMaatje mektuba benim yerime cevap verebilir mi?",
+        a: "Bazen bir cevap veya itiraz örneği alırsınız. Onu kendiniz düzenler ve kendiniz gönderirsiniz. PostMaatje sizin adınıza asla bir şey göndermez.",
+      },
+    ],
+  },
+  contact: {
+    title: "İletişim",
+    lead: "Bir sorunuz mu var, bir hata mı buldunuz veya bir fikriniz mi var? Bize bildirin. Bu formla kendi mektubunuz için yardım veremeyiz; bunun için açıklamadaki yardım bilgilerine bakın.",
+  },
+  terms: {
+    title: "Koşullar",
+    sections: [
+      {
+        title: "PostMaatje nedir",
+        text: "PostMaatje, mektupları basit bir dille açıklayan ücretsiz bir araçtır. Bu bir açıklamadır; hukuki, mali veya tıbbi tavsiye değildir.",
+      },
+      {
+        title: "Kendiniz kontrol edin",
+        text: "Açıklamayı yapay zekâ yapar ve hatalar içerebilir. Mektubunuzla ne yaptığınızdan siz sorumlusunuz. Tarihleri, tutarları ve hesap numaralarını her zaman mektubun kendisinden kontrol edin.",
+      },
+      {
+        title: "Acil durumlar için değil",
+        text: "Bir şey gerçekten bekleyemiyorsa PostMaatje'yi kullanmayın. O zaman doğrudan mektubu gönderenle veya bir yardım kuruluşuyla iletişime geçin.",
+      },
+      {
+        title: "Hesabınız",
+        text: "Şifrenizden siz sorumlusunuz. PostMaatje'yi yalnızca kendi mektuplarınız için veya mektup sahibinin izniyle kullanın. Kötüye kullanımda bir hesabı engelleyebiliriz.",
+      },
+      {
+        title: "Değişiklikler",
+        text: "PostMaatje'yi ve bu koşulları değiştirebiliriz. Önemli değişiklikleri bu sayfada görürsünüz.",
+      },
+      {
+        title: "Gizlilik",
+        text: "Verilerinizi nasıl kullandığımızı gizlilik sayfasında okuyabilirsiniz.",
+      },
+    ],
+  },
+  accessibility: {
+    title: "Erişilebilirlik",
+    lead: "PostMaatje herkes için kullanılabilir olmalı; okumak zor olsa, iyi göremeseniz veya eski bir telefonunuz olsa bile.",
+    sections: [
+      {
+        title: "Ne yapıyoruz",
+        text: "WCAG 2.1 AA düzeyindeki yönergelere uyuyoruz. Büyük düğmeler, net harfler, iyi kontrast ve her şey klavye ve ekran okuyucuyla çalışır. Her değişiklik otomatik olarak erişilebilirlik açısından test edilir.",
+      },
+      {
+        title: "Basit dil",
+        text: "B1 veya daha düşük dil düzeyinde yazıyoruz. Mektup açıklamaları sekiz dilde vardır ve sesli okunabilir.",
+      },
+      {
+        title: "Henüz iyi çalışmayanlar",
+        text: "Sesli okuma telefonunuzun veya bilgisayarınızın seslerini kullanır. Somalice ve Tigrinya dili için çoğu zaman ses yoktur. Açıklamayı yapay zekâ yapar ve her zaman istediğimiz kadar basit değildir.",
+      },
+      {
+        title: "Bir sorun mu buldunuz?",
+        text: "Bir şeye mi takıldınız? İletişim sayfasından bize bildirin. En kısa sürede çözmeye çalışacağız.",
+      },
+    ],
   },
 };

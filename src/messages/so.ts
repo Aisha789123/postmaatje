@@ -26,6 +26,11 @@ export const so: Messages = {
     register: "Samee akoon",
     settings: "Dejinta",
     accountMenu: "Liiska akoonka",
+    organizations: "Hay'adaha",
+    faq: "Su'aalaha badanaa la is weydiiyo",
+    contact: "La xiriir",
+    terms: "Shuruudaha",
+    accessibility: "Helitaanka",
   },
   home: {
     title: "Warqad ma fahmin? Annaga ayaa kuu sharaxaya.",
@@ -61,6 +66,11 @@ export const so: Messages = {
     privacyText:
       "Ma kaydinno sawirka ama faylka warqaddaada, haddii aadan adigu dooran. Wax walba waxaad ku tirtiri kartaa hal badhan.",
     privacyLink: "Wax badan ka akhri arrimaha gaarka ah",
+    exampleTitle: "Sidaan ayay u eg tahay sharaxaaddu",
+    exampleText: "Tusaale: xusuusin ka timid Belastingdienst (xafiiska canshuurta).",
+    exampleMore: "Adigu isku day",
+    faqTitle: "Su'aalo",
+    faqMore: "Dhammaan su'aalaha iyo jawaabaha",
   },
   upload: {
     title: "Sharax warqad",
@@ -303,5 +313,129 @@ export const so: Messages = {
     question: "Ma rabtaa boggan oo Af-Soomaali ah?",
     yes: "Haa",
     no: "Maya",
+  },
+  form: {
+    name: "Magacaaga",
+    email: "Iimaylkaaga",
+    organization: "Magaca hay'addaada",
+    message: "Fariintaada",
+    send: "Dir",
+    sent: "Mahadsanid. Waan helnay fariintaada, waxaanna kuu jawaabi doonnaa sida ugu dhakhsaha badan.",
+    note: "Foomkan ha ku soo dirin warqado ama xog shakhsi ah sida lambarkaaga BSN.",
+    website: "Meeshan madhan ka tag",
+  },
+  organizations: {
+    title: "Hay'adaha",
+    lead: "Degmooyinka, caawimaadda deynta, maktabadaha, kooxaha xaafadaha iyo ururrada tabarucayaasha ee dadka ka caawiya boostada.",
+    benefitsTitle: "Waxa ay keento",
+    benefits: [
+      "Dadku si fiican ayay u fahmaan warqadahooda oo waxay garanayaan waxa ay samaynayaan, xitaa ballan la'aan.",
+      "Shaqaalaha iyo tabarucayaashu waqti yar ayay ku bixiyaan akhrinta iyo sharaxaadda warqadaha.",
+      "Taariikhaha si yar ayaa loo seegaa, sidaas darteed xusuusino iyo kharash dheeraad ah oo yar.",
+      "Sharaxaad sideed luqadood ah oo kor loo akhrin karo, dadka cusub iyo kuwa akhrintu ku adag tahay.",
+    ],
+    howTitle: "Sida ay u shaqeyso",
+    how: [
+      "Qofku wuxuu sawir ka qaadaa warqadda, taleefankiisa ama idinka oo la jooga miiska.",
+      "PostMaatje wuxuu warqadda ku sharxaa luqad fudud oo uu tallaabooyinka iyo taariikhaha isku xigxiga.",
+      "Qofka u baahan caawimaad dheeraad ah waxaa loo diraa meesha saxda ah, tusaale saacadahiinna la-talinta.",
+    ],
+    privacyText:
+      "Warqadaha lama kaydiyo akoon la'aan, hay'aduhuna marnaba ma arki karaan nuxurka warqadaha dadka.",
+    formTitle: "Nala soo xiriir",
+    formText:
+      "Ma rabtaa inaad PostMaatje ku isticmaasho hay'addaada ama fikrad la wadaagto? Fariin noo reeb.",
+  },
+  faq: {
+    title: "Su'aalaha badanaa la is weydiiyo",
+    items: [
+      {
+        q: "Imisa ayuu ku kacaa PostMaatje?",
+        a: "PostMaatje waa bilaash.",
+      },
+      {
+        q: "Tani ma talo sharci baa?",
+        a: "Maya. PostMaatje wuxuu sharxaa waxa warqadda ku qoran. Ma shakisan tahay mise lacag badan ayaa ku lug leh? Markaas caawimaad weydiiso, tusaale Het Juridisch Loket.",
+      },
+      {
+        q: "Sharaxaaddu ma khaldami kartaa?",
+        a: "Haa. Sharaxaadda waxaa sameeya AI, AI-guna wuu qaladi karaa. Sidaas darteed taariikh kasta iyo lacag kasta agteeda waxaad ku arkaysaa jumladda warqadda. Had iyo jeer adigu hubi.",
+      },
+      {
+        q: "Maxaa ku dhacaya warqaddayda?",
+        a: "Warqaddu waxay u socotaa adeeg AI ah oo sharxa. Kadib waan tirtirnaa sawirka ama faylka. Akoon la'aan waxba ma kaydinno. Wax badan ka akhri bogga arrimaha gaarka ah.",
+      },
+      {
+        q: "Ma u baahanahay akoon?",
+        a: "Maya. Akoon la'aan isla markiiba waad sharxi kartaa warqad. Akoon ahaan waxaad kaydinaysaa warqadahaaga oo aad helaysaa xusuusin ka hor waqtiga.",
+      },
+      {
+        q: "Luqadee ayay sharaxaaddu ku jirtaa?",
+        a: "Af-Holland, Ingiriis, Carabi, Turki, Soomaali, Tigrinya, Boolish iyo Yukreeni. Luqadda sidoo kale hadhow waad beddeli kartaa.",
+      },
+      {
+        q: "Muxuu PostMaatje ku sameeyaa lambarkayga BSN?",
+        a: "Lambarkaaga BSN waxaan ka saarnaa qoraalka ka hor intaanu AI-ga u gudbin, iyo sharaxaadda. Lambarkaaga BSN marnaba lama kaydiyo lamana muujiyo.",
+      },
+      {
+        q: "PostMaatje ma iiga jawaabi karaa warqadda?",
+        a: "Mararka qaarkood waxaad helaysaa tusaale jawaab ama diidmo ah. Adigu wax ka beddel oo adigu dir. PostMaatje marnaba waxba kuma diro magacaaga.",
+      },
+    ],
+  },
+  contact: {
+    title: "La xiriir",
+    lead: "Su'aal ma qabtaa, khalad ma heshay mise fikrad ayaad leedahay? Noo sheeg. Foomkan kaagama caawin karno warqaddaada; taas waxaad ka eegtaa caawimaadda ku qoran sharaxaadda.",
+  },
+  terms: {
+    title: "Shuruudaha",
+    sections: [
+      {
+        title: "Waa maxay PostMaatje",
+        text: "PostMaatje waa qalab bilaash ah oo warqadaha ku sharxa luqad fudud. Waa sharaxaad, ma aha talo sharci, dhaqaale ama caafimaad.",
+      },
+      {
+        title: "Adigu hubi",
+        text: "Sharaxaadda waxaa sameeya AI, waxaana ku jiri kara khaladaad. Adiga ayaa mas'uul ka ah waxa aad ku samayso warqaddaada. Had iyo jeer taariikhaha, lacagaha iyo lambarrada akoonka ka hubi warqadda lafteeda.",
+      },
+      {
+        title: "Ma aha xaaladaha degdegga ah",
+        text: "Ha isticmaalin PostMaatje haddii arrintu aysan sugi karin. Markaas si toos ah ula xiriir qofka warqadda soo diray ama urur caawimaad.",
+      },
+      {
+        title: "Akoonkaaga",
+        text: "Adiga ayaa mas'uul ka ah furahaaga sirta ah. PostMaatje u isticmaal warqadahaaga oo keliya, ama ogolaanshaha qofka warqaddu u socoto. Haddii si xun loo isticmaalo, akoon waan xannibi karnaa.",
+      },
+      {
+        title: "Isbeddello",
+        text: "Waan beddeli karnaa PostMaatje iyo shuruudahan. Isbeddellada muhiimka ah waxaad ku arkaysaa boggan.",
+      },
+      {
+        title: "Arrimaha gaarka ah",
+        text: "Sida aan xogtaada ula dhaqanno waxaad ka akhrisan kartaa bogga arrimaha gaarka ah.",
+      },
+    ],
+  },
+  accessibility: {
+    title: "Helitaanka",
+    lead: "PostMaatje waa inuu u shaqeeyaa qof kasta, xitaa haddii akhrintu adag tahay, aragtidaadu liidato ama taleefankaagu duug yahay.",
+    sections: [
+      {
+        title: "Waxa aan samayno",
+        text: "Waxaan raacnaa tilmaamaha WCAG 2.1 heerka AA. Badhamo waaweyn, xarfo cad, kala duwanaansho midab oo wanaagsan, wax walbana waxay ku shaqeeyaan kiiboodhka iyo akhriyaha shaashadda. Isbeddel kasta si toos ah ayaa loo tijaabiyaa.",
+      },
+      {
+        title: "Luqad fudud",
+        text: "Waxaan ku qornaa heerka luqadda B1 ama ka hooseeya. Sharaxaadda warqadaha waxay ku jirtaa sideed luqadood waana la akhrin karaa kor.",
+      },
+      {
+        title: "Waxa aan weli si fiican u shaqeyn",
+        text: "Kor u akhrisku wuxuu isticmaalaa codadka taleefankaaga ama kumbiyuutarkaaga. Af-Soomaaliga iyo Tigrinya inta badan cod uma laha. Sharaxaadda waxaa sameeya AI mararka qaarkoodna ma aha mid fudud sida aan rabno.",
+      },
+      {
+        title: "Dhib ma heshay?",
+        text: "Wax ma kugu adkaaday? Nooga sheeg bogga la xiriirka. Waxaan isku dayi doonnaa inaan sida ugu dhakhsaha badan u xallino.",
+      },
+    ],
   },
 };

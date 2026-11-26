@@ -26,6 +26,11 @@ export const en: Messages = {
     register: "Create account",
     settings: "Settings",
     accountMenu: "Account menu",
+    organizations: "For organisations",
+    faq: "Frequently asked questions",
+    contact: "Contact",
+    terms: "Terms",
+    accessibility: "Accessibility",
   },
   home: {
     title: "Don't understand a letter? We explain it.",
@@ -61,6 +66,11 @@ export const en: Messages = {
     privacyText:
       "We do not keep the photo or file of your letter, unless you choose to. You can delete everything with one button.",
     privacyLink: "Read more about privacy",
+    exampleTitle: "What an explanation looks like",
+    exampleText: "An example: a reminder from the Belastingdienst (tax office).",
+    exampleMore: "Try it yourself",
+    faqTitle: "Questions",
+    faqMore: "All questions and answers",
   },
   upload: {
     title: "Explain a letter",
@@ -301,5 +311,129 @@ export const en: Messages = {
     question: "Would you like this website in English?",
     yes: "Yes",
     no: "No",
+  },
+  form: {
+    name: "Your name",
+    email: "Your email address",
+    organization: "Name of your organisation",
+    message: "Your message",
+    send: "Send",
+    sent: "Thank you. We have received your message and will reply as soon as possible.",
+    note: "Do not send letters or personal details such as your BSN through this form.",
+    website: "Leave this field empty",
+  },
+  organizations: {
+    title: "For organisations",
+    lead: "For municipalities, debt help, libraries, neighbourhood teams and volunteer organisations that help people with their post.",
+    benefitsTitle: "What it brings",
+    benefits: [
+      "Residents understand their letters better and know what to do, even without an appointment.",
+      "Staff and volunteers spend less time reading and explaining letters.",
+      "Fewer dates are missed, so fewer reminders and extra costs.",
+      "Explanations in eight languages, with reading aloud, for newcomers and people who find reading hard.",
+    ],
+    howTitle: "How it works",
+    how: [
+      "Someone takes a photo of the letter, on their own phone or together with you at the desk.",
+      "PostMaatje explains the letter in simple language and lists the steps and dates.",
+      "People who need more help are pointed to the right place, for example your walk-in hours.",
+    ],
+    privacyText:
+      "Letters are not kept without an account, and organisations can never see the content of residents' letters either.",
+    formTitle: "Get in touch",
+    formText:
+      "Would you like to use PostMaatje in your organisation or share ideas? Leave a message.",
+  },
+  faq: {
+    title: "Frequently asked questions",
+    items: [
+      {
+        q: "What does PostMaatje cost?",
+        a: "PostMaatje is free to use.",
+      },
+      {
+        q: "Is this legal advice?",
+        a: "No. PostMaatje explains what the letter says. Are you unsure, or is it about a lot of money? Then ask for help, for example at Het Juridisch Loket.",
+      },
+      {
+        q: "Can the explanation be wrong?",
+        a: "Yes. The explanation is made by AI, and AI can make mistakes. That is why you see the sentence from the letter next to every date and amount. Always check it yourself.",
+      },
+      {
+        q: "What happens to my letter?",
+        a: "The letter goes to an AI service that explains it. Then we throw away the photo or file. Without an account we keep nothing. Read more on the privacy page.",
+      },
+      {
+        q: "Do I need an account?",
+        a: "No. Without an account you can have a letter explained right away. With an account you keep your letters and get a reminder before something is due.",
+      },
+      {
+        q: "In which languages is the explanation available?",
+        a: "In Dutch, English, Arabic, Turkish, Somali, Tigrinya, Polish and Ukrainian. You can also change the language later.",
+      },
+      {
+        q: "What does PostMaatje do with my BSN?",
+        a: "We remove your BSN from the text before it goes to the AI, and from the explanation. Your BSN is never stored or shown.",
+      },
+      {
+        q: "Can PostMaatje answer the letter for me?",
+        a: "Sometimes you get an example of a reply or objection. You change it and send it yourself. PostMaatje never sends anything on your behalf.",
+      },
+    ],
+  },
+  contact: {
+    title: "Contact",
+    lead: "Do you have a question, found a mistake or have an idea? Let us know. We cannot help with your own letter through this form; for that, see the help listed with the explanation.",
+  },
+  terms: {
+    title: "Terms",
+    sections: [
+      {
+        title: "What PostMaatje is",
+        text: "PostMaatje is a free tool that explains letters in simple language. It is an explanation, not legal, financial or medical advice.",
+      },
+      {
+        title: "Check it yourself",
+        text: "The explanation is made by AI and can contain mistakes. You remain responsible for what you do with your letter. Always check dates, amounts and account numbers in the letter itself.",
+      },
+      {
+        title: "Not for emergencies",
+        text: "Do not use PostMaatje when something really cannot wait. Then contact the sender of the letter or a help organisation directly.",
+      },
+      {
+        title: "Your account",
+        text: "You are responsible for your password. Only use PostMaatje for your own letters, or with permission from the person the letter is for. We can block an account in case of misuse.",
+      },
+      {
+        title: "Changes",
+        text: "We can change PostMaatje and these terms. Important changes are shown on this page.",
+      },
+      {
+        title: "Privacy",
+        text: "How we handle your data is explained on the privacy page.",
+      },
+    ],
+  },
+  accessibility: {
+    title: "Accessibility",
+    lead: "PostMaatje should work for everyone, also if reading is hard, you see poorly or you have an old phone.",
+    sections: [
+      {
+        title: "What we do",
+        text: "We follow the WCAG 2.1 guidelines at level AA. Large buttons, clear letters, good contrast, and everything works with a keyboard and a screen reader. Every change is tested for accessibility automatically.",
+      },
+      {
+        title: "Simple language",
+        text: "We write at language level B1 or lower. Explanations of letters are available in eight languages and can be read aloud.",
+      },
+      {
+        title: "What does not work well yet",
+        text: "Reading aloud uses the voices of your phone or computer. There is often no voice for Somali and Tigrinya. The explanation is made by AI and is not always as simple as we would like.",
+      },
+      {
+        title: "Found a problem?",
+        text: "Is something not working for you? Let us know through the contact page. We will try to fix it as soon as possible.",
+      },
+    ],
   },
 };

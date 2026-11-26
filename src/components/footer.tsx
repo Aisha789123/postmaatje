@@ -5,6 +5,11 @@ export function Footer({ t }: { t: Messages }) {
   const links = [
     { href: "/privacy", label: t.nav.privacy },
     { href: "/about", label: t.nav.about },
+    { href: "/organizations", label: t.nav.organizations },
+    { href: "/faq", label: t.nav.faq },
+    { href: "/contact", label: t.nav.contact },
+    { href: "/terms", label: t.nav.terms },
+    { href: "/accessibility", label: t.nav.accessibility },
   ];
 
   return (
