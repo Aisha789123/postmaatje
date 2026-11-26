@@ -4,6 +4,8 @@ const noStore = [{ key: "Cache-Control", value: "private, no-store" }];
 
 const nextConfig: NextConfig = {
   devIndicators: false,
+  // The dev file cache kept serving old CSS and modules on Windows after edits.
+  experimental: { turbopackFileSystemCacheForDev: false },
   turbopack: {
     rules: {
       "*.css": {
