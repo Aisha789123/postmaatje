@@ -82,7 +82,7 @@ export const adminText = {
     when: "Wanneer",
     who: "Wie",
     what: "Wat",
-    target: "Waarop",
+    target: "Gebruiker of bericht",
     actions: {
       "user.block": "Gebruiker geblokkeerd",
       "user.unblock": "Gebruiker gedeblokkeerd",

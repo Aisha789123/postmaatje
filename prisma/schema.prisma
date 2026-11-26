@@ -164,9 +164,11 @@ model ContactMessage {
 
 // Who did what in /admin. Never contains anything from letters.
 model AdminLog {
-  id         String   @id @default(cuid())
-  adminEmail String
-  action     String
-  targetId   String?
-  createdAt  DateTime @default(now())
+  id          String   @id @default(cuid())
+  adminEmail  String
+  action      String
+  targetId    String?
+  // For a deleted user: a masked address such as a•••@gmail.com, so the log stays readable.
+  targetLabel String?
+  createdAt   DateTime @default(now())
 }

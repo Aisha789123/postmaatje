@@ -15,8 +15,10 @@ export async function requireAdmin() {
 
 export type Admin = NonNullable<Awaited<ReturnType<typeof requireAdmin>>>;
 
-export function logAction(admin: Admin, action: string, targetId?: string) {
-  return db.adminLog.create({ data: { adminEmail: admin.email, action, targetId } });
+export function logAction(admin: Admin, action: string, targetId: string, targetLabel?: string) {
+  return db.adminLog.create({
+    data: { adminEmail: admin.email, action, targetId, targetLabel },
+  });
 }
 
 // Logged out: 401, like every other route with personal data. Logged in without the admin

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { adminEmails, fillPeriods, isAdmin, parseUserQuery } from "./admin";
+import { adminEmails, fillPeriods, isAdmin, maskEmail, parseUserQuery } from "./admin";
 
 describe("adminEmails", () => {
   it("reads a comma separated list", () => {
@@ -71,5 +71,12 @@ describe("parseUserQuery", () => {
     expect(
       parseUserQuery({ status: "deleted", sort: "passwordHash", dir: "sideways", page: "-2" }),
     ).toEqual({ q: "", status: "all", sort: "createdAt", dir: "desc", page: 1 });
+  });
+});
+
+describe("maskEmail", () => {
+  it("keeps the first letter and the domain", () => {
+    expect(maskEmail("aisha@gmail.com")).toBe("a•••@gmail.com");
+    expect(maskEmail("x@example.com")).toBe("x•••@example.com");
   });
 });

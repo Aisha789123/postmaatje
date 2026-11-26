@@ -74,7 +74,11 @@ test("an admin can block and delete a user, and every action is logged", async (
   await expect(row.getByText("Geblokkeerd")).toBeVisible();
 
   await page.goto("/admin/log");
-  await expect(page.getByRole("cell", { name: "Gebruiker geblokkeerd" }).first()).toBeVisible();
+  const blockedLine = page
+    .getByRole("listitem")
+    .filter({ hasText: "Gebruiker geblokkeerd" })
+    .first();
+  await expect(blockedLine).toContainText(email);
 
   await page.context().clearCookies();
   await page.goto("/login");
@@ -96,7 +100,12 @@ test("an admin can block and delete a user, and every action is logged", async (
   await confirm.click();
   await expect(row).toHaveCount(0);
   await page.goto("/admin/log");
-  await expect(page.getByRole("cell", { name: "Gebruiker verwijderd" }).first()).toBeVisible();
+  const deletedLine = page
+    .getByRole("listitem")
+    .filter({ hasText: "Gebruiker verwijderd" })
+    .first();
+  await expect(deletedLine).toContainText("b•••@example.com");
+  await expect(deletedLine).not.toContainText(email);
 });
 
 test("a listed address only becomes admin after it is confirmed", async ({ page }) => {

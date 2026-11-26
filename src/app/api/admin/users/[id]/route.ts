@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { apiError, errorResponse, notFound } from "@/lib/api";
+import { maskEmail } from "@/lib/admin";
 import { logAction, notAdmin, requireAdmin } from "@/lib/admin-access";
 import { db } from "@/lib/db";
 
@@ -31,8 +32,9 @@ export async function DELETE(_request: Request, { params }: Context) {
   if (!admin) return notAdmin();
   const { id } = await params;
   if (id === admin.id) return apiError("self", 400);
-  const { count } = await db.user.deleteMany({ where: { id } });
-  if (!count) return notFound();
-  await logAction(admin, "user.delete", id);
+  const user = await db.user.findUnique({ where: { id }, select: { email: true } });
+  if (!user) return notFound();
+  await db.user.delete({ where: { id } });
+  await logAction(admin, "user.delete", id, maskEmail(user.email));
   return new Response(null, { status: 204 });
 }

@@ -106,8 +106,38 @@ export function listMessages(filter: MessageFilter) {
   });
 }
 
-export function listLog() {
-  return db.adminLog.findMany({ orderBy: { createdAt: "desc" }, take: 200 });
+// "aisha@gmail.com" becomes "a•••@gmail.com": enough to recognise, not enough to contact.
+export function maskEmail(email: string): string {
+  const [name, domain] = email.split("@");
+  return `${name.slice(0, 1)}•••@${domain ?? ""}`;
+}
+
+export const logPerPage = 50;
+
+// Newest first. Each line shows who it was about: the e-mail of the user or message, or the
+// masked address stored when the user was deleted.
+export async function listLog(page: number) {
+  const [entries, total] = await Promise.all([
+    db.adminLog.findMany({
+      orderBy: { createdAt: "desc" },
+      skip: (page - 1) * logPerPage,
+      take: logPerPage,
+    }),
+    db.adminLog.count(),
+  ]);
+  const ids = entries.flatMap((entry) => (entry.targetId ? [entry.targetId] : []));
+  const [users, messages] = await Promise.all([
+    db.user.findMany({ where: { id: { in: ids } }, select: { id: true, email: true } }),
+    db.contactMessage.findMany({ where: { id: { in: ids } }, select: { id: true, email: true } }),
+  ]);
+  const emails = new Map([...users, ...messages].map((item) => [item.id, item.email]));
+  return {
+    entries: entries.map(({ targetId, targetLabel, ...entry }) => ({
+      ...entry,
+      target: (targetId && emails.get(targetId)) ?? targetLabel,
+    })),
+    pages: Math.max(1, Math.ceil(total / logPerPage)),
+  };
 }
 
 const dayMs = 86_400_000;
