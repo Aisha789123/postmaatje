@@ -4,6 +4,7 @@ import { useState } from "react";
 import { logout } from "@/app/login/actions";
 import { fill } from "@/lib/format";
 import { clearLocalData } from "@/lib/local-letter";
+import { ConfirmButton } from "./confirm-button";
 import { useI18n } from "./i18n";
 
 type Settings = { keepFiles: boolean; emailReminders: boolean };
@@ -78,7 +79,6 @@ export function DeleteEverything() {
   const { t } = useI18n();
 
   async function remove() {
-    if (!confirm(t.account.deleteConfirm)) return;
     await fetch("/api/account", { method: "DELETE" });
     clearLocalData();
     await logout();
@@ -90,13 +90,11 @@ export function DeleteEverything() {
         {t.account.deleteTitle}
       </h2>
       <p>{t.account.deleteText}</p>
-      <button
-        type="button"
-        onClick={remove}
-        className="button-quiet border-urgent text-urgent hover:bg-urgent-soft"
-      >
-        {t.account.deleteButton}
-      </button>
+      <ConfirmButton
+        label={t.account.deleteButton}
+        text={t.account.deleteConfirm}
+        onConfirm={remove}
+      />
     </section>
   );
 }

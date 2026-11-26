@@ -11,6 +11,7 @@ export const tr: Messages = {
     example: "Deneme sürümü: mektubunuzun açıklamasını değil, örnek bir açıklamayı görüyorsunuz.",
     notFound: "Bu sayfa mevcut değil.",
     home: "Ana sayfaya git",
+    cancel: "İptal",
   },
   nav: {
     upload: "Mektup açıkla",
@@ -89,6 +90,8 @@ export const tr: Messages = {
     invalid: "Geçerli bir e-posta adresi ve en az 8 karakterlik bir şifre girin.",
     wrong: "E-posta adresi veya şifre yanlış.",
     email: "Geçerli bir e-posta adresi girin.",
+    wrongPassword: "Mevcut şifreniz yanlış.",
+    password: "Şifre en az 8 karakter olmalıdır.",
   },
   result: {
     unreadable: "Mektubu iyi okuyamadık",
@@ -135,7 +138,7 @@ export const tr: Messages = {
       DONE: "Tamamlandı",
     },
     delete: "Bu mektubu sil",
-    deleteConfirm: "Bu mektubu silmek istediğinizden emin misiniz?",
+    deleteConfirm: "Bu mektubu silmek istediğinizden emin misiniz? Bu geri alınamaz.",
     another: "Başka bir mektup açıkla",
     keep: "Bu mektubu saklamak ve hatırlatma almak ister misiniz? O zaman bir hesap oluşturun.",
     keepButton: "Hesap oluştur",
@@ -223,7 +226,22 @@ export const tr: Messages = {
     deleteText:
       "Hesabınızı tüm mektuplarınız, tarihleriniz ve dosyalarınızla birlikte silin. Bu geri alınamaz.",
     deleteButton: "Her şeyi sil",
-    deleteConfirm: "Emin misiniz? Tüm verileriniz silinecek.",
+    deleteConfirm:
+      "Emin misiniz? Hesabınız ve tüm mektuplarınız, tarihleriniz ve dosyalarınız silinecek. Bu geri alınamaz.",
+    emailTitle: "E-posta adresini değiştir",
+    newEmail: "Yeni e-posta adresi",
+    currentPassword: "Mevcut şifre",
+    passwordTitle: "Şifreyi değiştir",
+    newPassword: "Yeni şifre",
+    noPassword:
+      "Şu anda e-postayla gelen bir bağlantıyla giriş yapıyorsunuz. Burada bir şifre de belirleyebilirsiniz.",
+    change: "Değiştir",
+    emailChanged: "E-posta adresiniz değiştirildi.",
+    passwordChanged: "Şifreniz değiştirildi.",
+    exportTitle: "Verilerimi indir",
+    exportText:
+      "Hakkınızda sakladığımız her şeyi içeren bir dosya (JSON) alırsınız: hesabınız, açıklamalı mektuplarınız, tarihler ve kayıtlı dosyalar. AVG (GDPR) size bu hakkı verir.",
+    exportButton: "Verilerimi indir",
   },
   reminder: {
     title: "Hatırlatma: {subject}",

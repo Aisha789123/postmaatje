@@ -8,9 +8,11 @@ import { getMessages } from "@/lib/i18n";
 import { sendMail } from "@/lib/mail";
 import { verifyPassword } from "@/lib/password";
 
+export const passwordSchema = z.string().min(8).max(200);
+
 export const credentialsSchema = z.object({
   email: z.email().transform((email) => email.toLowerCase()),
-  password: z.string().min(8).max(200),
+  password: passwordSchema,
 });
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
@@ -55,4 +57,9 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
 export async function currentUserId(): Promise<string | null> {
   const session = await auth();
   return session?.user?.id ?? null;
+}
+
+export async function currentUser() {
+  const id = await currentUserId();
+  return id ? db.user.findUnique({ where: { id }, select: { id: true, email: true } }) : null;
 }

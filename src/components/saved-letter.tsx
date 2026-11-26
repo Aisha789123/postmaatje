@@ -8,6 +8,7 @@ import type { LanguageCode } from "@/lib/languages";
 import type { LetterView } from "@/lib/letters";
 import { statuses, type Status } from "@/lib/status";
 import { toggle } from "@/lib/steps";
+import { ConfirmButton } from "./confirm-button";
 import { Explanation } from "./explanation";
 import { useI18n } from "./i18n";
 
@@ -43,7 +44,6 @@ export function SavedLetter({ letter: initial }: { letter: LetterView }) {
   }
 
   async function remove() {
-    if (!confirm(t.result.deleteConfirm)) return;
     await fetch(url, { method: "DELETE" });
     router.push("/letters");
     router.refresh();
@@ -93,13 +93,7 @@ export function SavedLetter({ letter: initial }: { letter: LetterView }) {
             </ul>
           </div>
         )}
-        <button
-          type="button"
-          onClick={remove}
-          className="button-quiet border-urgent text-urgent hover:bg-urgent-soft"
-        >
-          {t.result.delete}
-        </button>
+        <ConfirmButton label={t.result.delete} text={t.result.deleteConfirm} onConfirm={remove} />
       </section>
     </div>
   );

@@ -12,6 +12,7 @@ export const en: Messages = {
       "Test version: you are seeing an example explanation, not the explanation of your letter.",
     notFound: "This page does not exist.",
     home: "Go to the start page",
+    cancel: "Cancel",
   },
   nav: {
     upload: "Explain a letter",
@@ -90,6 +91,8 @@ export const en: Messages = {
     invalid: "Enter a valid email address and a password of at least 8 characters.",
     wrong: "The email address or password is not correct.",
     email: "Enter a valid email address.",
+    wrongPassword: "Your current password is not correct.",
+    password: "A password needs at least 8 characters.",
   },
   result: {
     unreadable: "We could not read the letter well",
@@ -136,7 +139,7 @@ export const en: Messages = {
       DONE: "Done",
     },
     delete: "Delete this letter",
-    deleteConfirm: "Are you sure you want to delete this letter?",
+    deleteConfirm: "Are you sure you want to delete this letter? You cannot undo this.",
     another: "Explain another letter",
     keep: "Do you want to keep this letter and get a reminder? Then create an account.",
     keepButton: "Create account",
@@ -223,7 +226,21 @@ export const en: Messages = {
     deleteTitle: "Delete everything",
     deleteText: "Delete your account with all your letters, dates and files. You cannot undo this.",
     deleteButton: "Delete everything",
-    deleteConfirm: "Are you sure? All your data will be deleted.",
+    deleteConfirm:
+      "Are you sure? Your account and all your letters, dates and files will be deleted. You cannot undo this.",
+    emailTitle: "Change email address",
+    newEmail: "New email address",
+    currentPassword: "Current password",
+    passwordTitle: "Change password",
+    newPassword: "New password",
+    noPassword: "You now log in with a link by email. You can also set a password here.",
+    change: "Change",
+    emailChanged: "Your email address has been changed.",
+    passwordChanged: "Your password has been changed.",
+    exportTitle: "Download my data",
+    exportText:
+      "You get a file (JSON) with everything we keep about you: your account, your letters with explanations, dates and saved files. The GDPR gives you the right to this.",
+    exportButton: "Download my data",
   },
   reminder: {
     title: "Reminder: {subject}",

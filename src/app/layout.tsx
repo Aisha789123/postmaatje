@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Atkinson_Hyperlegible_Next } from "next/font/google";
-import { auth } from "@/auth";
+import { currentUser } from "@/auth";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { I18nProvider } from "@/components/i18n";
@@ -34,7 +34,7 @@ export const viewport: Viewport = {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const language = await getLanguageCode();
   const t = messages[language];
-  const session = await auth();
+  const user = await currentUser();
 
   return (
     <html lang={language} dir={getLanguage(language).dir} className={atkinson.variable}>
@@ -46,7 +46,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           {t.common.skip}
         </a>
         <I18nProvider language={language} t={t}>
-          <Header email={session?.user?.email ?? null} />
+          <Header email={user?.email ?? null} />
           {providerName() === "mock" && (
             <p className="bg-attention-soft px-4 py-2 text-center text-base text-attention">
               {t.common.example}

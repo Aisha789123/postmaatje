@@ -18,3 +18,9 @@ export async function verifyPassword(password: string, stored: string): Promise<
   const actual = await derive(password, Buffer.from(salt, "hex"), 64);
   return timingSafeEqual(actual, Buffer.from(hash, "hex"));
 }
+
+// Accounts that only use e-mail links have no password; for them there is nothing to check.
+export async function checkPassword(stored: string | null, given: string | undefined) {
+  if (!stored) return true;
+  return Boolean(given) && verifyPassword(given!, stored);
+}

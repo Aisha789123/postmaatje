@@ -9,6 +9,7 @@ export const nl = {
     example: "Proefversie: je ziet een voorbeelduitleg, niet de uitleg van jouw brief.",
     notFound: "Deze pagina bestaat niet.",
     home: "Naar de startpagina",
+    cancel: "Annuleren",
   },
   nav: {
     upload: "Brief uitleggen",
@@ -87,6 +88,8 @@ export const nl = {
     invalid: "Vul een geldig e-mailadres en een wachtwoord van minimaal 8 tekens in.",
     wrong: "Het e-mailadres of wachtwoord klopt niet.",
     email: "Vul een geldig e-mailadres in.",
+    wrongPassword: "Je huidige wachtwoord klopt niet.",
+    password: "Een wachtwoord moet minimaal 8 tekens hebben.",
   },
   result: {
     unreadable: "We konden de brief niet goed lezen",
@@ -133,7 +136,8 @@ export const nl = {
       DONE: "Afgehandeld",
     },
     delete: "Verwijder deze brief",
-    deleteConfirm: "Weet je zeker dat je deze brief wilt verwijderen?",
+    deleteConfirm:
+      "Weet je zeker dat je deze brief wilt verwijderen? Dit kun je niet terugdraaien.",
     another: "Nog een brief uitleggen",
     keep: "Wil je deze brief bewaren en een herinnering krijgen? Maak dan een account.",
     keepButton: "Account maken",
@@ -222,7 +226,21 @@ export const nl = {
     deleteText:
       "Verwijder je account met al je brieven, datums en bestanden. Dit kun je niet terugdraaien.",
     deleteButton: "Verwijder alles",
-    deleteConfirm: "Weet je het zeker? Al je gegevens worden verwijderd.",
+    deleteConfirm:
+      "Weet je het zeker? Je account, al je brieven, datums en bestanden worden verwijderd. Dit kun je niet terugdraaien.",
+    emailTitle: "E-mailadres wijzigen",
+    newEmail: "Nieuw e-mailadres",
+    currentPassword: "Huidig wachtwoord",
+    passwordTitle: "Wachtwoord wijzigen",
+    newPassword: "Nieuw wachtwoord",
+    noPassword: "Je logt nu in met een link per e-mail. Hier kun je ook een wachtwoord instellen.",
+    change: "Wijzigen",
+    emailChanged: "Je e-mailadres is gewijzigd.",
+    passwordChanged: "Je wachtwoord is gewijzigd.",
+    exportTitle: "Download mijn gegevens",
+    exportText:
+      "Je krijgt een bestand (JSON) met alles wat we van je bewaren: je account, je brieven met uitleg, datums en bewaarde bestanden. Daar heb je volgens de AVG recht op.",
+    exportButton: "Download mijn gegevens",
   },
   reminder: {
     title: "Herinnering: {subject}",

@@ -12,6 +12,7 @@ export const so: Messages = {
       "Nooc tijaabo ah: waxaad aragtaa sharaxaad tusaale ah, ma aha sharaxaadda warqaddaada.",
     notFound: "Boggan ma jiro.",
     home: "U gudub bogga hore",
+    cancel: "Jooji",
   },
   nav: {
     upload: "Sharax warqad",
@@ -90,6 +91,8 @@ export const so: Messages = {
     invalid: "Geli iimayl sax ah iyo furaha sirta ah oo ugu yaraan 8 xaraf ah.",
     wrong: "Iimaylka ama furaha sirta ah sax ma aha.",
     email: "Geli iimayl sax ah.",
+    wrongPassword: "Furahaaga sirta ah ee hadda sax ma aha.",
+    password: "Furaha sirta ah waa inuu lahaado ugu yaraan 8 xaraf.",
   },
   result: {
     unreadable: "Si fiican uma akhrin karin warqadda",
@@ -136,7 +139,7 @@ export const so: Messages = {
       DONE: "La dhammeeyay",
     },
     delete: "Tirtir warqaddan",
-    deleteConfirm: "Ma hubtaa inaad rabto inaad tirtirto warqaddan?",
+    deleteConfirm: "Ma hubtaa inaad rabto inaad tirtirto warqaddan? Tan dib looma celin karo.",
     another: "Sharax warqad kale",
     keep: "Ma rabtaa inaad kaydiso warqaddan oo aad hesho xusuusin? Markaas samee akoon.",
     keepButton: "Samee akoon",
@@ -224,7 +227,22 @@ export const so: Messages = {
     deleteText:
       "Tirtir akoonkaaga iyo dhammaan warqadahaaga, taariikhaha iyo faylasha. Tan dib looma celin karo.",
     deleteButton: "Tirtir wax walba",
-    deleteConfirm: "Ma hubtaa? Dhammaan xogtaada waa la tirtirayaa.",
+    deleteConfirm:
+      "Ma hubtaa? Akoonkaaga iyo dhammaan warqadahaaga, taariikhaha iyo faylasha waa la tirtirayaa. Tan dib looma celin karo.",
+    emailTitle: "Beddel iimaylka",
+    newEmail: "Iimaylka cusub",
+    currentPassword: "Furaha sirta ah ee hadda",
+    passwordTitle: "Beddel furaha sirta ah",
+    newPassword: "Furaha sirta ah ee cusub",
+    noPassword:
+      "Hadda waxaad ku gashaa link iimayl ah. Halkan waxaad sidoo kale ku dejin kartaa furaha sirta ah.",
+    change: "Beddel",
+    emailChanged: "Iimaylkaaga waa la beddelay.",
+    passwordChanged: "Furahaaga sirta ah waa la beddelay.",
+    exportTitle: "Soo deji xogtayda",
+    exportText:
+      "Waxaad helaysaa fayl (JSON) oo ay ku jiraan wax kasta oo aan kaa kaydinno: akoonkaaga, warqadahaaga iyo sharaxaaddooda, taariikhaha iyo faylasha la kaydiyay. Sharciga AVG ayaa xaqan ku siinaya.",
+    exportButton: "Soo deji xogtayda",
   },
   reminder: {
     title: "Xusuusin: {subject}",

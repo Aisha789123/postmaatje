@@ -96,8 +96,8 @@ test("keeps letters, deadlines and status with an account", async ({ page }) => 
   await expect(page.getByText("Bezig", { exact: true })).toBeVisible();
 
   await page.goto("/account");
-  page.once("dialog", (dialog) => dialog.accept());
   await page.getByRole("button", { name: "Verwijder alles" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Verwijder alles" }).click();
   await expect(page).toHaveURL("/");
   await page.goto("/letters");
   await expect(page.getByText("Log in om je brieven te zien.")).toBeVisible();

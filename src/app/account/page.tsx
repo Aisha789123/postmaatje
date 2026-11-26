@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { currentUserId } from "@/auth";
 import { AccountSettings, DeleteEverything } from "@/components/account-settings";
+import { EmailForm, PasswordForm } from "@/components/credential-forms";
 import { PushToggle } from "@/components/push-toggle";
 import { db } from "@/lib/db";
 import { fill } from "@/lib/format";
@@ -31,6 +32,17 @@ export default async function AccountPage() {
         days={fileRetentionDays()}
       />
       <PushToggle />
+      <EmailForm hasPassword={Boolean(user.passwordHash)} />
+      <PasswordForm hasPassword={Boolean(user.passwordHash)} />
+      <section className="panel space-y-3" aria-labelledby="export-title">
+        <h2 id="export-title" className="text-2xl font-bold">
+          {t.account.exportTitle}
+        </h2>
+        <p>{t.account.exportText}</p>
+        <a href="/api/account/export" download className="button-quiet">
+          {t.account.exportButton}
+        </a>
+      </section>
       <form action={logout}>
         <button type="submit" className="button-quiet">
           {t.auth.logout}

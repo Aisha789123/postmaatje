@@ -11,6 +11,7 @@ export const pl: Messages = {
     example: "Wersja testowa: widzisz przykładowe wyjaśnienie, a nie wyjaśnienie twojego listu.",
     notFound: "Ta strona nie istnieje.",
     home: "Do strony głównej",
+    cancel: "Anuluj",
   },
   nav: {
     upload: "Wyjaśnij list",
@@ -88,6 +89,8 @@ export const pl: Messages = {
     invalid: "Podaj poprawny adres e-mail i hasło z co najmniej 8 znakami.",
     wrong: "Adres e-mail lub hasło jest nieprawidłowe.",
     email: "Podaj poprawny adres e-mail.",
+    wrongPassword: "Obecne hasło jest nieprawidłowe.",
+    password: "Hasło musi mieć co najmniej 8 znaków.",
   },
   result: {
     unreadable: "Nie udało nam się dobrze odczytać listu",
@@ -134,7 +137,7 @@ export const pl: Messages = {
       DONE: "Załatwiony",
     },
     delete: "Usuń ten list",
-    deleteConfirm: "Czy na pewno chcesz usunąć ten list?",
+    deleteConfirm: "Czy na pewno chcesz usunąć ten list? Tego nie można cofnąć.",
     another: "Wyjaśnij kolejny list",
     keep: "Chcesz zachować ten list i dostać przypomnienie? Załóż konto.",
     keepButton: "Załóż konto",
@@ -221,7 +224,21 @@ export const pl: Messages = {
     deleteTitle: "Usuń wszystko",
     deleteText: "Usuń konto razem ze wszystkimi listami, datami i plikami. Tego nie można cofnąć.",
     deleteButton: "Usuń wszystko",
-    deleteConfirm: "Czy na pewno? Wszystkie twoje dane zostaną usunięte.",
+    deleteConfirm:
+      "Czy na pewno? Twoje konto oraz wszystkie listy, daty i pliki zostaną usunięte. Tego nie można cofnąć.",
+    emailTitle: "Zmień adres e-mail",
+    newEmail: "Nowy adres e-mail",
+    currentPassword: "Obecne hasło",
+    passwordTitle: "Zmień hasło",
+    newPassword: "Nowe hasło",
+    noPassword: "Teraz logujesz się linkiem z e-maila. Tutaj możesz też ustawić hasło.",
+    change: "Zmień",
+    emailChanged: "Twój adres e-mail został zmieniony.",
+    passwordChanged: "Twoje hasło zostało zmienione.",
+    exportTitle: "Pobierz moje dane",
+    exportText:
+      "Dostaniesz plik (JSON) ze wszystkim, co o tobie przechowujemy: kontem, listami z wyjaśnieniami, datami i zapisanymi plikami. Masz do tego prawo zgodnie z RODO (AVG).",
+    exportButton: "Pobierz moje dane",
   },
   reminder: {
     title: "Przypomnienie: {subject}",
