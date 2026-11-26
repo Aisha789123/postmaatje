@@ -1,9 +1,13 @@
 import Link from "next/link";
+import { ExampleExplanation } from "@/components/example-explanation";
+import { FaqList } from "@/components/faq-list";
 import { LetterSketch } from "@/components/letter-sketch";
-import { getMessages } from "@/lib/i18n";
+import { getLanguageCode } from "@/lib/i18n";
+import { messages } from "@/messages";
 
 export default async function HomePage() {
-  const t = await getMessages();
+  const language = await getLanguageCode();
+  const t = messages[language];
 
   return (
     <div className="space-y-12">
@@ -47,6 +51,8 @@ export default async function HomePage() {
         </ol>
       </section>
 
+      <ExampleExplanation language={language} t={t} />
+
       <section aria-labelledby="kinds-title">
         <h2 id="kinds-title" className="mb-4 text-2xl font-bold">
           {t.home.kindsTitle}
@@ -67,6 +73,16 @@ export default async function HomePage() {
         <p className="mb-3">{t.home.privacyText}</p>
         <Link href="/privacy" className="link">
           {t.home.privacyLink}
+        </Link>
+      </section>
+
+      <section aria-labelledby="faq-title" className="space-y-4">
+        <h2 id="faq-title" className="text-2xl font-bold">
+          {t.home.faqTitle}
+        </h2>
+        <FaqList items={t.faq.items.slice(0, 4)} />
+        <Link href="/faq" className="link inline-block">
+          {t.home.faqMore}
         </Link>
       </section>
     </div>
