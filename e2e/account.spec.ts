@@ -36,7 +36,7 @@ test("changes e-mail and password, and downloads all data", async ({ page }) => 
   await passwordForm.getByRole("button", { name: "Wijzigen" }).click();
   await expect(passwordForm.getByRole("status")).toHaveText("Je wachtwoord is gewijzigd.");
 
-  await page.getByRole("button", { name: "Accountmenu" }).click();
+  await page.getByRole("button", { name: /Accountmenu/ }).click();
   await page.getByRole("banner").getByRole("button", { name: "Uitloggen" }).click();
   await page.goto("/login");
   await page.locator("#login-email").fill(`new-${email}`);

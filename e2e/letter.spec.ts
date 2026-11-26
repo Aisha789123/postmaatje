@@ -71,7 +71,7 @@ test("asks for input before explaining", async ({ page }) => {
 
 test("switches the interface to Arabic, right to left", async ({ page }) => {
   await page.goto("/");
-  await switchLanguage(page, /^Taal/, "العربية");
+  await switchLanguage(page, /Taal:/, "العربية");
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("لا تفهم رسالة؟ نحن نشرحها لك.");
 });
@@ -105,9 +105,9 @@ test("keeps letters, deadlines and status with an account", async ({ page }) => 
 
 test("explains in the chosen language, also after switching the interface", async ({ page }) => {
   await page.goto("/upload");
-  await switchLanguage(page, /^Taal/, "English");
+  await switchLanguage(page, /Taal:/, "English");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Explain a letter");
-  await switchLanguage(page, /^Language/, "Nederlands");
+  await switchLanguage(page, /Language:/, "Nederlands");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Brief uitleggen");
   await expect(page.getByLabel("In welke taal wil je de uitleg?")).toHaveValue("nl");
 

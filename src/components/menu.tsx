@@ -41,13 +41,13 @@ export function Menu({
     <div ref={root} className="relative">
       <button
         type="button"
-        aria-label={label}
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen(!open)}
         className={buttonClass}
       >
         {button}
+        <span className="sr-only">{label}</span>
       </button>
       {open && (
         <div
