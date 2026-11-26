@@ -11,82 +11,82 @@ export default async function HomePage() {
 
   return (
     <>
-      <section
-        aria-labelledby="intro-title"
-        className="grid items-center gap-10 pb-14 lg:grid-cols-[3fr_2fr] lg:pb-20"
-      >
-        <div className="space-y-6">
-          <h1
-            id="intro-title"
-            className="measure text-4xl leading-tight font-bold sm:text-5xl sm:leading-tight"
-          >
-            {t.home.title}
-          </h1>
-          <p className="measure text-xl sm:text-2xl sm:leading-relaxed">{t.home.lead}</p>
-          <Link href="/upload" className="button w-full px-8 sm:w-auto">
-            {t.home.start}
-          </Link>
-        </div>
-        <div className="flex justify-center">
-          <div className="w-64 sm:w-80 lg:w-96">
+      <section aria-labelledby="intro-title" className="section">
+        <div className="wide grid items-center gap-10 md:grid-cols-2 lg:gap-16">
+          <div className="space-y-6">
+            <h1
+              id="intro-title"
+              className="text-4xl leading-tight font-bold sm:text-5xl sm:leading-tight"
+            >
+              {t.home.title}
+            </h1>
+            <p className="measure text-xl sm:text-2xl sm:leading-relaxed">{t.home.lead}</p>
+            <Link href="/upload" className="button w-full px-8 sm:w-auto">
+              {t.home.start}
+            </Link>
+          </div>
+          <div className="mx-auto w-64 sm:w-80 md:w-full md:max-w-md">
             <LetterSketch />
           </div>
         </div>
       </section>
 
-      <section aria-labelledby="steps-title" className="band border-y border-line bg-white py-14">
-        <h2 id="steps-title" className="mb-8 text-3xl font-bold">
-          {t.home.stepsTitle}
-        </h2>
-        <ol className="grid gap-5 md:grid-cols-3">
-          {t.home.steps.map((step, index) => (
-            <li key={step.title} className="flex gap-4 rounded-2xl bg-paper p-6 md:flex-col">
-              <span
-                className="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary text-xl font-bold text-white"
-                aria-hidden="true"
-              >
-                {index + 1}
-              </span>
-              <div className="space-y-1">
+      <section aria-labelledby="steps-title" className="section border-y border-line bg-white">
+        <div className="wide">
+          <h2 id="steps-title" className="mb-10 text-3xl font-bold">
+            {t.home.stepsTitle}
+          </h2>
+          <ol className="grid gap-6 md:grid-cols-3">
+            {t.home.steps.map((step, index) => (
+              <li key={step.title} className="flex flex-col gap-4 rounded-2xl bg-paper p-6 lg:p-8">
+                <span
+                  aria-hidden="true"
+                  className="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary text-xl leading-none font-bold text-white"
+                >
+                  {index + 1}
+                </span>
                 <h3 className="text-xl font-bold">{step.title}</h3>
                 <p>{step.text}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section
-        aria-labelledby="example-title"
-        className="grid items-start gap-10 py-14 lg:grid-cols-2 lg:gap-16 lg:py-20"
-      >
-        <div className="space-y-5">
-          <h2 id="example-title" className="text-3xl font-bold">
-            {t.home.exampleTitle}
-          </h2>
-          <p className="measure text-lg">{t.home.exampleText}</p>
-          <div className="space-y-3">
-            <h3 className="font-bold">{t.home.kindsTitle}</h3>
-            <ul className="flex flex-wrap gap-2">
-              {t.home.kinds.map((kind) => (
-                <li key={kind} className="rounded-full border border-line bg-white px-4 py-2">
-                  {kind}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <Link href="/upload" className="button-quiet">
-            {t.home.exampleMore}
-          </Link>
+              </li>
+            ))}
+          </ol>
         </div>
-        <ExampleExplanation language={language} t={t} />
       </section>
 
-      <section
-        aria-labelledby="faq-title"
-        className="band -mb-10 grid gap-10 border-t border-line bg-primary-soft py-14 sm:-mb-14 lg:grid-cols-[2fr_3fr] lg:gap-16"
-      >
-        <div className="space-y-4">
+      <section aria-labelledby="example-title" className="section">
+        <div className="wide grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
+          <div className="space-y-4">
+            <h2 id="example-title" className="text-3xl font-bold">
+              {t.home.exampleTitle}
+            </h2>
+            <p className="measure text-lg">{t.home.exampleText}</p>
+          </div>
+          <div className="space-y-6">
+            <ExampleExplanation language={language} t={t} />
+            <Link href="/upload" className="button-quiet">
+              {t.home.exampleMore}
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="kinds-title" className="section pt-0 lg:pt-0">
+        <div className="wide">
+          <h2 id="kinds-title" className="mb-6 text-3xl font-bold">
+            {t.home.kindsTitle}
+          </h2>
+          <ul className="flex flex-wrap gap-3">
+            {t.home.kinds.map((kind) => (
+              <li key={kind} className="rounded-full border border-line bg-white px-5 py-2">
+                {kind}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section aria-labelledby="privacy-title" className="section bg-primary-soft">
+        <div className="wide space-y-4">
           <h2 id="privacy-title" className="text-3xl font-bold">
             {t.home.privacyTitle}
           </h2>
@@ -95,7 +95,10 @@ export default async function HomePage() {
             {t.home.privacyLink}
           </Link>
         </div>
-        <div className="space-y-4">
+      </section>
+
+      <section aria-labelledby="faq-title" className="section bg-white">
+        <div className="content space-y-6">
           <h2 id="faq-title" className="text-3xl font-bold">
             {t.home.faqTitle}
           </h2>
