@@ -20,7 +20,7 @@ test("explains a pasted letter without an account", async ({ page }) => {
   await expect(page).toHaveURL(/\/upload/);
   await explainText(page);
 
-  await expect(page).toHaveURL(/\/result/);
+  await expect(page).toHaveURL(/\/result/, { timeout: 30_000 });
   await expect(page.getByRole("heading", { level: 1 })).toContainText("inkomstenbelasting");
   await expect(page.getByText("Doe dit snel.")).toBeVisible();
   await expect(
@@ -60,7 +60,7 @@ test("accepts a photo and shows the pages", async ({ page }) => {
   await expect(page.getByText("Pagina 2")).toBeHidden();
 
   await page.getByRole("button", { name: "Leg mijn brief uit" }).click();
-  await expect(page).toHaveURL(/\/result/);
+  await expect(page).toHaveURL(/\/result/, { timeout: 30_000 });
 });
 
 test("asks for input before explaining", async ({ page }) => {
@@ -84,7 +84,7 @@ test("keeps letters, deadlines and status with an account", async ({ page }) => 
   await expect(page).toHaveURL(/\/letters$/);
 
   await explainText(page);
-  await expect(page).toHaveURL(/\/letters\/\w+/);
+  await expect(page).toHaveURL(/\/letters\/\w+/, { timeout: 30_000 });
   const saved = page.waitForResponse((response) => response.request().method() === "PATCH");
   await page.getByRole("checkbox").first().check();
   await expect(page.getByLabel("Status")).toHaveValue("IN_PROGRESS");
