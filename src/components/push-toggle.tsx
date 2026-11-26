@@ -82,7 +82,9 @@ async function currentState(): Promise<State> {
     return "unsupported";
   }
   if (Notification.permission === "denied") return "blocked";
-  const registration = await navigator.serviceWorker.ready;
+  // No worker during development, see ServiceWorker.
+  const registration = await navigator.serviceWorker.getRegistration();
+  if (!registration) return "unsupported";
   return (await registration.pushManager.getSubscription()) ? "on" : "off";
 }
 

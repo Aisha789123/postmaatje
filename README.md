@@ -31,6 +31,10 @@ Kies met `AI_PROVIDER` in `.env`:
 - `claude`: Anthropic API. Zet `ANTHROPIC_API_KEY` (en eventueel `CLAUDE_MODEL`).
 - `ollama`: lokaal model. `ollama pull qwen2.5vl:7b` en zet `OLLAMA_MODEL`.
 
+Zie je in de browser een oude versie (oude opmaak of de Next.js-"N" linksonder)? Dan
+draait er nog een service worker van vóór deze versie. Ververs de pagina twee keer; de app ruimt
+hem in de ontwikkelmodus zelf op.
+
 ## Beheer
 
 Zet je e-mailadres in `ADMIN_EMAILS` (komma-lijst), log in en open http://localhost:3000/admin.
