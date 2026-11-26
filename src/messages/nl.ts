@@ -435,6 +435,11 @@ export const nl = {
       },
     ],
   },
+  footer: {
+    help: "Hulp",
+    about: "Over",
+    legal: "Juridisch",
+  },
 };
 
 export type Messages = typeof nl;

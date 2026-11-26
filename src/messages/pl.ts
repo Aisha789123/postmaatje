@@ -433,4 +433,9 @@ export const pl: Messages = {
       },
     ],
   },
+  footer: {
+    help: "Pomoc",
+    about: "O nas",
+    legal: "Informacje prawne",
+  },
 };

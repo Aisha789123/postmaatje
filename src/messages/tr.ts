@@ -436,4 +436,9 @@ export const tr: Messages = {
       },
     ],
   },
+  footer: {
+    help: "Yardım",
+    about: "Hakkında",
+    legal: "Yasal",
+  },
 };

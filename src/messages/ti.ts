@@ -424,4 +424,9 @@ export const ti: Messages = {
       },
     ],
   },
+  footer: {
+    help: "ሓገዝ",
+    about: "ብዛዕባና",
+    legal: "ሕጋዊ",
+  },
 };

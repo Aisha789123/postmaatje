@@ -435,4 +435,9 @@ export const en: Messages = {
       },
     ],
   },
+  footer: {
+    help: "Help",
+    about: "About",
+    legal: "Legal",
+  },
 };

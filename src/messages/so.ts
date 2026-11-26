@@ -437,4 +437,9 @@ export const so: Messages = {
       },
     ],
   },
+  footer: {
+    help: "Caawimaad",
+    about: "Ku saabsan",
+    legal: "Sharci",
+  },
 };

@@ -434,4 +434,9 @@ export const uk: Messages = {
       },
     ],
   },
+  footer: {
+    help: "Допомога",
+    about: "Про нас",
+    legal: "Правова інформація",
+  },
 };

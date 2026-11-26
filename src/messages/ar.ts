@@ -429,4 +429,9 @@ export const ar: Messages = {
       },
     ],
   },
+  footer: {
+    help: "مساعدة",
+    about: "حولنا",
+    legal: "قانوني",
+  },
 };
