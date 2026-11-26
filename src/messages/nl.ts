@@ -297,6 +297,11 @@ export const nl = {
       "PostMaatje geeft uitleg, geen juridisch advies. Twijfel je, of gaat het om veel geld? Vraag dan hulp, bijvoorbeeld bij Het Juridisch Loket of het Informatiepunt Digitale Overheid in de bibliotheek.",
     ],
   },
+  languageOffer: {
+    question: "Wil je deze website in het Nederlands?",
+    yes: "Ja",
+    no: "Nee",
+  },
 };
 
 export type Messages = typeof nl;

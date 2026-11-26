@@ -299,4 +299,9 @@ export const so: Messages = {
       "PostMaatje wuxuu bixiyaa sharaxaad, ma aha talo sharci. Ma shakisan tahay, mise lacag badan ayaa ku lug leh? Markaas caawimaad weydiiso, tusaale Het Juridisch Loket ama Informatiepunt Digitale Overheid ee maktabadda.",
     ],
   },
+  languageOffer: {
+    question: "Ma rabtaa boggan oo Af-Soomaali ah?",
+    yes: "Haa",
+    no: "Maya",
+  },
 };

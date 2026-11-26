@@ -7,6 +7,7 @@ export default defineConfig({
   use: {
     ...devices["Pixel 5"],
     baseURL: "http://localhost:3000",
+    locale: "nl-NL",
   },
   webServer: {
     command: "npm run dev",

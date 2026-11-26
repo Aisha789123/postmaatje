@@ -5,11 +5,12 @@ import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { I18nProvider } from "@/components/i18n";
 import { InstallPrompt } from "@/components/install-prompt";
+import { LanguageOffer } from "@/components/language-offer";
 import { ServiceWorker } from "@/components/service-worker";
 import { providerName } from "@/lib/ai";
-import { getLanguageCode } from "@/lib/i18n";
-import { getLanguage } from "@/lib/languages";
-import { messages } from "@/messages";
+import { getLanguageCode, hasChosenLanguage } from "@/lib/i18n";
+import { getLanguage, languages } from "@/lib/languages";
+import { messages, type Messages } from "@/messages";
 import "./globals.css";
 
 const atkinson = Atkinson_Hyperlegible_Next({
@@ -47,6 +48,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         </a>
         <I18nProvider language={language} t={t}>
           <Header email={user?.email ?? null} />
+          {!(await hasChosenLanguage()) && <LanguageOffer offers={languageOffers()} />}
           {providerName() === "mock" && (
             <p className="bg-attention-soft px-4 py-2 text-center text-base text-attention">
               {t.common.example}
@@ -62,4 +64,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       </body>
     </html>
   );
+}
+
+function languageOffers() {
+  return Object.fromEntries(
+    languages.map((language) => [language.code, messages[language.code].languageOffer]),
+  ) as Record<(typeof languages)[number]["code"], Messages["languageOffer"]>;
 }

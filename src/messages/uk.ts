@@ -296,4 +296,9 @@ export const uk: Messages = {
       "PostMaatje дає пояснення, а не юридичну консультацію. Маєте сумніви або йдеться про великі гроші? Зверніться по допомогу, наприклад до Het Juridisch Loket або Informatiepunt Digitale Overheid у бібліотеці.",
     ],
   },
+  languageOffer: {
+    question: "Бажаєте переглядати цей сайт українською?",
+    yes: "Так",
+    no: "Ні",
+  },
 };

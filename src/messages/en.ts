@@ -297,4 +297,9 @@ export const en: Messages = {
       "PostMaatje gives explanations, not legal advice. Are you unsure, or is it about a lot of money? Then ask for help, for example at Het Juridisch Loket or the Informatiepunt Digitale Overheid in the library.",
     ],
   },
+  languageOffer: {
+    question: "Would you like this website in English?",
+    yes: "Yes",
+    no: "No",
+  },
 };

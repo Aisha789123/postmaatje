@@ -293,4 +293,9 @@ export const ar: Messages = {
       "يقدم PostMaatje شرحًا، وليس استشارة قانونية. إذا كنت غير متأكد أو كان الأمر يتعلق بمبلغ كبير، اطلب المساعدة، مثلًا من Het Juridisch Loket أو Informatiepunt Digitale Overheid في المكتبة.",
     ],
   },
+  languageOffer: {
+    question: "هل تريد هذا الموقع باللغة العربية؟",
+    yes: "نعم",
+    no: "لا",
+  },
 };

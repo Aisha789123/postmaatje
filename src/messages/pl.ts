@@ -295,4 +295,9 @@ export const pl: Messages = {
       "PostMaatje daje wyjaśnienia, a nie porady prawne. Masz wątpliwości albo chodzi o dużo pieniędzy? Poproś o pomoc, na przykład w Het Juridisch Loket lub w Informatiepunt Digitale Overheid w bibliotece.",
     ],
   },
+  languageOffer: {
+    question: "Czy chcesz zobaczyć tę stronę po polsku?",
+    yes: "Tak",
+    no: "Nie",
+  },
 };

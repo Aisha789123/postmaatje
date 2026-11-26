@@ -288,4 +288,9 @@ export const ti: Messages = {
       "PostMaatje መብርሂ ይህብ፡ ሕጋዊ ምኽሪ ኣይህብን። እንተ ተጠራጢርካ ወይ ብዙሕ ገንዘብ እንተ ኾይኑ፡ ሓገዝ ሕተት፡ ንኣብነት ኣብ Het Juridisch Loket ወይ ኣብ ቤት መጻሕፍቲ ዘሎ Informatiepunt Digitale Overheid።",
     ],
   },
+  languageOffer: {
+    question: "ነዚ መርበብ ሓበሬታ ብትግርኛ ክትርእዮ ትደሊ ዲኻ?",
+    yes: "እወ",
+    no: "ኣይፋል",
+  },
 };

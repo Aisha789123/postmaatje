@@ -298,4 +298,9 @@ export const tr: Messages = {
       "PostMaatje açıklama verir, hukuki tavsiye vermez. Emin değilseniz veya büyük bir para söz konusuysa yardım isteyin, örneğin Het Juridisch Loket'ten veya kütüphanedeki Informatiepunt Digitale Overheid'dan.",
     ],
   },
+  languageOffer: {
+    question: "Bu web sitesini Türkçe görmek ister misiniz?",
+    yes: "Evet",
+    no: "Hayır",
+  },
 };

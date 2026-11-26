@@ -17,3 +17,7 @@ export async function requestLanguage(request: Request): Promise<LanguageCode> {
   const value = new URL(request.url).searchParams.get("language");
   return isLanguageCode(value) ? value : getLanguageCode();
 }
+
+export async function hasChosenLanguage(): Promise<boolean> {
+  return (await cookies()).has(languageCookie);
+}
