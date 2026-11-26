@@ -171,12 +171,14 @@ export const nl = {
     title: "Mijn brieven",
     soonTitle: "Binnenkort",
     noDeadlines: "Er komen geen datums aan.",
-    empty: "Je hebt nog geen brieven bewaard.",
+    empty:
+      "Laat je een brief uitleggen terwijl je bent ingelogd? Dan komt hij hier te staan. Je ziet dan ook welke datums eraan komen en wat je nog moet doen.",
     open: "Nog te doen",
     done: "Afgehandeld",
     added: "Toegevoegd op {date}",
     login: "Log in om je brieven te zien.",
     local: "Bekijk de uitleg die op dit apparaat staat",
+    emptyTitle: "Nog geen brieven",
   },
   auth: {
     loginTitle: "Inloggen",

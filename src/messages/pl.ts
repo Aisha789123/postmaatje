@@ -172,12 +172,14 @@ export const pl: Messages = {
     title: "Moje listy",
     soonTitle: "Wkrótce",
     noDeadlines: "Nie ma zbliżających się terminów.",
-    empty: "Nie masz jeszcze zapisanych listów.",
+    empty:
+      "Gdy będąc zalogowanym poprosisz o wyjaśnienie listu, pojawi się on tutaj. Zobaczysz też zbliżające się terminy i to, co jeszcze musisz zrobić.",
     open: "Do zrobienia",
     done: "Załatwione",
     added: "Dodano {date}",
     login: "Zaloguj się, aby zobaczyć swoje listy.",
     local: "Zobacz wyjaśnienie zapisane na tym urządzeniu",
+    emptyTitle: "Nie masz jeszcze listów",
   },
   auth: {
     loginTitle: "Zaloguj się",

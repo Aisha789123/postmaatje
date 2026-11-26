@@ -174,12 +174,14 @@ export const so: Messages = {
     title: "Warqadahayga",
     soonTitle: "Dhowaan",
     noDeadlines: "Ma jiraan taariikho soo socda.",
-    empty: "Weli ma aadan kaydin warqado.",
+    empty:
+      "Marka aad warqad sharaxdo adigoo galay, halkan ayay ka muuqan doontaa. Waxaad sidoo kale arki doontaa taariikhaha soo socda iyo waxa aad weli samaynayso.",
     open: "Weli la samaynayo",
     done: "La dhammeeyay",
     added: "La daray {date}",
     login: "Gal si aad u aragto warqadahaaga.",
     local: "Eeg sharaxaadda ku jirta qalabkan",
+    emptyTitle: "Weli warqado ma jiraan",
   },
   auth: {
     loginTitle: "Gal",

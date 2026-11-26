@@ -173,12 +173,14 @@ export const tr: Messages = {
     title: "Mektuplarım",
     soonTitle: "Yakında",
     noDeadlines: "Yaklaşan bir tarih yok.",
-    empty: "Henüz kaydedilmiş mektubunuz yok.",
+    empty:
+      "Giriş yapmışken bir mektubu açıklatırsanız burada görünür. Yaklaşan tarihleri ve hâlâ yapmanız gerekenleri de görürsünüz.",
     open: "Yapılacaklar",
     done: "Tamamlananlar",
     added: "{date} tarihinde eklendi",
     login: "Mektuplarınızı görmek için giriş yapın.",
     local: "Bu cihazdaki açıklamayı göster",
+    emptyTitle: "Henüz mektup yok",
   },
   auth: {
     loginTitle: "Giriş yap",

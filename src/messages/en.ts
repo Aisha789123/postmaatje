@@ -174,12 +174,14 @@ export const en: Messages = {
     title: "My letters",
     soonTitle: "Coming up",
     noDeadlines: "There are no dates coming up.",
-    empty: "You have not saved any letters yet.",
+    empty:
+      "When you have a letter explained while you are logged in, it appears here. You will also see which dates are coming up and what you still need to do.",
     open: "To do",
     done: "Done",
     added: "Added on {date}",
     login: "Log in to see your letters.",
     local: "View the explanation on this device",
+    emptyTitle: "No letters yet",
   },
   auth: {
     loginTitle: "Log in",
