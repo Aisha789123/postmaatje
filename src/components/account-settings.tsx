@@ -60,7 +60,7 @@ function Toggle({
   hint?: string;
 }) {
   return (
-    <label className="flex cursor-pointer items-start gap-4">
+    <label className="flex items-start gap-4">
       <input
         type="checkbox"
         checked={checked}

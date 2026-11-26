@@ -146,7 +146,7 @@ function Steps({ explanation, doneSteps, onToggleStep }: Props) {
           <ul className="space-y-3">
             {explanation.steps.map((step, index) => (
               <li key={step}>
-                <label className="flex cursor-pointer items-start gap-4 rounded-xl border-2 border-line p-4 has-[:checked]:border-calm has-[:checked]:bg-calm-soft">
+                <label className="flex items-start gap-4 rounded-xl border-2 border-line p-4 has-[:checked]:border-calm has-[:checked]:bg-calm-soft">
                   <input
                     type="checkbox"
                     checked={doneSteps.includes(index)}

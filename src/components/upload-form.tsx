@@ -135,9 +135,7 @@ export function UploadForm({ loggedIn }: { loggedIn: boolean }) {
       )}
 
       <details className="panel" open={text.length > 0 || undefined}>
-        <summary className="cursor-pointer text-lg font-bold text-primary">
-          {t.upload.pasteText}
-        </summary>
+        <summary className="text-lg font-bold text-primary">{t.upload.pasteText}</summary>
         <label htmlFor="letter-text" className="label mt-4">
           {t.upload.textLabel}
         </label>
@@ -207,7 +205,7 @@ function FileButton({
   onFiles: (files: FileList | null) => void;
 }) {
   return (
-    <label className="button-quiet min-h-20 cursor-pointer text-lg has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-focus">
+    <label className="button-quiet min-h-20 text-lg has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-focus">
       <Icon name={icon} size={28} />
       {label}
       <input

@@ -84,9 +84,7 @@ export function BarChart({ title, rows }: { title: string; rows: Row[] }) {
         />
       </svg>
       <details>
-        <summary className="cursor-pointer text-base font-bold text-primary">
-          {adminText.stats.showTable}
-        </summary>
+        <summary className="text-base font-bold text-primary">{adminText.stats.showTable}</summary>
         <table className="mt-2 w-full text-base">
           <tbody>
             {rows.map((row) => (
