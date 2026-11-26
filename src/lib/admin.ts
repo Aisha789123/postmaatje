@@ -92,8 +92,18 @@ export async function listUsers(query: UserQuery) {
   return { users, total, pages: Math.max(1, Math.ceil(total / usersPerPage)) };
 }
 
-export function listMessages() {
-  return db.contactMessage.findMany({ orderBy: [{ handledAt: "asc" }, { createdAt: "desc" }] });
+export const messageFilters = ["open", "handled", "all"] as const;
+export type MessageFilter = (typeof messageFilters)[number];
+
+export function parseMessageFilter(value: unknown): MessageFilter {
+  return (messageFilters as readonly unknown[]).includes(value) ? (value as MessageFilter) : "open";
+}
+
+export function listMessages(filter: MessageFilter) {
+  return db.contactMessage.findMany({
+    where: filter === "all" ? {} : { handledAt: filter === "open" ? null : { not: null } },
+    orderBy: [{ handledAt: "asc" }, { createdAt: "desc" }],
+  });
 }
 
 export function listLog() {

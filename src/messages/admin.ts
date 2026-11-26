@@ -72,6 +72,10 @@ export const adminText = {
     markHandled: "Markeer als afgehandeld",
     reopen: "Zet terug op open",
     open: "Open",
+    reply: "Beantwoorden",
+    replySubject: "Je bericht aan PostMaatje",
+    filter: "Toon berichten",
+    filters: { open: "Open", handled: "Afgehandeld", all: "Alles" },
   },
   log: {
     empty: "Nog geen acties.",
