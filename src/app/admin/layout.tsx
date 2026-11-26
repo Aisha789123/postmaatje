@@ -19,7 +19,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     <div lang="nl" dir="ltr" className="space-y-6">
       <h1 className="text-3xl font-bold">{adminText.title}</h1>
       <AdminNav />
-      <p className="notice text-base">{adminText.privacy}</p>
+      <p className="notice measure text-base">{adminText.privacy}</p>
       {children}
     </div>
   );

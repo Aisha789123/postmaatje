@@ -17,7 +17,7 @@ export default async function LoginPage({
 
   if (sent) {
     return (
-      <div className="panel space-y-3">
+      <div className="narrow panel max-w-xl space-y-3">
         <h1 className="text-3xl font-bold">{t.auth.loginTitle}</h1>
         <p role="status" className="text-lg">
           {t.auth.linkSent}
@@ -27,7 +27,7 @@ export default async function LoginPage({
   }
 
   return (
-    <div className="space-y-8">
+    <div className="narrow max-w-xl space-y-8">
       <div>
         <h1 className="mb-3 text-3xl font-bold">{t.auth.loginTitle}</h1>
         <p className="text-lg">{t.auth.why}</p>

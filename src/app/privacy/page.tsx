@@ -12,7 +12,7 @@ export default async function PrivacyPage() {
   const t = await getMessages();
 
   return (
-    <div className="space-y-6">
+    <div className="narrow space-y-6">
       <h1 className="text-3xl font-bold">{t.privacy.title}</h1>
       <p className="text-xl">{t.privacy.lead}</p>
       <Sections sections={t.privacy.sections} values={{ days: fileRetentionDays() }} />

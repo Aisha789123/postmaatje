@@ -64,7 +64,7 @@ export function SavedLetter({ letter: initial }: { letter: LetterView }) {
         onToggleStep={toggleStep}
         onLanguage={changeLanguage}
       />
-      <section className="panel space-y-4">
+      <section className="panel space-y-4 lg:w-[calc((100%-1.5rem)*2/3)]">
         <label className="block">
           <span className="label text-xl">{t.result.status}</span>
           <select

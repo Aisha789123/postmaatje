@@ -11,7 +11,7 @@ export default async function RegisterPage() {
   const t = await getMessages();
 
   return (
-    <div className="space-y-8">
+    <div className="narrow max-w-xl space-y-8">
       <div>
         <h1 className="mb-3 text-3xl font-bold">{t.auth.registerTitle}</h1>
         <p className="text-lg">{t.auth.why}</p>

@@ -32,7 +32,7 @@ export default async function LettersPage() {
 
   if (letters.length === 0) {
     return (
-      <div className="space-y-6">
+      <div className="narrow space-y-6">
         <h1 className="text-3xl font-bold">{t.letters.title}</h1>
         <section className="panel flex flex-col items-center gap-4 py-10 text-center">
           <div className="w-40">
@@ -57,39 +57,43 @@ export default async function LettersPage() {
         </Link>
       </div>
 
-      <section aria-labelledby="soon-title">
-        <h2 id="soon-title" className="mb-3 text-2xl font-bold">
-          {t.letters.soonTitle}
-        </h2>
-        {deadlines.length === 0 ? (
-          <p className="text-lg">{t.letters.noDeadlines}</p>
-        ) : (
-          <ul className="space-y-3">
-            {deadlines.map((deadline) => {
-              const date = deadline.date.toISOString();
-              return (
-                <li key={deadline.id}>
-                  <CardLink href={`/letters/${deadline.letter.id}`}>
-                    <span className="flex gap-4">
-                      <span className="w-28 shrink-0 font-bold text-primary">
-                        {formatDaysUntil(date, language)}
+      <div className="grid gap-10 lg:grid-cols-[1fr_2fr]">
+        <section aria-labelledby="soon-title">
+          <h2 id="soon-title" className="mb-3 text-2xl font-bold">
+            {t.letters.soonTitle}
+          </h2>
+          {deadlines.length === 0 ? (
+            <p className="text-lg">{t.letters.noDeadlines}</p>
+          ) : (
+            <ul className="space-y-3">
+              {deadlines.map((deadline) => {
+                const date = deadline.date.toISOString();
+                return (
+                  <li key={deadline.id}>
+                    <CardLink href={`/letters/${deadline.letter.id}`}>
+                      <span className="flex flex-col gap-1 sm:flex-row sm:gap-4">
+                        <span className="shrink-0 font-bold text-primary sm:w-28">
+                          {formatDaysUntil(date, language)}
+                        </span>
+                        <span className="min-w-0 break-words">
+                          <span className="block text-lg font-bold">{deadline.label}</span>
+                          <span className="block">{formatDate(date, language)}</span>
+                          <span className="block text-muted">{deadline.letter.subject}</span>
+                        </span>
                       </span>
-                      <span>
-                        <span className="block text-lg font-bold">{deadline.label}</span>
-                        <span className="block">{formatDate(date, language)}</span>
-                        <span className="block text-muted">{deadline.letter.subject}</span>
-                      </span>
-                    </span>
-                  </CardLink>
-                </li>
-              );
-            })}
-          </ul>
-        )}
-      </section>
+                    </CardLink>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </section>
 
-      <LetterList title={t.letters.open} letters={open} language={language} t={t} />
-      <LetterList title={t.letters.done} letters={done} language={language} t={t} />
+        <div className="space-y-10">
+          <LetterList title={t.letters.open} letters={open} language={language} t={t} />
+          <LetterList title={t.letters.done} letters={done} language={language} t={t} />
+        </div>
+      </div>
     </div>
   );
 }
@@ -111,7 +115,7 @@ function LetterList({
   return (
     <section aria-label={title}>
       <h2 className="mb-3 text-2xl font-bold">{title}</h2>
-      <ul className="space-y-3">
+      <ul className="grid gap-3 xl:grid-cols-2">
         {letters.map((letter) => (
           <li key={letter.id}>
             <CardLink href={`/letters/${letter.id}`}>
@@ -140,9 +144,9 @@ function CardLink({ href, children }: { href: string; children: React.ReactNode 
   return (
     <Link
       href={href}
-      className="panel flex items-center gap-4 no-underline transition-colors hover:border-primary hover:bg-primary-soft/40"
+      className="panel flex h-full items-center gap-4 no-underline transition-colors hover:border-primary hover:bg-primary-soft/40"
     >
-      <span className="min-w-0 flex-1">{children}</span>
+      <span className="min-w-0 flex-1 break-words">{children}</span>
       <span className="text-primary">
         <Icon name="arrow" size={28} />
       </span>

@@ -14,28 +14,30 @@ export default async function AdminOverviewPage() {
         <Total label={text.accounts} value={data.accounts} />
         <Total label={text.letters} value={data.letters} />
       </div>
-      <Bars
-        title={text.perDay}
-        rows={data.perDay.map((row) => ({ label: shortDate(row.period), count: row.count }))}
-      />
-      <Bars
-        title={text.perWeek}
-        rows={data.perWeek.map((row) => ({ label: shortDate(row.period), count: row.count }))}
-      />
-      <Bars
-        title={text.languages}
-        rows={data.languages.map((row) => ({
-          label: isLanguageCode(row.key) ? getLanguage(row.key).name : row.key,
-          count: row.count,
-        }))}
-      />
-      <Bars
-        title={text.categories}
-        rows={data.categories.map((row) => ({
-          label: adminText.categories[row.key as Category] ?? row.key,
-          count: row.count,
-        }))}
-      />
+      <div className="grid gap-4 lg:grid-cols-2">
+        <Bars
+          title={text.perDay}
+          rows={data.perDay.map((row) => ({ label: shortDate(row.period), count: row.count }))}
+        />
+        <Bars
+          title={text.perWeek}
+          rows={data.perWeek.map((row) => ({ label: shortDate(row.period), count: row.count }))}
+        />
+        <Bars
+          title={text.languages}
+          rows={data.languages.map((row) => ({
+            label: isLanguageCode(row.key) ? getLanguage(row.key).name : row.key,
+            count: row.count,
+          }))}
+        />
+        <Bars
+          title={text.categories}
+          rows={data.categories.map((row) => ({
+            label: adminText.categories[row.key as Category] ?? row.key,
+            count: row.count,
+          }))}
+        />
+      </div>
     </div>
   );
 }

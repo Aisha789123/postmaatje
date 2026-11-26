@@ -168,7 +168,6 @@ export function UploadForm({ loggedIn }: { loggedIn: boolean }) {
         </select>
       </div>
 
-
       {error && (
         <p role="alert" className="alert">
           {error}

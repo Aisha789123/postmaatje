@@ -9,7 +9,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function AccessibilityPage() {
   const t = await getMessages();
   return (
-    <div className="space-y-6">
+    <div className="narrow space-y-6">
       <h1 className="text-3xl font-bold">{t.accessibility.title}</h1>
       <p className="text-xl">{t.accessibility.lead}</p>
       <Sections sections={t.accessibility.sections} />

@@ -73,13 +73,13 @@ export function LocalResult() {
         }
         onLanguage={changeLanguage}
       />
-      <section className="notice space-y-3">
+      <section className="notice space-y-3 lg:w-[calc((100%-1.5rem)*2/3)]">
         <p className="text-lg">{t.result.keep}</p>
         <Link href="/register" className="button-quiet">
           {t.result.keepButton}
         </Link>
       </section>
-      <Link href="/upload" className="button w-full">
+      <Link href="/upload" className="button w-full sm:w-auto">
         {t.result.another}
       </Link>
     </div>

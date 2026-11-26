@@ -12,13 +12,13 @@ export default async function UploadPage() {
   const loggedIn = Boolean(await currentUserId());
 
   return (
-    <>
+    <div className="narrow">
       <div className="mb-8 space-y-3">
         <h1 className="text-3xl font-bold">{t.upload.title}</h1>
         <p className="text-lg">{t.upload.lead}</p>
         {!loggedIn && <p className="text-muted">{t.upload.notSaved}</p>}
       </div>
       <UploadForm loggedIn={loggedIn} />
-    </>
+    </div>
   );
 }

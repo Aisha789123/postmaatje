@@ -39,18 +39,36 @@ export function Explanation(props: Props) {
   }
 
   return (
-    <div className="space-y-6" lang={language} dir={getLanguage(language).dir}>
-      <Summary {...props} />
-      <Steps {...props} />
-      <Facts explanation={explanation} language={language} />
-      <section className="panel" aria-labelledby="ignored-title">
+    // On wide screens dates and amounts stay in view next to the explanation; on phones they
+    // follow right after the steps.
+    <div
+      className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:items-start [&>*]:min-w-0"
+      lang={language}
+      dir={getLanguage(language).dir}
+    >
+      <div className="lg:col-start-1">
+        <Summary {...props} />
+      </div>
+      <div className="lg:col-start-1">
+        <Steps {...props} />
+      </div>
+      <div className="lg:sticky lg:top-6 lg:col-start-2 lg:row-span-5 lg:row-start-1">
+        <Facts explanation={explanation} language={language} />
+      </div>
+      <section className="panel lg:col-start-1" aria-labelledby="ignored-title">
         <h2 id="ignored-title" className="mb-2 text-2xl font-bold">
           {t.result.ifIgnoredTitle}
         </h2>
         <p className="text-lg">{explanation.ifIgnored}</p>
       </section>
-      <Help explanation={explanation} />
-      {explanation.draft && <DraftLetter key={explanation.draft} draft={explanation.draft} />}
+      <div className="lg:col-start-1">
+        <Help explanation={explanation} />
+      </div>
+      {explanation.draft && (
+        <div className="lg:col-start-1">
+          <DraftLetter key={explanation.draft} draft={explanation.draft} />
+        </div>
+      )}
     </div>
   );
 }

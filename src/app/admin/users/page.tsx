@@ -8,7 +8,7 @@ export default async function AdminUsersPage() {
   const text = adminText.users;
 
   return (
-    <ul className="space-y-3">
+    <ul className="grid gap-3 lg:grid-cols-2">
       {users.map((user) => (
         <li key={user.id} className="panel space-y-3">
           <div className="flex flex-wrap items-center gap-2">

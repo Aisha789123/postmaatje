@@ -8,7 +8,7 @@ export default async function AdminMessagesPage() {
   if (messages.length === 0) return <p className="panel">{text.empty}</p>;
 
   return (
-    <ul className="space-y-3">
+    <ul className="grid gap-3 lg:grid-cols-2">
       {messages.map((message) => (
         <li key={message.id} className={`panel space-y-3 ${message.handledAt ? "opacity-75" : ""}`}>
           <div className="flex flex-wrap items-center gap-2">
