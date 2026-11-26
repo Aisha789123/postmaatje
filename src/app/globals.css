@@ -40,25 +40,33 @@ body {
 }
 
 @layer components {
-  /* One width for header, content and footer. */
-  .page-width {
-    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  /* Three widths, used everywhere: wide for header, footer and grids, content for lists,
+     narrow for forms and running text. Each one brings its own side padding. */
+  .wide,
+  .content,
+  .narrow {
+    @apply mx-auto w-full px-4 sm:px-6 lg:px-8;
   }
 
-  /* Forms, explanations and running text: a column that stays easy to read. */
+  .wide {
+    max-width: 80rem;
+  }
+
+  .content {
+    max-width: 60rem;
+  }
+
   .narrow {
-    @apply mx-auto w-full max-w-3xl;
+    max-width: 45rem;
   }
 
   .measure {
     max-width: 70ch;
   }
 
-  /* A background over the full width of the screen, while the content inside stays aligned
-     with the page. */
-  .band {
-    margin-inline: calc(50% - 50vw);
-    padding-inline: calc(50vw - 50%);
+  /* The fixed space above and below every section: 48px on phones, 80px on wider screens. */
+  .section {
+    @apply py-12 lg:py-20;
   }
 
   .button {

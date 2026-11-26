@@ -9,7 +9,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function FaqPage() {
   const t = await getMessages();
   return (
-    <div className="narrow space-y-6">
+    <div className="narrow section space-y-6">
       <h1 className="text-3xl font-bold">{t.faq.title}</h1>
       <FaqList items={t.faq.items} />
     </div>

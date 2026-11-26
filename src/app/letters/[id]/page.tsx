@@ -22,5 +22,9 @@ export default async function LetterPage({ params }: { params: Promise<{ id: str
   });
   const language = hasPreferred || !isLanguageCode(letter.language) ? preferred : letter.language;
 
-  return <SavedLetter letter={await letterView(letter, language)} />;
+  return (
+    <div className="wide section">
+      <SavedLetter letter={await letterView(letter, language)} />
+    </div>
+  );
 }

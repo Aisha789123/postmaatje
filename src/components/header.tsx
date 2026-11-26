@@ -25,7 +25,7 @@ export function Header({ email, admin }: { email: string | null; admin: boolean 
 
   return (
     <header className="border-b border-line bg-white">
-      <div className="page-width flex min-h-18 items-center gap-3 py-3 md:gap-6 lg:gap-10">
+      <div className="wide flex min-h-18 items-center gap-3 py-3 md:gap-6 lg:gap-10">
         <Link href="/" className="shrink-0 rounded-lg">
           <Logo />
         </Link>
@@ -83,7 +83,7 @@ export function Header({ email, admin }: { email: string | null; admin: boolean 
 
       {open && (
         <nav id="mobile-menu" aria-label={t.nav.main} className="border-t border-line md:hidden">
-          <ul className="page-width py-2">
+          <ul className="wide py-2">
             {links.map((link) => (
               <li key={link.href}>
                 <Link

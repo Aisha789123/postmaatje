@@ -53,10 +53,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           {!(await hasChosenLanguage()) && <LanguageOffer offers={languageOffers()} />}
           {providerName() === "mock" && (
             <p className="bg-attention-soft py-2 text-center text-base text-attention">
-              <span className="page-width block">{t.common.example}</span>
+              <span className="wide block">{t.common.example}</span>
             </p>
           )}
-          <main id="content" className="page-width flex-1 py-10 sm:py-14">
+          <main id="content" className="flex-1">
             {children}
           </main>
           <Footer t={t} />

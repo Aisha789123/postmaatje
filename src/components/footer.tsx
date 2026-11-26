@@ -21,7 +21,7 @@ export function Footer({ t }: { t: Messages }) {
 
   return (
     <footer className="border-t border-line bg-white">
-      <div className="page-width grid gap-10 py-12 md:grid-cols-[2fr_1fr_1fr]">
+      <div className="wide grid gap-10 py-12 md:grid-cols-[2fr_1fr_1fr]">
         <div className="space-y-3">
           <Logo />
           <p className="measure text-muted">{t.meta.description}</p>

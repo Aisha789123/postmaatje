@@ -10,7 +10,7 @@ export default async function AboutPage() {
   const t = await getMessages();
 
   return (
-    <div className="narrow space-y-5">
+    <div className="narrow section space-y-5">
       <h1 className="text-3xl font-bold">{t.about.title}</h1>
       {t.about.paragraphs.map((paragraph) => (
         <p key={paragraph} className="text-lg">

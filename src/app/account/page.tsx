@@ -22,7 +22,7 @@ export default async function AccountPage() {
   const t = await getMessages();
 
   return (
-    <div className="narrow space-y-6">
+    <div className="narrow section space-y-6">
       <div>
         <h1 className="mb-2 text-3xl font-bold">{t.account.title}</h1>
         <p className="text-lg">{fill(t.account.loggedIn, { email: user.email })}</p>

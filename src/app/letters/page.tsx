@@ -32,7 +32,7 @@ export default async function LettersPage() {
 
   if (letters.length === 0) {
     return (
-      <div className="narrow space-y-6">
+      <div className="content section space-y-6">
         <h1 className="text-3xl font-bold">{t.letters.title}</h1>
         <section className="panel flex flex-col items-center gap-4 py-10 text-center">
           <div className="w-40">
@@ -49,7 +49,7 @@ export default async function LettersPage() {
   }
 
   return (
-    <div className="space-y-10">
+    <div className="content section space-y-10">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h1 className="text-3xl font-bold">{t.letters.title}</h1>
         <Link href="/upload" className="button">

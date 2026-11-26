@@ -12,7 +12,7 @@ export default async function UploadPage() {
   const loggedIn = Boolean(await currentUserId());
 
   return (
-    <div className="narrow">
+    <div className="narrow section">
       <div className="mb-8 space-y-3">
         <h1 className="text-3xl font-bold">{t.upload.title}</h1>
         <p className="text-lg">{t.upload.lead}</p>

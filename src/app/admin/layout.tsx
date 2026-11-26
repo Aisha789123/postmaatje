@@ -16,7 +16,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   if (!(await requireAdmin())) notFound();
 
   return (
-    <div lang="nl" dir="ltr" className="space-y-6">
+    <div lang="nl" dir="ltr" className="wide section space-y-6">
       <h1 className="text-3xl font-bold">{adminText.title}</h1>
       <AdminNav />
       <p className="notice measure text-base">{adminText.privacy}</p>

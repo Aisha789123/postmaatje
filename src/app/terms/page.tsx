@@ -9,7 +9,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function TermsPage() {
   const t = await getMessages();
   return (
-    <div className="narrow space-y-6">
+    <div className="narrow section space-y-6">
       <h1 className="text-3xl font-bold">{t.terms.title}</h1>
       <Sections sections={t.terms.sections} />
     </div>

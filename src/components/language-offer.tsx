@@ -28,7 +28,7 @@ export function LanguageOffer({ offers }: { offers: Offers }) {
 
   return (
     <div lang={code} dir={dir} className="border-b border-line bg-primary-soft">
-      <div className="page-width flex flex-wrap items-center gap-3 py-3">
+      <div className="wide flex flex-wrap items-center gap-3 py-3">
         <p className="flex-1 font-bold">{offer.question}</p>
         <button
           type="button"
