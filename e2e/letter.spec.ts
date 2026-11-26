@@ -23,7 +23,9 @@ test("explains a pasted letter without an account", async ({ page }) => {
   await expect(page).toHaveURL(/\/result/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("inkomstenbelasting");
   await expect(page.getByText("Doe dit snel.")).toBeVisible();
-  await expect(page.getByText("Dit is uitleg, geen juridisch advies.")).toBeVisible();
+  await expect(
+    page.getByRole("main").getByText("Dit is uitleg, geen juridisch advies."),
+  ).toBeVisible();
 
   await page.getByRole("checkbox").first().check();
   await expect(page.getByText("1 van 4 gedaan")).toBeVisible();

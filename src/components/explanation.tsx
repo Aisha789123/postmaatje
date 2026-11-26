@@ -81,6 +81,10 @@ function Summary({ explanation, language, translating, onLanguage }: Props) {
         <h2 className="mb-1 text-xl font-bold">{t.result.summaryTitle}</h2>
         <p className="text-lg">{explanation.summary}</p>
       </div>
+      <p className="flex items-center gap-2 text-base text-muted">
+        <Icon name="info" size={20} />
+        {t.common.disclaimer}
+      </p>
       <div className="flex flex-wrap items-end gap-4 border-t border-line pt-4">
         <ReadAloud key={language} parts={readParts} language={language} />
         <label className="flex flex-col">
