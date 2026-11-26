@@ -41,7 +41,7 @@ export default async function HomePage() {
               <li key={step.title} className="flex flex-col gap-4 rounded-2xl bg-paper p-6 lg:p-8">
                 <span
                   aria-hidden="true"
-                  className="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary text-xl leading-none font-bold text-white"
+                  className="flex size-[48px] shrink-0 items-center justify-center rounded-full bg-primary text-xl leading-none font-bold text-white"
                 >
                   {index + 1}
                 </span>
