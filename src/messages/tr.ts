@@ -214,6 +214,8 @@ export const tr: Messages = {
     mailSubject: "PostMaatje'ye giriş",
     mailText: "PostMaatje'ye giriş yapmak için bu bağlantıya tıklayın:",
     mailIgnore: "Bunu siz istemediyseniz bu e-postayı yok sayabilirsiniz.",
+    remember: "Bu cihazda oturumum açık kalsın",
+    rememberHint: "Yalnızca kendi telefonunuzda veya bilgisayarınızda.",
   },
   account: {
     title: "Hesabım",
@@ -441,5 +443,11 @@ export const tr: Messages = {
     help: "Yardım",
     about: "Hakkında",
     legal: "Yasal",
+  },
+  session: {
+    warning: "Birazdan oturumunuz kapanacak",
+    warningText:
+      "Bir süredir işlem yapmadınız. 2 dakika sonra oturumunuz otomatik olarak kapanacak.",
+    stay: "Oturumu açık tut",
   },
 };

@@ -215,6 +215,8 @@ export const so: Messages = {
     mailSubject: "Gal PostMaatje",
     mailText: "Riix link-gan si aad u gasho PostMaatje:",
     mailIgnore: "Haddii aadan tan codsan, iska indho tir iimaylkan.",
+    remember: "Igu hay qalabkan",
+    rememberHint: "Kaliya taleefankaaga ama kumbiyuutarkaaga.",
   },
   account: {
     title: "Akoonkayga",
@@ -442,5 +444,10 @@ export const so: Messages = {
     help: "Caawimaad",
     about: "Ku saabsan",
     legal: "Sharci",
+  },
+  session: {
+    warning: "Dhowaan waa lagaa saarayaa",
+    warningText: "Muddo ayaadan waxba qaban. 2 daqiiqo kadib si toos ah ayaa lagaa saarayaa.",
+    stay: "Igu hay",
   },
 };

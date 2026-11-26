@@ -19,13 +19,13 @@ model User {
   role           Role      @default(USER)
   blockedAt      DateTime?
   lastActiveAt   DateTime?
-  sessionsFrom   DateTime?
   createdAt      DateTime  @default(now())
 
   accounts      Account[]
   sessions      Session[]
   letters       Letter[]
   subscriptions PushSubscription[]
+  loginSessions LoginSession[]
 }
 
 // Account, Session and VerificationToken are required by the Auth.js Prisma adapter.
@@ -171,4 +171,18 @@ model AdminLog {
   // For a deleted user: a masked address such as a•••@gmail.com, so the log stays readable.
   targetLabel String?
   createdAt   DateTime @default(now())
+}
+
+// One row per login. Ends after 30 minutes without activity, or after 30 days when someone
+// chose to stay logged in on their own device. See src/lib/sessions.ts.
+model LoginSession {
+  id         String   @id @default(cuid())
+  userId     String
+  remember   Boolean  @default(false)
+  lastSeenAt DateTime @default(now())
+  createdAt  DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
 }

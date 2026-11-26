@@ -21,6 +21,7 @@ export async function login(_state: FormState, form: FormData): Promise<FormStat
     await signIn("credentials", {
       email: form.get("email"),
       password: form.get("password"),
+      remember: form.get("remember") ?? "",
       redirectTo: nextPath(form),
     });
   } catch (error) {

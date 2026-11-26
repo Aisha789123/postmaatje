@@ -32,6 +32,22 @@ export function PasswordForm({ mode, next }: { mode: "login" | "register"; next?
           </p>
         )}
       </div>
+      {mode === "login" && (
+        <label className="flex items-start gap-3">
+          <input
+            type="checkbox"
+            name="remember"
+            aria-describedby="remember-hint"
+            className="mt-1 size-6 shrink-0 accent-primary"
+          />
+          <span>
+            <span className="block font-bold">{t.auth.remember}</span>
+            <span id="remember-hint" className="block text-muted">
+              {t.auth.rememberHint}
+            </span>
+          </span>
+        </label>
+      )}
     </AuthForm>
   );
 }

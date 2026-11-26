@@ -209,6 +209,8 @@ export const ti: Messages = {
     mailSubject: "ናብ PostMaatje ምእታው",
     mailText: "ናብ PostMaatje ንምእታው ነዚ ሊንክ ጠውቕ:",
     mailIgnore: "ነዚ እንተ ዘይሓቲትካ፡ ነዚ ኢመይል ሸለል ክትብሎ ትኽእል።",
+    remember: "ኣብዚ መሳርሒ ኣቲኻ ጽናሕ",
+    rememberHint: "ኣብ ናይ ባዕልኻ ተሌፎን ወይ ኮምፒተር ጥራይ።",
   },
   account: {
     title: "ሕሳበይ",
@@ -429,5 +431,10 @@ export const ti: Messages = {
     help: "ሓገዝ",
     about: "ብዛዕባና",
     legal: "ሕጋዊ",
+  },
+  session: {
+    warning: "ቀልጢፍካ ክትወጽእ ኢኻ",
+    warningText: "ንሓጺር ግዜ ዝኾነ ኣይገበርካን። ድሕሪ 2 ደቒቕ ብኣውቶማቲክ ክትወጽእ ኢኻ።",
+    stay: "ኣቲኻ ጽናሕ",
   },
 };

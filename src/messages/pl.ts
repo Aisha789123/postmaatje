@@ -213,6 +213,8 @@ export const pl: Messages = {
     mailSubject: "Logowanie do PostMaatje",
     mailText: "Kliknij ten link, aby zalogować się do PostMaatje:",
     mailIgnore: "Jeśli o to nie prosiłeś, możesz zignorować tę wiadomość.",
+    remember: "Nie wylogowuj mnie na tym urządzeniu",
+    rememberHint: "Tylko na własnym telefonie lub komputerze.",
   },
   account: {
     title: "Moje konto",
@@ -438,5 +440,11 @@ export const pl: Messages = {
     help: "Pomoc",
     about: "O nas",
     legal: "Informacje prawne",
+  },
+  session: {
+    warning: "Zaraz zostaniesz wylogowany",
+    warningText:
+      "Od jakiegoś czasu nic nie robisz. Za 2 minuty zostaniesz automatycznie wylogowany.",
+    stay: "Nie wylogowuj",
   },
 };

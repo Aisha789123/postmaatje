@@ -1,4 +1,6 @@
+import { execSync } from "node:child_process";
 import { expect, type Page } from "@playwright/test";
+import { testEnv } from "./test-env";
 
 export const password = "geheim1234";
 export const adminEmail = "admin-e2e@example.com";
@@ -46,4 +48,13 @@ export async function loginWithLink(page: Page, email: string) {
 
 export async function loginAsAdmin(page: Page) {
   await loginWithLink(page, adminEmail);
+}
+
+// Runs SQL on the test database, for situations a test cannot wait for (such as 30 minutes).
+export function sql(statement: string) {
+  execSync("npx prisma db execute --stdin", {
+    env: { ...process.env, ...testEnv },
+    input: statement,
+    stdio: ["pipe", "ignore", "inherit"],
+  });
 }

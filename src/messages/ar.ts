@@ -212,6 +212,8 @@ export const ar: Messages = {
     mailSubject: "تسجيل الدخول إلى PostMaatje",
     mailText: "اضغط على هذا الرابط لتسجيل الدخول إلى PostMaatje:",
     mailIgnore: "إذا لم تطلب هذا، يمكنك تجاهل هذه الرسالة.",
+    remember: "ابقَ مسجلًا على هذا الجهاز",
+    rememberHint: "فقط على هاتفك أو حاسوبك الخاص.",
   },
   account: {
     title: "حسابي",
@@ -434,5 +436,10 @@ export const ar: Messages = {
     help: "مساعدة",
     about: "حولنا",
     legal: "قانوني",
+  },
+  session: {
+    warning: "سيتم تسجيل خروجك قريبًا",
+    warningText: "لم تكن نشطًا منذ فترة. سيتم تسجيل خروجك تلقائيًا بعد دقيقتين.",
+    stay: "ابقَ مسجلًا",
   },
 };

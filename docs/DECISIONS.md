@@ -262,3 +262,25 @@ Korte notities over keuzes die niet vanzelf spreken.
   tonen een nette melding. In het log staat alleen dat het mislukte, nooit het adres.
 - **Test**: Playwright start naast de gewone testserver een tweede testserver (poort 3101)
   waarvan `SMTP_URL` naar een gesloten poort wijst. Zo wordt de echte fout getest.
+
+## Sessies
+
+- **Eigen sessielaag boven Auth.js**: Auth.js geeft zijn sessiecookie altijd een einddatum en kan
+  een JWT niet intrekken. Daarom krijgt elke login een rij in `LoginSession` en een eigen cookie
+  `pm_session` met het ID van die rij. `currentUser` accepteert alleen een login waarvan het
+  token, de cookie en de rij bij elkaar horen.
+- **Standaard**: `pm_session` zonder einddatum (browser dicht = uitgelogd) en 30 minuten na de
+  laatste aanvraag is de sessie op de server verlopen. "Laatst gezien" wordt hooguit elke 30
+  seconden bijgewerkt.
+- **Ingelogd blijven**: alleen bij inloggen met wachtwoord, met het vinkje aan: dan 30 dagen,
+  ongeacht activiteit. Inloggen via een e-maillink is altijd een korte sessie, want het vinkje
+  staat op een ander scherm dan waar de link wordt geopend. Voor admins geldt het vinkje nooit.
+- **Waarschuwing**: na 28 minuten zonder paginawissel verschijnt "Je wordt zo uitgelogd";
+  "Ingelogd blijven" verlengt de sessie via `POST /api/session`. Na 30 minuten gaat de browser
+  naar inloggen. Typen in een formulier telt niet als activiteit; de waarschuwing geeft dan de
+  kans om te verlengen.
+- **Uitloggen beëindigt alleen deze sessie**, niet die op je andere apparaten. Met eigen
+  sessierijen kan dat nu; de oude kolom `sessionsFrom` is weg.
+- **Tests**: browser dicht nabootsen door alleen cookies met een einddatum mee te nemen naar een
+  nieuwe context; 30 minuten nabootsen met SQL op de testdatabase; de waarschuwing met de klok
+  van Playwright.

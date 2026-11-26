@@ -9,10 +9,12 @@ import { I18nProvider } from "@/components/i18n";
 import { InstallPrompt } from "@/components/install-prompt";
 import { LanguageOffer } from "@/components/language-offer";
 import { MobileNav } from "@/components/mobile-nav";
+import { SessionTimer } from "@/components/session-timer";
 import { ServiceWorker } from "@/components/service-worker";
 import { providerName } from "@/lib/ai";
 import { getLanguageCode, hasChosenLanguage } from "@/lib/i18n";
 import { getLanguage, languages } from "@/lib/languages";
+import { idleMinutes, warningMinutes } from "@/lib/sessions";
 import { messages, type Messages } from "@/messages";
 import "./globals.css";
 
@@ -60,6 +62,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <Footer t={t} />
           <InstallPrompt />
           <MobileNav loggedIn={Boolean(user)} admin={Boolean(admin)} />
+          {user && !user.remember && (
+            <SessionTimer idleMinutes={idleMinutes} warningMinutes={warningMinutes} />
+          )}
         </I18nProvider>
         <ServiceWorker />
       </body>

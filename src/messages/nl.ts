@@ -213,6 +213,8 @@ export const nl = {
     mailSubject: "Inloggen bij PostMaatje",
     mailText: "Klik op deze link om in te loggen bij PostMaatje:",
     mailIgnore: "Heb je dit niet gevraagd? Dan kun je deze e-mail negeren.",
+    remember: "Ingelogd blijven op dit apparaat",
+    rememberHint: "Alleen op je eigen telefoon of computer.",
   },
   account: {
     title: "Mijn account",
@@ -440,6 +442,12 @@ export const nl = {
     help: "Hulp",
     about: "Over",
     legal: "Juridisch",
+  },
+  session: {
+    warning: "Je wordt zo uitgelogd",
+    warningText:
+      "Je bent een tijdje niet actief geweest. Over 2 minuten word je automatisch uitgelogd.",
+    stay: "Ingelogd blijven",
   },
 };
 

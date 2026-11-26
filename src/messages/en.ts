@@ -215,6 +215,8 @@ export const en: Messages = {
     mailSubject: "Log in to PostMaatje",
     mailText: "Click this link to log in to PostMaatje:",
     mailIgnore: "Did you not ask for this? Then you can ignore this email.",
+    remember: "Stay logged in on this device",
+    rememberHint: "Only on your own phone or computer.",
   },
   account: {
     title: "My account",
@@ -440,5 +442,11 @@ export const en: Messages = {
     help: "Help",
     about: "About",
     legal: "Legal",
+  },
+  session: {
+    warning: "You will be logged out soon",
+    warningText:
+      "You have not been active for a while. You will be logged out automatically in 2 minutes.",
+    stay: "Stay logged in",
   },
 };
