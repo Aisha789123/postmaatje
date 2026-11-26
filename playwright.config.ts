@@ -1,19 +1,24 @@
 import { defineConfig, devices } from "@playwright/test";
+import { testEnv } from "./e2e/test-env";
+
+const port = 3100;
 
 export default defineConfig({
   testDir: "e2e",
   timeout: 60_000,
   fullyParallel: false,
+  globalSetup: "./e2e/global-setup.ts",
   use: {
     ...devices["Pixel 5"],
-    baseURL: "http://localhost:3000",
+    baseURL: `http://localhost:${port}`,
     locale: "nl-NL",
   },
+  // Always a separate server on the test database, never the development server.
   webServer: {
-    command: "npm run dev",
-    url: "http://localhost:3000",
-    reuseExistingServer: true,
+    command: `npx next dev -p ${port}`,
+    url: `http://localhost:${port}`,
+    reuseExistingServer: false,
     timeout: 120_000,
-    env: { AI_PROVIDER: "mock", ADMIN_EMAILS: "admin-e2e@example.com" },
+    env: { ...testEnv, NEXT_DIST_DIR: ".next-test" },
   },
 });

@@ -3,6 +3,8 @@ import type { NextConfig } from "next";
 const noStore = [{ key: "Cache-Control", value: "private, no-store" }];
 
 const nextConfig: NextConfig = {
+  // The test server builds into its own folder, so it can run next to the development server.
+  distDir: process.env.NEXT_DIST_DIR || ".next",
   devIndicators: false,
   // The dev file cache kept serving old CSS and modules on Windows after edits.
   experimental: { turbopackFileSystemCacheForDev: false },

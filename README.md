@@ -51,17 +51,22 @@ curl -X POST -H "Authorization: Bearer $CRON_SECRET" http://localhost:3000/api/j
 
 ## Scripts
 
-| Script              | Wat                                                                  |
-| ------------------- | -------------------------------------------------------------------- |
-| `npm run dev`       | Ontwikkelserver                                                      |
-| `npm run build`     | Productiebuild                                                       |
-| `npm test`          | Unit tests (Vitest)                                                  |
-| `npm run test:e2e`  | End-to-end en toegankelijkheid (Playwright, mock-AI, database nodig) |
-| `npm run lint`      | ESLint                                                               |
-| `npm run typecheck` | TypeScript                                                           |
-| `npm run format`    | Prettier                                                             |
+| Script                       | Wat                                                                |
+| ---------------------------- | ------------------------------------------------------------------ |
+| `npm run dev`                | Ontwikkelserver                                                    |
+| `npm run build`              | Productiebuild                                                     |
+| `npm test`                   | Unit tests (Vitest)                                                |
+| `npm run test:e2e`           | End-to-end en toegankelijkheid (Playwright, mock-AI, testdatabase) |
+| `npm run db:clean-test-data` | Testaccounts (@example.com) uit de ontwikkeldatabase halen         |
+| `npm run lint`               | ESLint                                                             |
+| `npm run typecheck`          | TypeScript                                                         |
+| `npm run format`             | Prettier                                                           |
 
 Eerste keer Playwright: `npx playwright install chromium`.
+
+Tests gebruiken nooit de ontwikkeldatabase. Ze draaien tegen `db-test` uit docker-compose
+(poort 5433, in het geheugen) met de instellingen uit `.env.test`. Die database wordt voor elke
+run leeggemaakt. De e2e-tests starten een eigen server op poort 3100, naast je eigen `npm run dev`.
 
 ## Mappen
 

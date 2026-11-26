@@ -1,5 +1,6 @@
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitest/config";
+import { testEnv } from "./e2e/test-env";
 
 export default defineConfig({
   resolve: {
@@ -7,5 +8,6 @@ export default defineConfig({
   },
   test: {
     include: ["src/**/*.test.ts"],
+    env: testEnv,
   },
 });

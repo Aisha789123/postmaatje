@@ -1,5 +1,6 @@
 /node_modules
 /.next/
+/.next-test/
 /out/
 /build
 /coverage
@@ -15,6 +16,7 @@ npm-debug.log*
 .env
 .env.*
 !.env.example
+!.env.test
 
 .claude/settings.local.json
 AGENTS.md
