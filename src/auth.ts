@@ -1,5 +1,6 @@
 import { PrismaAdapter } from "@auth/prisma-adapter";
 import NextAuth from "next-auth";
+import { cache } from "react";
 import Credentials from "next-auth/providers/credentials";
 import Nodemailer from "next-auth/providers/nodemailer";
 import { z } from "zod";
@@ -47,6 +48,15 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     }),
   ],
   callbacks: {
+    // Blocked accounts cannot log in, neither with a password nor with an e-mail link.
+    async signIn({ user }) {
+      if (!user.email) return true;
+      const found = await db.user.findUnique({
+        where: { email: user.email },
+        select: { blockedAt: true },
+      });
+      return !found?.blockedAt;
+    },
     session({ session, token }) {
       if (token.sub) session.user.id = token.sub;
       return session;
@@ -54,12 +64,24 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   },
 });
 
-export async function currentUserId(): Promise<string | null> {
-  const session = await auth();
-  return session?.user?.id ?? null;
-}
+const activeInterval = 60 * 60 * 1000;
 
-export async function currentUser() {
-  const id = await currentUserId();
-  return id ? db.user.findUnique({ where: { id }, select: { id: true, email: true } }) : null;
+// The logged-in user, or null when logged out, deleted or blocked. Also keeps "last active"
+// up to date, at most once an hour. Cached per request.
+export const currentUser = cache(async () => {
+  const id = (await auth())?.user?.id;
+  if (!id) return null;
+  const user = await db.user.findUnique({
+    where: { id },
+    select: { id: true, email: true, role: true, blockedAt: true, lastActiveAt: true },
+  });
+  if (!user || user.blockedAt) return null;
+  if (!user.lastActiveAt || Date.now() - user.lastActiveAt.getTime() > activeInterval) {
+    await db.user.update({ where: { id }, data: { lastActiveAt: new Date() } });
+  }
+  return user;
+});
+
+export async function currentUserId(): Promise<string | null> {
+  return (await currentUser())?.id ?? null;
 }
