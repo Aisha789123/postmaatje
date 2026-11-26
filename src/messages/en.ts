@@ -192,8 +192,6 @@ export const en: Messages = {
     open: "To do",
     done: "Done",
     added: "Added on {date}",
-    login: "Log in to see your letters.",
-    local: "View the explanation on this device",
     emptyTitle: "No letters yet",
   },
   auth: {

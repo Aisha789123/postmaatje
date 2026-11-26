@@ -191,8 +191,6 @@ export const tr: Messages = {
     open: "Yapılacaklar",
     done: "Tamamlananlar",
     added: "{date} tarihinde eklendi",
-    login: "Mektuplarınızı görmek için giriş yapın.",
-    local: "Bu cihazdaki açıklamayı göster",
     emptyTitle: "Henüz mektup yok",
   },
   auth: {

@@ -186,8 +186,6 @@ export const ti: Messages = {
     open: "ገና ዝግበር",
     done: "ዝተወድኡ",
     added: "ብ{date} ተወሲኹ",
-    login: "ደብዳቤታትካ ንምርኣይ እቶ።",
-    local: "ኣብዚ መሳርሒ ዘሎ መብርሂ ርአ",
     emptyTitle: "ገና ደብዳቤታት የለዉን",
   },
   auth: {

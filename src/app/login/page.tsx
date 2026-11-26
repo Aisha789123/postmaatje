@@ -10,10 +10,10 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function LoginPage({
   searchParams,
 }: {
-  searchParams: Promise<{ sent?: string }>;
+  searchParams: Promise<{ sent?: string; next?: string }>;
 }) {
   const t = await getMessages();
-  const { sent } = await searchParams;
+  const { sent, next } = await searchParams;
 
   if (sent) {
     return (
@@ -33,7 +33,7 @@ export default async function LoginPage({
         <p className="text-lg">{t.auth.why}</p>
       </div>
       <section className="panel">
-        <PasswordForm mode="login" />
+        <PasswordForm mode="login" next={next} />
         <p className="mt-4">
           {t.auth.noAccount}{" "}
           <Link href="/register" className="link">
@@ -46,7 +46,7 @@ export default async function LoginPage({
           {t.auth.linkTitle}
         </h2>
         <p>{t.auth.linkText}</p>
-        <LinkForm />
+        <LinkForm next={next} />
       </section>
     </div>
   );

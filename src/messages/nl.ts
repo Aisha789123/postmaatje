@@ -190,8 +190,6 @@ export const nl = {
     open: "Nog te doen",
     done: "Afgehandeld",
     added: "Toegevoegd op {date}",
-    login: "Log in om je brieven te zien.",
-    local: "Bekijk de uitleg die op dit apparaat staat",
     emptyTitle: "Nog geen brieven",
   },
   auth: {

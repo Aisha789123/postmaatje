@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { currentUserId } from "@/auth";
+import { requireUserId } from "@/auth";
 import { Icon } from "@/components/icon";
 import { LetterSketch } from "@/components/letter-sketch";
-import { LocalLetterLink } from "@/components/local-letter-link";
 import { UrgencyLabel } from "@/components/urgency-label";
 import { db } from "@/lib/db";
 import { fill, formatDate, formatDaysUntil } from "@/lib/format";
@@ -12,6 +11,9 @@ import type { LanguageCode } from "@/lib/languages";
 import { upcomingDeadlines } from "@/lib/letters";
 import { messages, type Messages } from "@/messages";
 
+// Personal data: always rendered for this request, never cached.
+export const dynamic = "force-dynamic";
+
 export async function generateMetadata(): Promise<Metadata> {
   return { title: messages[await getLanguageCode()].letters.title };
 }
@@ -19,24 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function LettersPage() {
   const language = await getLanguageCode();
   const t = messages[language];
-  const userId = await currentUserId();
-
-  if (!userId) {
-    return (
-      <div className="space-y-6">
-        <h1 className="text-3xl font-bold">{t.letters.title}</h1>
-        <div className="panel space-y-4">
-          <p className="text-lg">{t.letters.login}</p>
-          <div className="flex flex-wrap gap-3">
-            <Link href="/login" className="button">
-              {t.nav.login}
-            </Link>
-            <LocalLetterLink />
-          </div>
-        </div>
-      </div>
-    );
-  }
+  const userId = await requireUserId("/letters");
 
   const [deadlines, letters] = await Promise.all([
     upcomingDeadlines(userId),

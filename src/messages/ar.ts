@@ -189,8 +189,6 @@ export const ar: Messages = {
     open: "ما زال يجب فعله",
     done: "منتهية",
     added: "أضيفت في {date}",
-    login: "سجّل الدخول لرؤية رسائلك.",
-    local: "اعرض الشرح الموجود على هذا الجهاز",
     emptyTitle: "لا توجد رسائل بعد",
   },
   auth: {

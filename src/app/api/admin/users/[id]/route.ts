@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { apiError, errorResponse, notFound } from "@/lib/api";
-import { logAction, requireAdmin } from "@/lib/admin-access";
+import { logAction, notAdmin, requireAdmin } from "@/lib/admin-access";
 import { db } from "@/lib/db";
 
 type Context = { params: Promise<{ id: string }> };
@@ -9,7 +9,7 @@ const changesSchema = z.object({ blocked: z.boolean() });
 
 export async function PATCH(request: Request, { params }: Context) {
   const admin = await requireAdmin();
-  if (!admin) return notFound();
+  if (!admin) return notAdmin();
   const { id } = await params;
   if (id === admin.id) return apiError("self", 400);
   try {
@@ -28,7 +28,7 @@ export async function PATCH(request: Request, { params }: Context) {
 
 export async function DELETE(_request: Request, { params }: Context) {
   const admin = await requireAdmin();
-  if (!admin) return notFound();
+  if (!admin) return notAdmin();
   const { id } = await params;
   if (id === admin.id) return apiError("self", 400);
   const { count } = await db.user.deleteMany({ where: { id } });

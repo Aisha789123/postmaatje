@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { logout } from "@/app/login/actions";
 import { adminText } from "@/messages/admin";
 import { useI18n } from "./i18n";
+import { LogoutButton } from "./logout-button";
 import { Menu, menuItemClass } from "./menu";
 
 export function AccountMenu({ email, admin }: { email: string; admin: boolean }) {
@@ -27,11 +27,7 @@ export function AccountMenu({ email, admin }: { email: string; admin: boolean })
           {adminText.title}
         </Link>
       )}
-      <form action={logout}>
-        <button type="submit" className={menuItemClass}>
-          {t.auth.logout}
-        </button>
-      </form>
+      <LogoutButton className={menuItemClass} />
     </Menu>
   );
 }

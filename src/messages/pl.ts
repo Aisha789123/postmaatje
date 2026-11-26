@@ -190,8 +190,6 @@ export const pl: Messages = {
     open: "Do zrobienia",
     done: "Załatwione",
     added: "Dodano {date}",
-    login: "Zaloguj się, aby zobaczyć swoje listy.",
-    local: "Zobacz wyjaśnienie zapisane na tym urządzeniu",
     emptyTitle: "Nie masz jeszcze listów",
   },
   auth: {

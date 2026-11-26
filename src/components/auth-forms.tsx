@@ -7,10 +7,10 @@ import { useI18n } from "./i18n";
 
 type Action = (state: FormState, form: FormData) => Promise<FormState>;
 
-export function PasswordForm({ mode }: { mode: "login" | "register" }) {
+export function PasswordForm({ mode, next }: { mode: "login" | "register"; next?: string }) {
   const { t } = useI18n();
   return (
-    <AuthForm action={mode === "login" ? login : register} submit={t.auth[mode]}>
+    <AuthForm action={mode === "login" ? login : register} submit={t.auth[mode]} next={next}>
       <EmailField id={`${mode}-email`} />
       <div>
         <label htmlFor={`${mode}-password`} className="label">
@@ -36,10 +36,10 @@ export function PasswordForm({ mode }: { mode: "login" | "register" }) {
   );
 }
 
-export function LinkForm() {
+export function LinkForm({ next }: { next?: string }) {
   const { t } = useI18n();
   return (
-    <AuthForm action={sendLink} submit={t.auth.linkButton}>
+    <AuthForm action={sendLink} submit={t.auth.linkButton} next={next}>
       <EmailField id="link-email" />
     </AuthForm>
   );
@@ -48,16 +48,19 @@ export function LinkForm() {
 function AuthForm({
   action,
   submit,
+  next,
   children,
 }: {
   action: Action;
   submit: string;
+  next?: string;
   children: React.ReactNode;
 }) {
   const { t } = useI18n();
   const [state, formAction, pending] = useActionState(action, null);
   return (
     <form action={formAction} className="space-y-4">
+      {next && <input type="hidden" name="next" value={next} />}
       {children}
       {state?.error && (
         <p role="alert" className="alert">

@@ -1,13 +1,13 @@
 import { z } from "zod";
 import { errorResponse, notFound } from "@/lib/api";
-import { logAction, requireAdmin } from "@/lib/admin-access";
+import { logAction, notAdmin, requireAdmin } from "@/lib/admin-access";
 import { db } from "@/lib/db";
 
 const changesSchema = z.object({ handled: z.boolean() });
 
 export async function PATCH(request: Request, { params }: { params: Promise<{ id: string }> }) {
   const admin = await requireAdmin();
-  if (!admin) return notFound();
+  if (!admin) return notAdmin();
   const { id } = await params;
   try {
     const { handled } = changesSchema.parse(await request.json());

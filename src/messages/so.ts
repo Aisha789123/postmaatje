@@ -192,8 +192,6 @@ export const so: Messages = {
     open: "Weli la samaynayo",
     done: "La dhammeeyay",
     added: "La daray {date}",
-    login: "Gal si aad u aragto warqadahaaga.",
-    local: "Eeg sharaxaadda ku jirta qalabkan",
     emptyTitle: "Weli warqado ma jiraan",
   },
   auth: {

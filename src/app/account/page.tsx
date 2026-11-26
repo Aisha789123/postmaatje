@@ -1,24 +1,24 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
-import { currentUserId } from "@/auth";
+import { requireUserId } from "@/auth";
 import { AccountSettings, DeleteEverything } from "@/components/account-settings";
 import { EmailForm, PasswordForm } from "@/components/credential-forms";
+import { LogoutButton } from "@/components/logout-button";
 import { PushToggle } from "@/components/push-toggle";
 import { db } from "@/lib/db";
 import { fill } from "@/lib/format";
 import { getMessages } from "@/lib/i18n";
 import { fileRetentionDays } from "@/lib/retention";
-import { logout } from "../login/actions";
+
+// Personal data: always rendered for this request, never cached.
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getMessages()).account.title };
 }
 
 export default async function AccountPage() {
-  const userId = await currentUserId();
-  if (!userId) redirect("/login");
-  const user = await db.user.findUnique({ where: { id: userId } });
-  if (!user) redirect("/login");
+  const userId = await requireUserId("/account");
+  const user = await db.user.findUniqueOrThrow({ where: { id: userId } });
   const t = await getMessages();
 
   return (
@@ -43,11 +43,7 @@ export default async function AccountPage() {
           {t.account.exportButton}
         </a>
       </section>
-      <form action={logout}>
-        <button type="submit" className="button-quiet">
-          {t.auth.logout}
-        </button>
-      </form>
+      <LogoutButton className="button-quiet" />
       <DeleteEverything />
     </div>
   );

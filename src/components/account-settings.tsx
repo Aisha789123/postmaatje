@@ -82,6 +82,7 @@ export function DeleteEverything() {
     await fetch("/api/account", { method: "DELETE" });
     clearLocalData();
     await logout();
+    window.location.replace("/");
   }
 
   return (

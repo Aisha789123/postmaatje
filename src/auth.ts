@@ -1,5 +1,6 @@
 import { PrismaAdapter } from "@auth/prisma-adapter";
 import NextAuth from "next-auth";
+import { redirect } from "next/navigation";
 import { cache } from "react";
 import Credentials from "next-auth/providers/credentials";
 import Nodemailer from "next-auth/providers/nodemailer";
@@ -59,6 +60,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     },
     session({ session, token }) {
       if (token.sub) session.user.id = token.sub;
+      session.issuedAt = token.iat;
       return session;
     },
   },
@@ -66,16 +68,26 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
 
 const activeInterval = 60 * 60 * 1000;
 
-// The logged-in user, or null when logged out, deleted or blocked. Also keeps "last active"
-// up to date, at most once an hour. Cached per request.
+// The logged-in user, or null when logged out, deleted or blocked. A session is a signed
+// token in a cookie; tokens issued before the last logout ("sessionsFrom") are refused, so
+// logging out ends the session on the server too. Keeps "last active" up to date, at most
+// once an hour. Cached per request.
 export const currentUser = cache(async () => {
-  const id = (await auth())?.user?.id;
+  const session = await auth();
+  const id = session?.user?.id;
   if (!id) return null;
   const user = await db.user.findUnique({
     where: { id },
-    select: { id: true, email: true, role: true, blockedAt: true, lastActiveAt: true },
+    select: {
+      id: true,
+      email: true,
+      role: true,
+      blockedAt: true,
+      lastActiveAt: true,
+      sessionsFrom: true,
+    },
   });
-  if (!user || user.blockedAt) return null;
+  if (!user || user.blockedAt || issuedBefore(session.issuedAt, user.sessionsFrom)) return null;
   if (!user.lastActiveAt || Date.now() - user.lastActiveAt.getTime() > activeInterval) {
     await db.user.update({ where: { id }, data: { lastActiveAt: new Date() } });
   }
@@ -84,4 +96,23 @@ export const currentUser = cache(async () => {
 
 export async function currentUserId(): Promise<string | null> {
   return (await currentUser())?.id ?? null;
+}
+
+// For pages that need an account: without a valid session, go to login and come back after.
+export async function requireUserId(path: string): Promise<string> {
+  const id = await currentUserId();
+  if (!id) redirect(`/login?next=${encodeURIComponent(path)}`);
+  return id;
+}
+
+function issuedBefore(issuedAt: number | undefined, sessionsFrom: Date | null) {
+  if (!sessionsFrom) return false;
+  return !issuedAt || issuedAt < Math.floor(sessionsFrom.getTime() / 1000);
+}
+
+// Ends every session of the current user and removes the session cookie.
+export async function endSession() {
+  const id = (await auth())?.user?.id;
+  if (id) await db.user.updateMany({ where: { id }, data: { sessionsFrom: new Date() } });
+  await signOut({ redirect: false });
 }

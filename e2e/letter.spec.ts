@@ -100,7 +100,7 @@ test("keeps letters, deadlines and status with an account", async ({ page }) => 
   await page.getByRole("dialog").getByRole("button", { name: "Verwijder alles" }).click();
   await expect(page).toHaveURL("/");
   await page.goto("/letters");
-  await expect(page.getByText("Log in om je brieven te zien.")).toBeVisible();
+  await expect(page).toHaveURL("/login?next=%2Fletters");
 });
 
 test("explains in the chosen language, also after switching the interface", async ({ page }) => {

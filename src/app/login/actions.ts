@@ -2,19 +2,25 @@
 
 import { AuthError } from "next-auth";
 import { z } from "zod";
-import { credentialsSchema, signIn, signOut } from "@/auth";
+import { credentialsSchema, endSession, signIn } from "@/auth";
 import { createUser } from "@/lib/users";
 
 export type FormState = { error: "wrong" | "taken" | "invalid" | "email" } | null;
 
 const emailSchema = z.email();
 
+// Only paths on this site, so a link cannot send someone elsewhere after logging in.
+function nextPath(form: FormData): string {
+  const next = String(form.get("next") ?? "");
+  return next.startsWith("/") && !next.startsWith("//") ? next : "/letters";
+}
+
 export async function login(_state: FormState, form: FormData): Promise<FormState> {
   try {
     await signIn("credentials", {
       email: form.get("email"),
       password: form.get("password"),
-      redirectTo: "/letters",
+      redirectTo: nextPath(form),
     });
   } catch (error) {
     if (error instanceof AuthError) return { error: "wrong" };
@@ -26,7 +32,7 @@ export async function login(_state: FormState, form: FormData): Promise<FormStat
 export async function sendLink(_state: FormState, form: FormData): Promise<FormState> {
   const email = emailSchema.safeParse(form.get("email"));
   if (!email.success) return { error: "email" };
-  await signIn("nodemailer", { email: email.data.toLowerCase(), redirectTo: "/letters" });
+  await signIn("nodemailer", { email: email.data.toLowerCase(), redirectTo: nextPath(form) });
   return null;
 }
 
@@ -38,5 +44,5 @@ export async function register(_state: FormState, form: FormData): Promise<FormS
 }
 
 export async function logout() {
-  await signOut({ redirectTo: "/" });
+  await endSession();
 }
