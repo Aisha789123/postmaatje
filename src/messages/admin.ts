@@ -3,6 +3,7 @@ import type { Category } from "@/lib/analysis";
 // The admin area is only used by the team, so it is Dutch only.
 export const adminText = {
   title: "Beheer",
+  backToSite: "Terug naar de site",
   nav: { overview: "Overzicht", users: "Gebruikers", messages: "Berichten", log: "Logboek" },
   privacy:
     "Je ziet hier alleen totalen en accountgegevens. De inhoud van brieven, uitleg, bedragen, datums en bestanden is nooit zichtbaar.",

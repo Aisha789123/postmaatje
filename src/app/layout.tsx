@@ -59,7 +59,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           </main>
           <Footer t={t} />
           <InstallPrompt />
-          <MobileNav loggedIn={Boolean(user)} />
+          <MobileNav loggedIn={Boolean(user)} admin={Boolean(admin)} />
         </I18nProvider>
         <ServiceWorker />
       </body>

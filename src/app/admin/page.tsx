@@ -1,4 +1,5 @@
 import { Bars } from "@/components/admin/bars";
+import { Icon } from "@/components/icon";
 import { stats } from "@/lib/admin";
 import type { Category } from "@/lib/analysis";
 import { isLanguageCode, getLanguage } from "@/lib/languages";
@@ -10,6 +11,10 @@ export default async function AdminOverviewPage() {
 
   return (
     <div className="space-y-4">
+      <p className="flex items-center gap-2 text-base text-muted">
+        <Icon name="info" size={20} />
+        {adminText.privacy}
+      </p>
       <div className="grid grid-cols-2 gap-4">
         <Total label={text.accounts} value={data.accounts} />
         <Total label={text.letters} value={data.letters} />

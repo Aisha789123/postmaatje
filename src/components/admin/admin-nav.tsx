@@ -21,7 +21,7 @@ export function AdminNav() {
             <Link
               href={link.href}
               aria-current={pathname === link.href ? "page" : undefined}
-              className="inline-flex min-h-11 items-center rounded-full border-2 border-primary px-4 font-bold text-primary no-underline hover:bg-primary-soft aria-[current=page]:bg-primary aria-[current=page]:text-white"
+              className="inline-flex min-h-11 items-center rounded-full border-2 border-white/60 px-4 font-bold text-white no-underline hover:bg-white/15 aria-[current=page]:border-white aria-[current=page]:bg-white aria-[current=page]:text-ink"
             >
               {link.label}
             </Link>
