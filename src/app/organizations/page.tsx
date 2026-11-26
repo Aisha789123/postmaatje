@@ -13,7 +13,7 @@ export default async function OrganizationsPage() {
 
   return (
     <>
-      <div className="wide section space-y-12 lg:space-y-20">
+      <div className="wide section space-y-[48px] lg:space-y-[80px]">
         <div className="space-y-4">
           <h1 className="text-4xl font-bold">{page.title}</h1>
           <p className="measure text-xl">{page.lead}</p>

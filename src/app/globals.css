@@ -66,7 +66,11 @@ body {
 
   /* The fixed space above and below every section: 48px on phones, 80px on wider screens. */
   .section {
-    @apply py-12 lg:py-20;
+    padding-block: 48px;
+
+    @media (width >= 64rem) {
+      padding-block: 80px;
+    }
   }
 
   .button {
