@@ -100,3 +100,31 @@ Korte notities over keuzes die niet vanzelf spreken.
 - Grote knoppen (min. 56 px), basistekst 18 px, focusrand van 3 px, contrast AA. De Playwright-
   tests draaien axe-core met de WCAG 2 A/AA-regels op alle pagina's.
 - Urgentie wordt met tekst getoond ("Dringend: doe dit snel"), niet alleen met kleur.
+
+## Verbeterronde 2
+
+- **Header**: menu's zijn een eigen `Menu`-component (knop met `aria-expanded`, sluit met Escape
+  of een klik ernaast), gebruikt voor de taalkeuze en het accountmenu. De naam in het accountmenu
+  komt uit de database, zodat een gewijzigd e-mailadres meteen klopt.
+- **Proefversie-balk** staat er als de app echt de mock gebruikt. Dat is bij `AI_PROVIDER=mock`,
+  maar ook bij `AI_PROVIDER=claude` zonder sleutel: ook dan is de uitleg niet echt.
+- **Installatiemelding** alleen op telefoons (`pointer: coarse` en smal scherm) en niet als de app
+  al geïnstalleerd is. Android krijgt een installeerknop, iPhone een korte uitleg, want Safari
+  kent geen installatie-event. Wegklikken wordt onthouden in `localStorage`.
+- **Bevestigen** gaat met een eigen `<dialog>` in plaats van `window.confirm`: groter, vertaald en
+  beter te gebruiken met een schermlezer.
+- **E-mail wijzigen** vraagt het huidige wachtwoord. Wie alleen met een e-maillink inlogt heeft
+  geen wachtwoord; die kan het e-mailadres wijzigen zonder extra stap. Een bevestigingsmail naar
+  het nieuwe adres zou veiliger zijn; staat in PROGRESS.
+- **Gegevens downloaden** (AVG, recht op inzage) geeft alles wat we bewaren als JSON, inclusief
+  bewaarde bestanden in base64. Alleen de wachtwoord-hash en inlogtokens blijven eruit.
+- **Mock in elke taal**: de voorbeeldbrief staat in alle acht talen in `mock-texts.ts`. De
+  taalkeuze op de uploadpagina volgt nu de taal van de website, tot je zelf een andere kiest;
+  eerder bleef hij op de oude taal staan als je de website-taal wisselde. Waarschijnlijk was dat
+  de oorzaak van een Engelse uitleg terwijl Nederlands gekozen was.
+- **BSN**: herkend als 9 cijfers (ook `1234.56.782` en `123 456 782`) die de 11-proef halen,
+  niet als ze deel zijn van een langer nummer of bedrag. Geplakte tekst en PDF-tekst (Ollama)
+  worden geschoond voordat ze naar de AI gaan. Foto's en PDF's naar Claude kunnen we niet
+  schonen; daarom verbiedt de prompt het BSN terug te geven, en wordt elke uitleg van elke
+  provider na afloop nog een keer geschoond. Alleen geschoonde uitleg wordt opgeslagen of
+  getoond. Originele bestanden die iemand zelf laat bewaren, kunnen het BSN nog wel bevatten.
