@@ -18,7 +18,8 @@ export function UploadForm({ loggedIn }: { loggedIn: boolean }) {
   const router = useRouter();
   const [pages, setPages] = useState<Page[]>([]);
   const [text, setText] = useState("");
-  const [explainIn, setExplainIn] = useState<LanguageCode>(language);
+  const [chosenLanguage, setChosenLanguage] = useState<LanguageCode | null>(null);
+  const explainIn = chosenLanguage ?? language;
   const [working, setWorking] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const previews = useRef(new Set<string>());
@@ -156,7 +157,7 @@ export function UploadForm({ loggedIn }: { loggedIn: boolean }) {
         <select
           id="explain-in"
           value={explainIn}
-          onChange={(event) => setExplainIn(event.target.value as LanguageCode)}
+          onChange={(event) => setChosenLanguage(event.target.value as LanguageCode)}
           className="field"
         >
           {languages.map((option) => (

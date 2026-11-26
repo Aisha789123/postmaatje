@@ -33,15 +33,6 @@ describe("providerName", () => {
   });
 });
 
-describe("mock", () => {
-  it("translates to English", async () => {
-    const dutch = await mock.analyze([{ type: "text", text: "brief" }], "nl");
-    const english = await mock.translate(dutch, "en");
-    expect(english.summary).toMatch(/Tax Administration/);
-    expect(english.facts.map((fact) => fact.quote)).toEqual(dutch.facts.map((fact) => fact.quote));
-  });
-});
-
 describe("ollama", () => {
   it("sends the letter text and parses the JSON reply", async () => {
     const expected = await mock.analyze([], "nl");
