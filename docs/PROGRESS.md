@@ -144,3 +144,21 @@ footer; lokaal in `docs/screenshots/`, niet in git) en met metingen in de browse
 5. Vertalingen en juridische teksten laten nakijken; organisatiegegevens invullen.
 6. Rate limiting toevoegen en een scheduler instellen voor `POST /api/jobs/daily` voordat de app
    online gaat.
+
+## Admin-ronde (onderbroken)
+
+| #   | Onderdeel                                                           | Status   |
+| --- | ------------------------------------------------------------------- | -------- |
+| 1   | Aparte testdatabase (`db-test`, `.env.test`), opruimscript          | klaar    |
+| 2   | Link "Beheer" voor admins, beheer-label en "Terug naar de site"     | nog doen |
+| 3   | Admin alleen met ADMIN_EMAILS én bevestigd e-mailadres; TOTP-plan   | nog doen |
+| 4   | Gebruikerstabel met zoeken, filter, sorteren, paginering, actiemenu | nog doen |
+| 5   | Overzicht met SVG-staafdiagrammen en kaarten                        | nog doen |
+| 6   | Berichten: filter, Beantwoorden (mailto), afhandelen/heropenen      | nog doen |
+| 7   | Logboek met e-mail of gemaskeerd adres, paginering                  | nog doen |
+| 8   | Geen proefversie-balk binnen /admin                                 | klaar    |
+| 9   | Screenshots admin, controle, tests en docs                          | nog doen |
+
+De testdatabase wordt niet met `prisma migrate reset` geleegd: Prisma weigert dat commando als
+een AI-assistent het start. `e2e/global-setup.ts` leegt daarom alleen de `_test`-database met
+SQL en draait daarna `prisma migrate deploy`.
