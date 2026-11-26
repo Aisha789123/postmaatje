@@ -28,6 +28,7 @@ html {
 }
 
 body {
+  overflow-x: clip;
   background: var(--color-paper);
   color: var(--color-ink);
   line-height: 1.6;
@@ -42,6 +43,22 @@ body {
   /* One width for header, content and footer. */
   .page-width {
     @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Forms, explanations and running text: a column that stays easy to read. */
+  .narrow {
+    @apply mx-auto w-full max-w-3xl;
+  }
+
+  .measure {
+    max-width: 70ch;
+  }
+
+  /* A background over the full width of the screen, while the content inside stays aligned
+     with the page. */
+  .band {
+    margin-inline: calc(50% - 50vw);
+    padding-inline: calc(50vw - 50%);
   }
 
   .button {

@@ -52,11 +52,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <Header email={user?.email ?? null} admin={Boolean(admin)} />
           {!(await hasChosenLanguage()) && <LanguageOffer offers={languageOffers()} />}
           {providerName() === "mock" && (
-            <p className="bg-attention-soft px-4 py-2 text-center text-base text-attention">
-              {t.common.example}
+            <p className="bg-attention-soft py-2 text-center text-base text-attention">
+              <span className="page-width block">{t.common.example}</span>
             </p>
           )}
-          <main id="content" className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
+          <main id="content" className="page-width flex-1 py-10 sm:py-14">
             {children}
           </main>
           <Footer t={t} />
