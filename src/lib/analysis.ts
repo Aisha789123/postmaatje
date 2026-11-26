@@ -1,6 +1,17 @@
 import { z } from "zod";
 
 export const urgencies = ["calm", "attention", "urgent"] as const;
+export const categories = [
+  "tax",
+  "benefits",
+  "municipality",
+  "uwv",
+  "debt",
+  "care",
+  "insurance",
+  "housing",
+  "other",
+] as const;
 export const factKinds = ["deadline", "amount", "reference", "iban", "other"] as const;
 
 // The AI may only point to these. Names and descriptions live in the message files,
@@ -27,6 +38,7 @@ export const factSchema = z.object({
 export const analysisSchema = z.object({
   readable: z.boolean(),
   sender: z.string(),
+  category: z.enum(categories),
   subject: z.string(),
   summary: z.string(),
   urgency: z.enum(urgencies),
@@ -39,13 +51,15 @@ export const analysisSchema = z.object({
 
 export type Analysis = z.infer<typeof analysisSchema>;
 export type Fact = z.infer<typeof factSchema>;
+export type Category = (typeof categories)[number];
 export type Urgency = (typeof urgencies)[number];
 export type HelpOption = (typeof helpOptions)[number];
 
 // Models sometimes return "15 maart 2026" or an impossible date. A wrong deadline is worse
 // than none, so anything that is not a real YYYY-MM-DD date is dropped.
 export function parseAnalysis(data: unknown): Analysis {
-  const analysis = analysisSchema.parse(data);
+  // Explanations saved before "category" existed get "other".
+  const analysis = analysisSchema.parse({ category: "other", ...(data as object) });
   return {
     ...analysis,
     facts: analysis.facts.map((fact) => ({ ...fact, date: validDate(fact.date) })),

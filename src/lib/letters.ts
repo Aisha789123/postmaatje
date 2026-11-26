@@ -30,6 +30,7 @@ export async function saveLetter(
       sender: analysis.sender,
       subject: analysis.subject,
       urgency: analysis.urgency,
+      category: analysis.category,
       language,
       explanations: { create: { language, data: analysis } },
       deadlines: {

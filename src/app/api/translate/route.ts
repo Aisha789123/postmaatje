@@ -1,13 +1,13 @@
 import { z } from "zod";
 import { translateAnalysis } from "@/lib/ai";
-import { analysisSchema } from "@/lib/analysis";
+import { parseAnalysis } from "@/lib/analysis";
 import { errorResponse } from "@/lib/api";
 import { languages } from "@/lib/languages";
 
 export const maxDuration = 300;
 
 const bodySchema = z.object({
-  explanation: analysisSchema,
+  explanation: z.unknown().transform(parseAnalysis),
   language: z.enum(languages.map((language) => language.code)),
 });
 

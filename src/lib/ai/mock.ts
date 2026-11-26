@@ -21,6 +21,7 @@ export function exampleAnalysis(language: LanguageCode): Analysis {
   return {
     readable: true,
     sender: texts.sender,
+    category: "tax",
     subject: texts.subject,
     summary: texts.summary,
     urgency: "urgent",

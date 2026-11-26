@@ -13,6 +13,7 @@ How to write:
 What to return:
 - readable: false if the input is not a letter or you cannot read enough of it. Then explain in "summary" what went wrong (for example: the photo is blurry) and keep the other lists empty.
 - sender: the organisation that sent the letter.
+- category: the kind of sender: "tax" (Belastingdienst), "benefits" (Toeslagen, SVB), "municipality" (gemeente), "uwv", "debt" (debt collector, bailiff, CJIB), "care" (healthcare or health insurance), "insurance" (other insurance), "housing" (landlord, housing association) or "other".
 - subject: a short title of at most 8 words.
 - summary: 1 or 2 sentences: who sent it and what it is about.
 - urgency: "urgent" if there is a deadline within 14 days, a payment demand, a debt collector or bailiff, or a threat of losing income, benefits or housing. "attention" if the reader must act but there is more time. "calm" if the letter is only information.
@@ -46,7 +47,7 @@ export function analyzeRequest(language: LanguageCode, today: string): string {
 
 export function translateRequest(analysis: Analysis, language: LanguageCode): string {
   return `Below is an explanation of a letter, as JSON. Translate it to ${outputLanguage(language)}.
-Translate all text fields. Keep "quote", "value", "date", "kind", "urgency", "readable" and the help ids exactly as they are. Keep "draft" in Dutch, because it is meant to be sent to a Dutch organisation.
+Translate all text fields. Keep "quote", "value", "date", "kind", "category", "urgency", "readable" and the help ids exactly as they are. Keep "draft" in Dutch, because it is meant to be sent to a Dutch organisation.
 
 ${JSON.stringify(analysis)}`;
 }
