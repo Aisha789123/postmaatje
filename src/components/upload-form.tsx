@@ -174,19 +174,21 @@ export function UploadForm({ loggedIn }: { loggedIn: boolean }) {
         </p>
       )}
 
-      <div aria-live="polite">
+      <div className="space-y-4">
+        <button type="submit" className="button w-full" disabled={working}>
+          {t.upload.submit}
+          <Icon name="arrow" />
+        </button>
         {working && (
-          <p className="mb-4 flex items-center gap-3 font-bold">
+          <p className="flex items-center justify-center gap-3 font-bold" aria-hidden="true">
             <span className="size-6 animate-spin rounded-full border-4 border-primary-soft border-t-primary" />
             {t.upload.working}
           </p>
         )}
+        <p aria-live="polite" className="sr-only">
+          {working ? t.upload.working : ""}
+        </p>
       </div>
-
-      <button type="submit" className="button w-full" disabled={working}>
-        {t.upload.submit}
-        <Icon name="arrow" />
-      </button>
     </form>
   );
 }
