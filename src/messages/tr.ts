@@ -218,7 +218,7 @@ export const tr: Messages = {
   account: {
     title: "Ayarlar",
     loggedIn: "{email} olarak giriş yaptınız.",
-    settings: "Ayarlar",
+    settings: "Tercihler",
     keepFiles: "Mektuplarımın fotoğraflarını ve dosyalarını sakla",
     keepFilesText:
       "Normalde mektup açıklandıktan hemen sonra bunları sileriz. Saklarsanız {days} gün sonra sileriz.",

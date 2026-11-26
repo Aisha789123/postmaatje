@@ -217,7 +217,7 @@ export const pl: Messages = {
   account: {
     title: "Ustawienia",
     loggedIn: "Jesteś zalogowany jako {email}.",
-    settings: "Ustawienia",
+    settings: "Preferencje",
     keepFiles: "Zachowuj zdjęcia i pliki moich listów",
     keepFilesText:
       "Zwykle usuwamy je od razu po wyjaśnieniu listu. Jeśli je zachowasz, usuniemy je po {days} dniach.",

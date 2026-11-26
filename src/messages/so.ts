@@ -219,7 +219,7 @@ export const so: Messages = {
   account: {
     title: "Dejinta",
     loggedIn: "Waxaad ku gashay {email}.",
-    settings: "Dejinta",
+    settings: "Doorashooyinka",
     keepFiles: "Kaydi sawirrada iyo faylasha warqadahayga",
     keepFilesText:
       "Caadi ahaan waan tirtirnaa isla marka warqadda la sharaxo. Haddii aad kaydiso, waxaan tirtiraynaa kadib {days} maalmood.",

@@ -216,7 +216,7 @@ export const ar: Messages = {
   account: {
     title: "الإعدادات",
     loggedIn: "أنت مسجل الدخول باسم {email}.",
-    settings: "الإعدادات",
+    settings: "التفضيلات",
     keepFiles: "احتفظ بصور وملفات رسائلي",
     keepFilesText: "عادةً نحذفها مباشرة بعد شرح الرسالة. إذا احتفظت بها، نحذفها بعد {days} يومًا.",
     emailReminders: "أرسل لي أيضًا تذكيرًا بالبريد الإلكتروني",

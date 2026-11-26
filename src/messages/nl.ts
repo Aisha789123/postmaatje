@@ -217,7 +217,7 @@ export const nl = {
   account: {
     title: "Instellingen",
     loggedIn: "Je bent ingelogd als {email}.",
-    settings: "Instellingen",
+    settings: "Voorkeuren",
     keepFiles: "Bewaar de foto's en bestanden van mijn brieven",
     keepFilesText:
       "Normaal verwijderen we ze meteen nadat de brief is uitgelegd. Als je ze bewaart, verwijderen we ze na {days} dagen.",

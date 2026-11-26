@@ -219,7 +219,7 @@ export const en: Messages = {
   account: {
     title: "Settings",
     loggedIn: "You are logged in as {email}.",
-    settings: "Settings",
+    settings: "Preferences",
     keepFiles: "Keep the photos and files of my letters",
     keepFilesText:
       "Normally we delete them right after the letter is explained. If you keep them, we delete them after {days} days.",

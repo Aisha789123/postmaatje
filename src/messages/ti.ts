@@ -213,7 +213,7 @@ export const ti: Messages = {
   account: {
     title: "ኣቀማምጣ",
     loggedIn: "ብ{email} ኣቲኻ ኣለኻ።",
-    settings: "ኣቀማምጣ",
+    settings: "ምርጫታት",
     keepFiles: "ስእልታትን ፋይላትን ደብዳቤታተይ ዕቀብ",
     keepFilesText: "ብልሙድ እቲ ደብዳቤ ምስ ተብርሀ ብኡንብኡ ንድምስሶም። እንተ ዓቂብካዮም ድሕሪ {days} መዓልታት ንድምስሶም።",
     emailReminders: "መዘኻኸሪ ብኢመይል እውን ስደደለይ",
