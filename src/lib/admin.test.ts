@@ -76,7 +76,7 @@ describe("parseUserQuery", () => {
 
 describe("maskEmail", () => {
   it("keeps the first letter and the domain", () => {
-    expect(maskEmail("aisha@gmail.com")).toBe("a•••@gmail.com");
+    expect(maskEmail("admin@example.com")).toBe("a•••@example.com");
     expect(maskEmail("x@example.com")).toBe("x•••@example.com");
   });
 });

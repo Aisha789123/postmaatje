@@ -106,7 +106,7 @@ export function listMessages(filter: MessageFilter) {
   });
 }
 
-// "aisha@gmail.com" becomes "a•••@gmail.com": enough to recognise, not enough to contact.
+// "admin@example.com" becomes "a•••@example.com": enough to recognise, not enough to contact.
 export function maskEmail(email: string): string {
   const [name, domain] = email.split("@");
   return `${name.slice(0, 1)}•••@${domain ?? ""}`;

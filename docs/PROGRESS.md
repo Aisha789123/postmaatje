@@ -223,10 +223,10 @@ admin-toegang). Plan:
 1. Start Docker Desktop en voer uit: `docker compose up -d`.
 2. Stop je draaiende `npm run dev` (Ctrl+C) en start hem opnieuw: `npm run dev`. Dit is nodig,
    omdat je huidige server nog van vóór de wijzigingen van vandaag is.
-3. Controleer in `.env`: `ADMIN_EMAILS="aisha@gmail.com"` en
+3. Controleer in `.env`: `ADMIN_EMAILS="admin@example.com"` en
    `SMTP_URL="smtp://127.0.0.1:1025"`.
 4. Ga naar http://localhost:3000/login, vul onder "Inloggen zonder wachtwoord" je adres
-   `aisha@gmail.com` in en klik "Stuur mij een link".
+   `admin@example.com` in en klik "Stuur mij een link".
 5. Open http://localhost:8025 (Mailpit), open de mail "Inloggen bij PostMaatje" en klik op de
    link.
 6. Je bent nu ingelogd met een bevestigd adres. Kies "Beheer" in de header of in het
